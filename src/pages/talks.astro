@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { talks } from '../data/talks';
+---
+
+<Layout title="Talks" description="Talks and conference sessions by Hridyesh Bisht.">
+  <section class="page-intro">
+    <p class="eyebrow">Speaking</p>
+
+    <h1>Talks</h1>
+
+    <p class="lede">
+      Conversations about documentation, developer experience, open source, and the changing role of
+      technical content.
+    </p>
+  </section>
+
+  <div class="ornament" aria-hidden="true">
+    ⁂
+  </div>
+
+  <section class="list-section" aria-label="Talks">
+    {talks.map((talk) => (
+      <article class="list-item">
+        <div class="talk-image">
+          <img src={talk.image} alt={`Hridyesh Bisht speaking at ${talk.event}`} loading="lazy" />
+        </div>
+
+        <div class="list-meta">
+          {talk.year && <span>{talk.year}</span>}
+          <span>{talk.status}</span>
+          <span>{talk.event}</span>
+          <span>{talk.location}</span>
+        </div>
+
+        <h2>{talk.title}</h2>
+
+        <p>{talk.description}</p>
+
+        {talk.youtube && (
+          <a href={talk.youtube} target="_blank" rel="noopener noreferrer">
+            Watch on YouTube ↗
+          </a>
+        )}
+      </article>
+    ))}
+  </section>
+</Layout>

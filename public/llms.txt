@@ -1,0 +1,30 @@
+# Hridyesh Bisht
+
+> Hridyesh Bisht is a documentation engineer working across technical
+> documentation, documentation architecture, developer experience, AI,
+> open source, and developer communities.
+
+Hridyesh's work focuses on making technical knowledge easier to create,
+discover, understand, and use.
+
+## About
+
+- [Home](https://hridyesh.dev/): Overview of Hridyesh's work and areas of focus.
+- [Projects](https://hridyesh.dev/projects): Projects, experiments, and things Hridyesh has built.
+- [Resume](https://hridyesh.dev/Hridyesh_Resume_2026.pdf): Current resume.
+
+## Writing
+
+- [Writing](https://hridyesh.dev/blogs): Technical articles and writing archive.
+
+## Talks
+
+- [Talks](https://hridyesh.dev/talks): Conference and community talks.
+
+## Open source and community
+
+- [Open source and community](https://hridyesh.dev/#community): Open-source contributions and developer community work.
+
+## Contact
+
+- [Contact](https://hridyesh.dev/contact): Contact information and ways to connect.

@@ -1,0 +1,28 @@
+# Build output
+dist/
+.astro/
+tests/
+
+# Dependencies
+node_modules/
+
+# Astro
+.env
+.env.production
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Testing
+coverage/
+.vitest/
+test-results/
+lcov.info
+*.lcov
+
+# Editor and OS files
+.DS_Store
+Thumbs.db

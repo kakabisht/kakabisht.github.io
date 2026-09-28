@@ -1,0 +1,126 @@
+---
+import { isHomeActive, isNavActive } from '../lib/nav';
+
+const pathname = Astro.url.pathname;
+
+const isHome = isHomeActive(pathname);
+const isTalks = isNavActive(pathname, 'talks');
+const isWriting = isNavActive(pathname, 'blogs');
+const isProjects = isNavActive(pathname, 'projects');
+const isContact = isNavActive(pathname, 'contact');
+---
+
+<header class="site-header site-shell">
+  <a
+    class="brand"
+    href="/"
+    aria-label="Hridyesh Bisht home"
+    aria-current={isHome ? 'page' : undefined}
+  >
+    Hridyesh Bisht
+  </a>
+
+  <div class="header-tools">
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="/" class:list={{ 'is-active': isHome }} aria-current={isHome ? 'page' : undefined}>
+        Home
+      </a>
+
+      <a href="/#work">Work</a>
+
+      <a
+        href="/talks"
+        class:list={{ 'is-active': isTalks }}
+        aria-current={isTalks ? 'page' : undefined}
+      >
+        Talks
+      </a>
+
+      <a
+        href="/blogs"
+        class:list={{ 'is-active': isWriting }}
+        aria-current={isWriting ? 'page' : undefined}
+      >
+        Writing
+      </a>
+
+      <a
+        href="/projects"
+        class:list={{ 'is-active': isProjects }}
+        aria-current={isProjects ? 'page' : undefined}
+      >
+        Projects
+      </a>
+
+      <a
+        href="/contact"
+        class:list={{ 'is-active': isContact }}
+        aria-current={isContact ? 'page' : undefined}
+      >
+        Contact
+      </a>
+
+      <a href="/Hridyesh_Resume_2026.pdf" target="_blank" rel="noopener noreferrer">
+        Resume ↗
+      </a>
+    </nav>
+
+    <div class="theme-control" aria-label="Color theme">
+      <span class="theme-name theme-name-light">Light</span>
+
+      <button
+        class="theme-toggle"
+        type="button"
+        role="switch"
+        aria-checked="false"
+        aria-label="Switch to dark theme"
+      >
+        <span class="theme-toggle-track" aria-hidden="true">
+          <span class="theme-icon theme-icon-light">☼</span>
+          <span class="theme-icon theme-icon-dark">☾</span>
+          <span class="theme-toggle-thumb"></span>
+        </span>
+      </button>
+
+      <span class="theme-name theme-name-dark">Dark</span>
+    </div>
+  </div>
+</header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.theme-toggle');
+  const root = document.documentElement;
+  const lightLabel = document.querySelector<HTMLElement>('.theme-name-light');
+  const darkLabel = document.querySelector<HTMLElement>('.theme-name-dark');
+  const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+
+  const setTheme = (theme: 'light' | 'dark', persist = true) => {
+    root.dataset.theme = theme;
+
+    if (persist) {
+      localStorage.setItem('theme', theme);
+    }
+
+    const dark = theme === 'dark';
+
+    button?.setAttribute('aria-checked', String(dark));
+    button?.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+
+    lightLabel?.classList.toggle('is-active', !dark);
+    darkLabel?.classList.toggle('is-active', dark);
+
+    if (themeColor) {
+      themeColor.content = dark ? '#171815' : '#f7f6f1';
+    }
+  };
+
+  const savedTheme = localStorage.getItem('theme');
+
+  const initialTheme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : 'light';
+
+  setTheme(initialTheme, false);
+
+  button?.addEventListener('click', () => {
+    setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+  });
+</script>
