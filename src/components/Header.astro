@@ -21,8 +21,13 @@ const isContact = isNavActive(pathname, 'contact');
   </a>
 
   <div class="header-tools">
+    <!-- Desktop navigation -->
     <nav class="main-nav" aria-label="Main navigation">
-      <a href="/" class:list={{ 'is-active': isHome }} aria-current={isHome ? 'page' : undefined}>
+      <a
+        href="/"
+        class:list={{ 'is-active': isHome }}
+        aria-current={isHome ? 'page' : undefined}
+      >
         Home
       </a>
 
@@ -60,10 +65,29 @@ const isContact = isNavActive(pathname, 'contact');
         Contact
       </a>
 
-      <a href="/Hridyesh_Resume_2026.pdf" target="_blank" rel="noopener noreferrer">
+      <a
+        href="/Hridyesh_Resume_2026.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         Resume ↗
       </a>
     </nav>
+
+    <!-- Mobile navigation -->
+    <button
+      class="mobile-menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+      aria-label="Open navigation menu"
+    >
+      <span class="mobile-menu-icon" aria-hidden="true">
+        <span></span>
+        <span></span>
+      </span>
+      <span>Menu</span>
+    </button>
 
     <div class="theme-control" aria-label="Color theme">
       <span class="theme-name theme-name-light">Light</span>
@@ -85,10 +109,90 @@ const isContact = isNavActive(pathname, 'contact');
       <span class="theme-name theme-name-dark">Dark</span>
     </div>
   </div>
+
+  <!-- Mobile menu -->
+  <nav
+    id="mobile-nav"
+    class="mobile-nav"
+    aria-label="Mobile navigation"
+    hidden
+  >
+    <div class="mobile-nav-primary">
+      <a
+        href="/"
+        class:list={{ 'is-active': isHome }}
+        aria-current={isHome ? 'page' : undefined}
+      >
+        Home
+      </a>
+
+      <a href="/#work">Work</a>
+
+      <a
+        href="/talks"
+        class:list={{ 'is-active': isTalks }}
+        aria-current={isTalks ? 'page' : undefined}
+      >
+        Talks
+      </a>
+
+      <a
+        href="/blogs"
+        class:list={{ 'is-active': isWriting }}
+        aria-current={isWriting ? 'page' : undefined}
+      >
+        Writing
+      </a>
+    </div>
+
+    <div class="mobile-nav-secondary">
+      <a
+        href="/projects"
+        class:list={{ 'is-active': isProjects }}
+        aria-current={isProjects ? 'page' : undefined}
+      >
+        Projects
+      </a>
+
+      <a
+        href="/contact"
+        class:list={{ 'is-active': isContact }}
+        aria-current={isContact ? 'page' : undefined}
+      >
+        Contact
+      </a>
+
+      <a
+        href="/Hridyesh_Resume_2026.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Resume ↗
+      </a>
+    </div>
+
+    <div class="mobile-nav-external">
+      <a
+        href="https://github.com/kakabisht"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub ↗
+      </a>
+
+      <a
+        href="https://www.linkedin.com/in/hridyesh-bisht-223406133/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        LinkedIn ↗
+      </a>
+    </div>
+  </nav>
 </header>
 
 <script>
-  const button = document.querySelector<HTMLButtonElement>('.theme-toggle');
+  const themeButton = document.querySelector<HTMLButtonElement>('.theme-toggle');
   const root = document.documentElement;
   const lightLabel = document.querySelector<HTMLElement>('.theme-name-light');
   const darkLabel = document.querySelector<HTMLElement>('.theme-name-dark');
@@ -103,8 +207,11 @@ const isContact = isNavActive(pathname, 'contact');
 
     const dark = theme === 'dark';
 
-    button?.setAttribute('aria-checked', String(dark));
-    button?.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    themeButton?.setAttribute('aria-checked', String(dark));
+    themeButton?.setAttribute(
+      'aria-label',
+      dark ? 'Switch to light theme' : 'Switch to dark theme'
+    );
 
     lightLabel?.classList.toggle('is-active', !dark);
     darkLabel?.classList.toggle('is-active', dark);
@@ -116,11 +223,46 @@ const isContact = isNavActive(pathname, 'contact');
 
   const savedTheme = localStorage.getItem('theme');
 
-  const initialTheme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : 'light';
+  const initialTheme =
+    savedTheme === 'dark' || savedTheme === 'light'
+      ? savedTheme
+      : 'light';
 
   setTheme(initialTheme, false);
 
-  button?.addEventListener('click', () => {
+  themeButton?.addEventListener('click', () => {
     setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+  });
+
+  // Mobile navigation
+  const menuButton =
+    document.querySelector<HTMLButtonElement>('.mobile-menu-toggle');
+
+  const mobileNav =
+    document.querySelector<HTMLElement>('#mobile-nav');
+
+  const setMobileMenu = (open: boolean) => {
+    menuButton?.setAttribute('aria-expanded', String(open));
+
+    menuButton?.setAttribute(
+      'aria-label',
+      open ? 'Close navigation menu' : 'Open navigation menu'
+    );
+
+    if (mobileNav) {
+      mobileNav.hidden = !open;
+    }
+  };
+
+  menuButton?.addEventListener('click', () => {
+    const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+
+    setMobileMenu(!isOpen);
+  });
+
+  mobileNav?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      setMobileMenu(false);
+    });
   });
 </script>
