@@ -109,17 +109,41 @@ Technical content is written with clear headings, explicit terminology, self-con
 
 ## 📝 Writing
 
-Writing is currently managed through WordPress and retrieved through the WordPress.com public API.
+### Source and synchronization
 
-The homepage displays the latest posts, while `/blogs` provides the complete writing archive.
+[WordPress](https://programmerprodigy.code.blog/) is the source of truth for the writing archive. The sync reads the [public WordPress.com REST API](https://public-api.wordpress.com/wp/v2/sites/programmerprodigy.code.blog/posts) without credentials. The site's direct `/wp-json/wp/v2/posts` URL returned HTTP 404. The working endpoint returns up to 100 published posts per request and reports the archive size and page count in `X-WP-Total` and `X-WP-TotalPages`.
 
-The WordPress integration is isolated in:
+The script replaces `src/data/wordpress-posts.json` only after it fetches and validates the complete archive. It keeps titles, dates, excerpts, and other listing metadata. Astro builds the complete `/blogs` archive in publication order and uses the same snapshot for the homepage's three recently updated articles. The links open the original WordPress articles.
 
-```text
-src/data/wordpress.ts
+GitHub Actions runs **Sync WordPress archive** every 15 minutes on the default branch. When the snapshot changes, the workflow runs tests, builds Astro, and validates the generated archive. It then pushes only the updated snapshot so Vercel's existing Git integration can deploy it to the custom domain. An unchanged snapshot skips the build and push. A full refresh picks up edits and removes any posts that WordPress has deleted or unpublished.
+
+### Setup and manual runs
+
+1. After production rollout is approved, merge the workflow and its initial snapshot to the default branch. In Vercel, confirm the project is connected to this repository and its Production branch tracks the GitHub default branch (`master`).
+2. Confirm GitHub Actions is enabled and repository rules allow this workflow's built-in token to push the generated snapshot to the default branch. The workflow requests `contents: write` and needs no repository secrets. The existing GitHub-managed Pages workflow is independent of the site's Vercel deployment.
+3. In GitHub, open **Actions → Sync WordPress archive → Run workflow**, select the default branch, and leave **Publish changes through the existing Vercel Git integration** unchecked for a dry run. Enable it for an approved production run. A publishing run pushes only if it finds a change. Confirm the first changed sync in Vercel's deployment log and on the public `/blogs` page.
+
+Use Node.js 24 for the same local environment as the workflow.
+
+```bash
+npm ci
+npm run sync:wordpress
+npm test
+npm run build
+npm run validate:blogs
+npm run preview
 ```
 
-This allows the presentation layer to remain independent of the content source.
+### WordPress webhooks
+
+The [WordPress.com webhook documentation](https://wordpress.com/support/webhooks/) describes an admin-only settings page for non-plugin-enabled sites. The source blog's [webhook settings](https://programmerprodigy.code.blog/wp-admin/options-general.php?page=webhooks) redirect to sign-in, so an administrator would need to confirm availability. If a receiver is added later, select **Add webhook**, choose `publish_post`, and point it at the HTTPS receiver. WordPress sends this event for new posts and edits to published posts. The receiver would need to authenticate WordPress requests and dispatch the workflow using server-side GitHub credentials. Keep the scheduled sync to reconcile deletions and unpublishing. This integration uses scheduled sync as its trigger.
+
+### Troubleshooting
+
+- **WordPress errors** Review the Actions log for the failed API page or HTTP status. The script retries transient failures once, respects short `Retry-After` values, and keeps the last successful snapshot if a request or pagination check fails. Run a manual sync once WordPress recovers.
+- **Push errors** Check token permissions and default-branch rules. If another commit reached the branch during sync, rerun against the latest branch. The workflow uses an ordinary Git push.
+- **Vercel errors** If Actions pushed the snapshot, check the matching commit in Vercel for rejected bot commits, skipped builds, or build errors. Redeploy the commit in Vercel after resolving the failure. Sync compares against the committed snapshot, so a repeat run with identical WordPress data skips the push.
+- **Missing scheduled runs** GitHub may delay scheduled runs and may disable them after 60 days of public repository inactivity. Check the workflow's status in Actions and re-enable it if needed. [GitHub Actions schedule documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
 
 ## 🎤 Talks
 

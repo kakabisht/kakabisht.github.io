@@ -15,7 +15,9 @@
     "stylelint": "stylelint \"src/**/*.css\"",
     "stylelint:fix": "stylelint \"src/**/*.css\" --fix",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "sync:wordpress": "node scripts/sync-wordpress.ts",
+    "validate:blogs": "node scripts/validate-blog-build.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
@@ -24,6 +26,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
     "@eslint/js": "^10.0.1",
+    "entities": "^4.5.0",
     "eslint": "^10.11.0",
     "eslint-plugin-astro": "^3.2.1",
     "globals": "^17.12.0",
@@ -33,6 +36,7 @@
     "stylelint-config-standard": "^40.0.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.70.1",
+    "ultrahtml": "^1.7.0",
     "vitest": "^5.0.2"
   },
   "allowScripts": {

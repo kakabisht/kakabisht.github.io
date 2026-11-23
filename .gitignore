@@ -1,7 +1,8 @@
 # Build output
 dist/
 .astro/
-tests/
+tests/*
+!tests/wordpress.test.ts
 
 # Dependencies
 node_modules/

@@ -1,9 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { getWordPressPosts } from '../data/wordpress';
+import posts from '../data/wordpress-posts.json';
 import { formatPostDate } from '../lib/date';
-
-const posts = await getWordPressPosts();
 ---
 
 <Layout
@@ -31,24 +29,94 @@ const posts = await getWordPressPosts();
       <h2 id="archive-title">Writing</h2>
     </div>
 
-    <div class="writing-list">
-      {posts.map((post) => (
-        <a class="writing-item" href={post.URL} target="_blank" rel="noopener noreferrer">
-          <time class="writing-date" datetime={post.date}>
-            {formatPostDate(post.date)}
-          </time>
+    {posts.length === 0 ? (
+      <p>There are no published articles.</p>
+    ) : (
+      <div class="writing-list">
+        {posts.map((post) => {
+          const topics = post.categories.length ? post.categories : post.tags;
 
-          <span class="writing-title">{post.title}</span>
+          return (
+            <a
+              class="writing-item"
+              href={post.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-labelledby={`article-title-${post.id} read-article-${post.id}`}
+            >
+              {post.date ? (
+                <time class="writing-date" datetime={post.date}>
+                  {formatPostDate(post.date)}
+                </time>
+              ) : (
+                <span class="writing-date" aria-hidden="true"></span>
+              )}
 
-          <span class="writing-arrow" aria-hidden="true">
-            ↗
-          </span>
-        </a>
-      ))}
-    </div>
+              <div class="archive-item-body">
+                {post.imageUrl && (
+                  <img
+                    class="archive-image"
+                    src={post.imageUrl}
+                    alt={post.imageAlt}
+                    width="160"
+                    height="90"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
+                <div>
+                  <h3 class="writing-title" id={`article-title-${post.id}`}>
+                    {post.title}
+                  </h3>
+                  {post.excerpt && <p class="archive-excerpt">{post.excerpt}</p>}
+                  {topics.length > 0 && <p class="archive-meta">{topics.join(' · ')}</p>}
+                  <span class="archive-meta" id={`read-article-${post.id}`}>
+                    Read article
+                  </span>
+                </div>
+              </div>
+
+              <span class="writing-arrow" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+          );
+        })}
+      </div>
+    )}
   </section>
 
   <div class="ornament final-ornament" aria-hidden="true">
     ⁂
   </div>
 </Layout>
+
+<style>
+  .archive-item-body {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    overflow-wrap: anywhere;
+  }
+
+  .archive-image {
+    flex-shrink: 0;
+    width: clamp(64px, 16vw, 160px);
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .archive-item-body .writing-title {
+    margin: 0;
+    letter-spacing: inherit;
+    font-weight: inherit;
+  }
+
+  .archive-excerpt,
+  .archive-meta {
+    margin: 0.35rem 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+</style>
