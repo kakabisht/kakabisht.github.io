@@ -1,0 +1,409 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const experience = [
+  {
+    company: 'Dash0',
+    role: 'Content Engineer',
+    location: 'Remote, India',
+    dates: 'Aug 2026 – Nov 2026',
+    highlights: [
+      'Built a metadata pipeline to classify and enrich documentation content. An LLM proposed about 250 tags for a 200-document sample; I validated them (with AI assistance, then manually) and reduced them to about 70, merging duplicates such as OTel and OpenTelemetry and removing needlessly specific tags.',
+      'Made documentation discoverable for AI agents and LLMs: automated llms.txt updates, added explicit discovery guidance, structured content for AI consumption, and introduced a copy-as-Markdown feature.',
+      'Introduced page-level feedback and improved metadata, tags, and internal links.'
+    ]
+  },
+  {
+    company: 'SUSE',
+    role: 'Technical Knowledge Specialist',
+    location: 'Bengaluru, India',
+    dates: 'Mar 2024 – Aug 2026',
+    highlights: [
+      "Documented Rancher Fleet and SUSE NeuVector. Fleet's documentation grew from 40 to 90 pages, and its contributors from 5 to 11, while I worked on it.",
+      'Led the consolidation of three GitHub repositories (thousands of Markdown files) into one single-source repository shared by Fleet and Rancher Continuous Delivery, removing more than 30 broken and duplicate pages. GitHub Actions validate navigation, cross-references, and metadata and synchronise branches, saving each writer about two hours a week.',
+      'Wrote code, merged into Rancher Fleet, that publishes release notes automatically.',
+      "Designed the structure and AI-agent workflow behind Fleet's Best Practices guide.",
+      'Added a tag that lets developers publish minor fixes without writer review.',
+      "Built LLM tools and a documentation MCP agent to find gaps and inconsistencies, and contributed to SUSE's MCP solution.",
+      'Analysed feedback data to address documentation gaps (40% improvement in positive feedback). GitHub workflows improved efficiency by 20%.'
+    ]
+  },
+  {
+    company: 'OutSystems',
+    role: 'Technical Knowledge Specialist',
+    location: 'Bengaluru, India',
+    dates: 'Sep 2022 – Mar 2024',
+    highlights: [
+      'Wrote documentation and training courses for OutSystems Developer Cloud on monitoring, deployment, data access, external integrations, workflows, and serverless infrastructure.',
+      'Bridged customer feedback and product developers, turning user problems into content changes. Feedback analysis led to a 15% improvement in positive feedback.',
+      'Built GitHub workflows to validate documentation, improving efficiency by 30%.'
+    ]
+  },
+  {
+    company: 'Global Payex',
+    role: 'Software Engineering Trainee (Java)',
+    location: 'Mumbai, India',
+    dates: 'Jun 2022 – Sep 2022',
+    highlights: [
+      'Integrated Apache Kafka pipelines with AWS in a private enterprise environment for a banking client to optimise B2B remittance advice processing, reducing data-processing time by 20%.'
+    ]
+  }
+];
+
+const samples = [
+  {
+    title: 'Fleet: OCI Storage',
+    source: 'Rancher Fleet',
+    url: 'https://fleet.rancher.io/how-tos-for-users/oci-storage',
+    note: 'Opens with the problem it solves (etcd size limits), then prerequisites, setup options, a field reference, and verification commands, with warnings where readers would otherwise get stuck.'
+  },
+  {
+    title: 'Fleet: Best Practices',
+    source: 'Rancher Fleet',
+    url: 'https://fleet.rancher.io/tutorials/best-practices',
+    note: 'I designed the structure and the AI-agent workflow. The agent drafted from the project’s knowledge base and YouTube transcripts; I rewrote the wording, added examples, and had developers review it. The agent got the default rollout values wrong in “Managing Rollouts and Image Pull Storms”, and I corrected them by hand. Developers and customers told me in person at SUSECON 2026 that it helped them.'
+  },
+  {
+    title: 'Fleet: Install and Use Fleet CLI',
+    source: 'Rancher Fleet',
+    url: 'https://fleet.rancher.io/how-tos-for-users/install-use-fleet-cli',
+    note: 'Says what works without a cluster and splits troubleshooting between the management and target clusters.'
+  },
+  {
+    title: 'AWS Monitoring',
+    source: 'SigNoz',
+    url: 'https://signoz.io/guides/aws-monitoring/',
+    note: 'A worked example follows one slow request from metrics to a trace to logs.'
+  },
+  {
+    title: 'Event-driven architecture in ODC',
+    source: 'OutSystems',
+    url: 'https://success.outsystems.com/documentation/outsystems_developer_cloud/building_apps/about_event_driven_architecture/event_driven_architecture_in_odc/',
+    note: 'Explains the publisher/subscriber model with a worked webstore example and states the limits readers hit (queue size, handler timeout).'
+  },
+  {
+    title: 'Merge the work',
+    source: 'OutSystems',
+    url: 'https://success.outsystems.com/documentation/outsystems_developer_cloud/building_apps/merge_the_work/',
+    note: 'Starts from the team scenario and explains each conflict option and its consequence.'
+  }
+];
+
+const openSource = [
+  {
+    name: 'AsyncAPI',
+    detail:
+      'Google Season of Docs, May 2023 – Jan 2024. Wrote documentation on server configuration, reusable components, and complex schemas, and built interactive Killercoda scenarios on the AsyncAPI specification.'
+  },
+  {
+    name: 'SigNoz',
+    detail:
+      'Freelance technical writer and reviewer, Aug 2024 – Jul 2025. Wrote guides on tracing, cloud and serverless infrastructure, and AWS monitoring; reviewed other writers’ documentation; mentored two technical writers through their first contributions.'
+  },
+  {
+    name: 'Rancher Fleet',
+    detail: 'Code contribution that publishes release notes automatically.'
+  },
+  {
+    name: 'Prometheus',
+    detail: 'Documentation issues and bugs fixed, including Alertmanager issue 4982.',
+    url: 'https://github.com/prometheus/alertmanager/issues/4982'
+  }
+];
+
+const community = [
+  'AWS Community Builder since 2020.',
+  'Google Developer Groups (GDG) Lead, Dehradun: organising tech events.',
+  'Co-founder, Doon Tech Community: meetups in my hometown so local developers can connect, share, and learn.',
+  'Google Developer Student Clubs (DSC) Lead, 2021–22; Google Cloud Facilitator, 2020–21.',
+  'Reviewer, AWS for Non-Engineers by Hiroko Nishimura (Manning Publications).',
+  'Volunteered at Pune technology events (Google Developer Groups, AWS User Group) and helped organise my college’s technical fest.'
+];
+
+const awards = [
+  'Top 8 Technical Content Creator of 2022 in the AWS Community Builders programme (out of 1,500).',
+  'Top 35, Document360 Global Writers Awards 2025.'
+];
+
+const skills = [
+  {
+    group: 'Technical writing and documentation',
+    items: [
+      'Technical writing',
+      'Docs-as-code',
+      'Documentation architecture',
+      'Content migration',
+      'Release notes',
+      'API documentation',
+      'Markdown',
+      'MDX',
+      'AsciiDoc',
+      'Diátaxis',
+      'Git',
+      'GitHub Actions',
+      'CI/CD',
+      'SEO',
+      'llms.txt',
+      'Content metadata and tagging'
+    ]
+  },
+  {
+    group: 'AI and automation',
+    items: [
+      'Large Language Models (LLMs)',
+      'Model Context Protocol (MCP)',
+      'AI agents',
+      'Context engineering',
+      'Claude skills',
+      'AFDocs'
+    ]
+  },
+  {
+    group: 'Languages and cloud',
+    items: [
+      'Python',
+      'Bash',
+      'Java 11',
+      'SQL',
+      'AWS',
+      'Linux',
+      'Docker',
+      'Kubernetes',
+      'GitOps (Rancher Fleet)',
+      'Apache Kafka',
+      'Apache NiFi',
+      'Airflow',
+      'DynamoDB',
+      'S3',
+      'PostgreSQL',
+      'MongoDB'
+    ]
+  },
+  {
+    group: 'Observability and frameworks',
+    items: [
+      'OpenTelemetry',
+      'SigNoz',
+      'Grafana',
+      'Prometheus',
+      'Jaeger',
+      'OpenSearch',
+      'Pyroscope',
+      'Perses',
+      'AsyncAPI',
+      'Killercoda',
+      'OpenAPI',
+      'OutSystems Developer Cloud',
+      'Flask',
+      'Boto3'
+    ]
+  }
+];
+
+const certifications = [
+  'AWS Certified Solutions Architect – Associate',
+  'AWS Certified Cloud Practitioner',
+  'OutSystems Certified Cloud Developer',
+  'Designing REST APIs and Building REST APIs with the OpenAPI specification (courses)'
+];
+
+const approach = [
+  'Documentation belongs in the development and release workflow, not after it: documentation in the definition of done, tested code examples, release notes as a pipeline output.',
+  'A shared content-type model, such as Diátaxis, tells contributors where each piece belongs.',
+  'Repository architecture should follow ownership and access boundaries, not just the number of repositories.',
+  'Tools should fit the job, not the habit.',
+  'Automated checks should flag problems rather than silently fix them, with people kept in the loop. That applies especially to AI-drafted content, which I correct and have reviewed.',
+  'Documentation should be discoverable by AI agents as well as people: llms.txt, metadata, and discovery guidance.'
+];
+---
+
+<Layout
+  title="About"
+  description="Experience, selected documentation work, skills, and recognition for Hridyesh Bisht."
+>
+  <section class="page-intro">
+    <p class="eyebrow">About</p>
+    <h1>Experience and selected work</h1>
+    <p class="lede">
+      Documentation for developers and platform engineers at Dash0, SUSE, and OutSystems, and in
+      open source.
+    </p>
+  </section>
+
+  <div class="ornament" aria-hidden="true">
+    ⁂
+  </div>
+
+  <section class="list-section" id="experience" aria-labelledby="experience-title">
+    <div class="section-heading">
+      <p class="eyebrow">Work</p>
+      <h2 id="experience-title">Experience</h2>
+    </div>
+
+    {experience.map((job) => (
+      <article class="list-item">
+        <div class="list-meta">
+          <span>{job.dates}</span>
+          <span>{job.location}</span>
+        </div>
+        <h2>
+          {job.role}, {job.company}
+        </h2>
+        <ul class="about-list">
+          {job.highlights.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </article>
+    ))}
+  </section>
+
+  <section class="section" id="documentation" aria-labelledby="documentation-title">
+    <div class="section-heading">
+      <p class="eyebrow">Portfolio</p>
+      <h2 id="documentation-title">Selected documentation</h2>
+    </div>
+
+    <div class="community-list">
+      {samples.map((sample) => (
+        <div class="community-item">
+          <p class="eyebrow">{sample.source}</p>
+          <div>
+            <a class="text-link" href={sample.url} target="_blank" rel="noopener noreferrer">
+              {sample.title} ↗
+            </a>
+            <p>{sample.note}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" id="open-source" aria-labelledby="open-source-title">
+    <div class="section-heading">
+      <p class="eyebrow">Open source & community</p>
+      <h2 id="open-source-title">Contributions</h2>
+    </div>
+
+    <div class="community-list">
+      {openSource.map((item) => (
+        <div class="community-item">
+          <p class="eyebrow">{item.name}</p>
+          <p>
+            {item.detail}
+            {item.url && (
+              <>
+                {' '}
+                <a href={item.url} target="_blank" rel="noopener noreferrer">
+                  View ↗
+                </a>
+              </>
+            )}
+          </p>
+        </div>
+      ))}
+      <div class="community-item">
+        <p class="eyebrow">Community</p>
+        <ul class="about-list">
+          {community.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="recognition" aria-labelledby="recognition-title">
+    <div class="section-heading">
+      <p class="eyebrow">Recognition</p>
+      <h2 id="recognition-title">Awards</h2>
+    </div>
+
+    <ul class="about-list">
+      {awards.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section" id="skills" aria-labelledby="skills-title">
+    <div class="section-heading">
+      <p class="eyebrow">Skills</p>
+      <h2 id="skills-title">Tools and practices</h2>
+    </div>
+
+    <div class="community-list">
+      {skills.map((group) => (
+        <div class="community-item">
+          <p class="eyebrow">{group.group}</p>
+          <div class="tags">
+            {group.items.map((item) => (
+              <span>{item}</span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" id="education" aria-labelledby="education-title">
+    <div class="section-heading">
+      <p class="eyebrow">Education</p>
+      <h2 id="education-title">Education and certifications</h2>
+    </div>
+
+    <div class="community-list">
+      <div class="community-item">
+        <p class="eyebrow">Degree</p>
+        <p>
+          B.Tech in Information Technology, Symbiosis Institute of Technology, 2022. CGPA 8.0/10.
+          Coursework: Software Engineering, Data Structures and Algorithms, Artificial Intelligence,
+          Computer Networks, Statistics, Big Data Analytics.
+        </p>
+      </div>
+      <div class="community-item">
+        <p class="eyebrow">Certifications</p>
+        <ul class="about-list">
+          {certifications.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="approach" aria-labelledby="approach-title">
+    <div class="section-heading">
+      <p class="eyebrow">Approach</p>
+      <h2 id="approach-title">How I work</h2>
+    </div>
+
+    <ul class="about-list">
+      {approach.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+  </section>
+
+  <div class="ornament final-ornament" aria-hidden="true">
+    ⁂
+  </div>
+</Layout>
+
+<style>
+  .about-list {
+    margin: 0;
+    padding-left: 1.2rem;
+    max-width: 760px;
+    color: var(--muted);
+  }
+
+  .about-list li + li {
+    margin-top: 0.5rem;
+  }
+
+  .community-item .text-link {
+    display: inline-block;
+    margin-bottom: 0.4rem;
+  }
+</style>

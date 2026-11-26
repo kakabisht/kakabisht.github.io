@@ -27,3 +27,7 @@ lcov.info
 # Editor and OS files
 .DS_Store
 Thumbs.db
+
+# Local handoff and planning notes
+daily-grind-handoff.md
+hridyesh-dev-missing-content.md

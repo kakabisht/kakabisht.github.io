@@ -2,6 +2,29 @@
 import Layout from '../layouts/Layout.astro';
 import posts from '../data/wordpress-posts.json';
 import { formatPostDate } from '../lib/date';
+
+const featuredSlugs = [
+  'building-a-coffee-shop-observability-lab-with-opentelemetry',
+  'your-telemetry-has-data-does-it-have-context',
+  'beyond-the-collector-how-the-open-source-observability-stack-fits-together',
+  'your-telemetry-doesnt-go-straight-to-the-backend',
+  'neuvector-for-kubernetes-security-and-compliance',
+  'microservices-at-edge-with-k3s-and-fleet',
+  'build-docs-as-code-apis',
+  'technical-writing-101'
+];
+
+const featuredPosts = featuredSlugs
+  .map((slug) => posts.find((post) => post.slug === slug))
+  .filter((post) => post !== undefined);
+
+const elsewhere = [
+  {
+    title: 'AWS Monitoring',
+    source: 'SigNoz guides',
+    url: 'https://signoz.io/guides/aws-monitoring/'
+  }
+];
 ---
 
 <Layout
@@ -22,6 +45,50 @@ import { formatPostDate } from '../lib/date';
   <div class="ornament" aria-hidden="true">
     ⁂
   </div>
+
+  {featuredPosts.length > 0 && (
+    <section class="section" aria-labelledby="featured-title">
+      <div class="section-heading">
+        <p class="eyebrow">Featured</p>
+        <h2 id="featured-title">Start here</h2>
+      </div>
+
+      <div class="writing-list">
+        {featuredPosts.map((post) => (
+          <a class="writing-item" href={post.url} target="_blank" rel="noopener noreferrer">
+            <span class="writing-date">{formatPostDate(post.date)}</span>
+            <span class="writing-title">{post.title}</span>
+            <span class="arrow" aria-hidden="true">
+              ↗
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="elsewhere-title">
+    <div class="section-heading">
+      <p class="eyebrow">Elsewhere</p>
+      <h2 id="elsewhere-title">Published elsewhere</h2>
+      <p class="wide-copy">
+        Guides for SigNoz (Aug 2024 – Jul 2025) on tracing, cloud and serverless infrastructure, and
+        AWS monitoring, and documentation for AsyncAPI through Google Season of Docs.
+      </p>
+    </div>
+
+    <div class="writing-list">
+      {elsewhere.map((item) => (
+        <a class="writing-item" href={item.url} target="_blank" rel="noopener noreferrer">
+          <span class="writing-date">{item.source}</span>
+          <span class="writing-title">{item.title}</span>
+          <span class="arrow" aria-hidden="true">
+            ↗
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
 
   <section class="writing-archive" aria-labelledby="archive-title">
     <div class="section-heading">

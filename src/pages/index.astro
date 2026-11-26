@@ -4,7 +4,7 @@ import { talks } from '../data/talks';
 import wordpressPosts from '../data/wordpress-posts.json';
 import { formatPostDate } from '../lib/date';
 
-const featuredTalks = talks.filter((talk) => talk.featured);
+const featuredTalks = talks;
 const posts = wordpressPosts
   .toSorted((a, b) => (b.modified ?? b.date ?? '').localeCompare(a.modified ?? a.date ?? ''))
   .slice(0, 3);
@@ -66,7 +66,7 @@ const personSchema = {
     'Model Context Protocol',
     'Open source'
   ],
-  sameAs: ['https://github.com/kakabisht', 'https://www.linkedin.com/in/hridyesh-bisht-223406133/']
+  sameAs: ['https://github.com/kakabisht', 'https://www.linkedin.com/in/hridyesh-bisht']
 };
 ---
 
@@ -159,7 +159,7 @@ const personSchema = {
     <div class="section-heading split-heading">
       <div>
         <p class="eyebrow">Speaking</p>
-        <h2 id="talks-title">Recent & upcoming talks</h2>
+        <h2 id="talks-title">Talks</h2>
       </div>
 
       <a class="text-link" href="/talks">
@@ -213,7 +213,10 @@ const personSchema = {
           open-source projects and programs.
         </p>
 
-        <p>Google Season of Docs · SigNoz · KubeWarden · NeuVector · Grafana</p>
+        <p>
+          AsyncAPI (Google Season of Docs) · SigNoz · Rancher Fleet · NeuVector · Prometheus ·
+          KubeWarden · Grafana
+        </p>
       </div>
 
       <div class="community-item">
@@ -288,6 +291,12 @@ const personSchema = {
         <span aria-hidden="true">↗</span>
       </a>
 
+      <a href="/about" class="directory-row">
+        <span class="directory-label">About</span>
+        <span>Experience, documentation samples, skills, and recognition</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+
       <a href="/projects" class="directory-row">
         <span class="directory-label">Projects</span>
         <span>Projects, experiments, and open-source work</span>
@@ -306,7 +315,7 @@ const personSchema = {
       </a>
 
       <a
-        href="https://www.linkedin.com/in/hridyesh-bisht-223406133/"
+        href="https://www.linkedin.com/in/hridyesh-bisht"
         target="_blank"
         rel="noopener noreferrer"
         class="directory-row"

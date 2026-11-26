@@ -4,6 +4,7 @@ import { isHomeActive, isNavActive } from '../lib/nav';
 const pathname = Astro.url.pathname;
 
 const isHome = isHomeActive(pathname);
+const isAbout = isNavActive(pathname, 'about');
 const isTalks = isNavActive(pathname, 'talks');
 const isWriting = isNavActive(pathname, 'blogs');
 const isProjects = isNavActive(pathname, 'projects');
@@ -23,15 +24,17 @@ const isContact = isNavActive(pathname, 'contact');
   <div class="header-tools">
     <!-- Desktop navigation -->
     <nav class="main-nav" aria-label="Main navigation">
-      <a
-        href="/"
-        class:list={{ 'is-active': isHome }}
-        aria-current={isHome ? 'page' : undefined}
-      >
+      <a href="/" class:list={{ 'is-active': isHome }} aria-current={isHome ? 'page' : undefined}>
         Home
       </a>
 
-      <a href="/#work">Work</a>
+      <a
+        href="/about"
+        class:list={{ 'is-active': isAbout }}
+        aria-current={isAbout ? 'page' : undefined}
+      >
+        About
+      </a>
 
       <a
         href="/talks"
@@ -65,11 +68,7 @@ const isContact = isNavActive(pathname, 'contact');
         Contact
       </a>
 
-      <a
-        href="/Hridyesh_Resume_2026.pdf"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
+      <a href="/Hridyesh_Resume_2026.pdf" target="_blank" rel="noopener noreferrer">
         Resume ↗
       </a>
     </nav>
@@ -111,22 +110,19 @@ const isContact = isNavActive(pathname, 'contact');
   </div>
 
   <!-- Mobile menu -->
-  <nav
-    id="mobile-nav"
-    class="mobile-nav"
-    aria-label="Mobile navigation"
-    hidden
-  >
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
     <div class="mobile-nav-primary">
-      <a
-        href="/"
-        class:list={{ 'is-active': isHome }}
-        aria-current={isHome ? 'page' : undefined}
-      >
+      <a href="/" class:list={{ 'is-active': isHome }} aria-current={isHome ? 'page' : undefined}>
         Home
       </a>
 
-      <a href="/#work">Work</a>
+      <a
+        href="/about"
+        class:list={{ 'is-active': isAbout }}
+        aria-current={isAbout ? 'page' : undefined}
+      >
+        About
+      </a>
 
       <a
         href="/talks"
@@ -162,26 +158,18 @@ const isContact = isNavActive(pathname, 'contact');
         Contact
       </a>
 
-      <a
-        href="/Hridyesh_Resume_2026.pdf"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
+      <a href="/Hridyesh_Resume_2026.pdf" target="_blank" rel="noopener noreferrer">
         Resume ↗
       </a>
     </div>
 
     <div class="mobile-nav-external">
-      <a
-        href="https://github.com/kakabisht"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
+      <a href="https://github.com/kakabisht" target="_blank" rel="noopener noreferrer">
         GitHub ↗
       </a>
 
       <a
-        href="https://www.linkedin.com/in/hridyesh-bisht-223406133/"
+        href="https://www.linkedin.com/in/hridyesh-bisht"
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -223,10 +211,7 @@ const isContact = isNavActive(pathname, 'contact');
 
   const savedTheme = localStorage.getItem('theme');
 
-  const initialTheme =
-    savedTheme === 'dark' || savedTheme === 'light'
-      ? savedTheme
-      : 'light';
+  const initialTheme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : 'light';
 
   setTheme(initialTheme, false);
 
@@ -235,19 +220,14 @@ const isContact = isNavActive(pathname, 'contact');
   });
 
   // Mobile navigation
-  const menuButton =
-    document.querySelector<HTMLButtonElement>('.mobile-menu-toggle');
+  const menuButton = document.querySelector<HTMLButtonElement>('.mobile-menu-toggle');
 
-  const mobileNav =
-    document.querySelector<HTMLElement>('#mobile-nav');
+  const mobileNav = document.querySelector<HTMLElement>('#mobile-nav');
 
   const setMobileMenu = (open: boolean) => {
     menuButton?.setAttribute('aria-expanded', String(open));
 
-    menuButton?.setAttribute(
-      'aria-label',
-      open ? 'Close navigation menu' : 'Open navigation menu'
-    );
+    menuButton?.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
 
     if (mobileNav) {
       mobileNav.hidden = !open;

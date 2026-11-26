@@ -10,7 +10,9 @@ discover, understand, and use.
 ## About
 
 - [Home](https://hridyesh.dev/): Overview of Hridyesh's work and areas of focus.
+- [About](https://hridyesh.dev/about): Experience, selected documentation work, skills, education, and recognition.
 - [Projects](https://hridyesh.dev/projects): Projects, experiments, and things Hridyesh has built.
+- [The Daily Grind](https://hridyesh.dev/projects/daily-grind/): Interactive coffee-shop demo of OpenTelemetry traces, metrics, and logs.
 - [Resume](https://hridyesh.dev/Hridyesh_Resume_2026.pdf): Current resume.
 
 ## Writing

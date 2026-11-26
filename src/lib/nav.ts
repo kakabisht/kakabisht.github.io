@@ -1,4 +1,5 @@
 const SECTION_PATHS = {
+  about: '/about',
   talks: '/talks',
   blogs: '/blogs',
   projects: '/projects',

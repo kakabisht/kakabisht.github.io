@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Daily Grind · Hridyesh Bisht</title>
+    <meta
+      name="description"
+      content="An interactive coffee shop that shows how OpenTelemetry traces, metrics, and logs follow an order across three services."
+    />
+    <meta name="author" content="Hridyesh Bisht" />
+    <meta name="theme-color" content="#f7f6f1" />
+    <link rel="canonical" href="https://hridyesh.dev/projects/daily-grind/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="The Daily Grind · Hridyesh Bisht" />
+    <meta
+      property="og:description"
+      content="Order a coffee, then follow it through traces, metrics, and logs."
+    />
+    <meta property="og:url" content="https://hridyesh.dev/projects/daily-grind/" />
+    <meta property="og:site_name" content="Hridyesh Bisht" />
+    <meta property="og:image" content="https://hridyesh.dev/projects/daily-grind/og.jpg" />
+    <meta property="og:image:alt" content="The Daily Grind coffee shop app" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The Daily Grind · Hridyesh Bisht" />
+    <meta
+      name="twitter:description"
+      content="Order a coffee, then follow it through traces, metrics, and logs."
+    />
+    <meta name="twitter:image" content="https://hridyesh.dev/projects/daily-grind/og.jpg" />
+    <script>
+      try {
+        const t = localStorage.getItem('theme');
+        if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+      } catch {
+        /* ignore */
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f7f6f1;
+        --surface: #efede6;
+        --surface-2: #e7e4db;
+        --text: #191a17;
+        --muted: #686a63;
+        --line: #d8d5cc;
+        --accent: #66734b;
+        --warm: #a0643c;
+        --wall: #ebe4d6;
+        --wood: #b98a5e;
+        --wood-dark: #8a6240;
+        --board: #2f3a2c;
+        --chalk: #f2efe4;
+        --code-bg: #efede6;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme='light']) {
+          color-scheme: dark;
+          --bg: #171815;
+          --surface: #20211e;
+          --surface-2: #292a26;
+          --text: #efeee8;
+          --muted: #a7a79e;
+          --line: #3a3b35;
+          --accent: #b9c58d;
+          --warm: #d9a074;
+          --wall: #23241f;
+          --wood: #6f5238;
+          --wood-dark: #4f3a27;
+          --board: #11150f;
+          --chalk: #e6e2d4;
+          --code-bg: #11120f;
+        }
+      }
+      :root[data-theme='dark'] {
+        color-scheme: dark;
+        --bg: #171815;
+        --surface: #20211e;
+        --surface-2: #292a26;
+        --text: #efeee8;
+        --muted: #a7a79e;
+        --line: #3a3b35;
+        --accent: #b9c58d;
+        --warm: #d9a074;
+        --wall: #23241f;
+        --wood: #6f5238;
+        --wood-dark: #4f3a27;
+        --board: #11150f;
+        --chalk: #e6e2d4;
+        --code-bg: #11120f;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 16px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+      }
+      main {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 28px 20px 80px;
+      }
+      a {
+        color: inherit;
+      }
+      .back {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+      .back:hover {
+        color: var(--text);
+      }
+      .eyebrow {
+        color: var(--accent);
+        font-size: 0.75rem;
+        font-weight: 750;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin: 28px 0 6px;
+      }
+      h1 {
+        font-size: clamp(2rem, 5vw, 3rem);
+        line-height: 1.1;
+        margin: 0 0 12px;
+      }
+      h2 {
+        font-size: 1.35rem;
+        margin: 0 0 10px;
+      }
+      .lede {
+        color: var(--muted);
+        max-width: 680px;
+        margin: 0 0 10px;
+      }
+      .links {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+        font-size: 0.9rem;
+      }
+      .badge {
+        display: inline-block;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 2px 10px;
+        font-size: 0.78rem;
+        color: var(--muted);
+        margin: 14px 0 0;
+      }
+      .scene {
+        margin-top: 24px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        overflow: hidden;
+        background: var(--wall);
+      }
+      .scene svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .hit {
+        cursor: pointer;
+        outline: none;
+      }
+      .hit .glow {
+        fill: none;
+        stroke: var(--accent);
+        stroke-width: 3;
+        stroke-dasharray: 6 5;
+        opacity: 0;
+        transition: opacity 0.15s;
+      }
+      .hit:hover .glow,
+      .hit:focus-visible .glow {
+        opacity: 1;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 16px 0 0;
+      }
+      button,
+      select {
+        font: inherit;
+        font-size: 0.9rem;
+        color: var(--text);
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 7px 14px;
+        cursor: pointer;
+      }
+      button:hover {
+        border-color: var(--accent);
+      }
+      button:focus-visible,
+      select:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .primary {
+        background: var(--text);
+        color: var(--bg);
+        border-color: var(--text);
+      }
+      .panel {
+        margin-top: 18px;
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--surface);
+        min-height: 120px;
+      }
+      .panel p {
+        margin: 0 0 10px;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin: 10px 0;
+      }
+      .grid button {
+        border-radius: 8px;
+        text-align: left;
+      }
+      .grid button[aria-pressed='true'] {
+        border-color: var(--accent);
+        box-shadow: inset 0 0 0 1px var(--accent);
+      }
+      pre {
+        background: var(--code-bg);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 12px;
+        font: 0.78rem/1.55 ui-monospace, SFMono-Regular, Menlo, monospace;
+        overflow-x: auto;
+        margin: 8px 0;
+        white-space: pre;
+      }
+      .steps {
+        list-style: none;
+        padding: 0;
+        margin: 8px 0;
+      }
+      .steps li {
+        padding: 3px 0;
+        color: var(--muted);
+      }
+      .steps li.done {
+        color: var(--text);
+      }
+      .steps li.done::before {
+        content: '✓ ';
+        color: var(--accent);
+      }
+      .steps li.now::before {
+        content: '… ';
+        color: var(--warm);
+      }
+      .steps li:not(.done):not(.now)::before {
+        content: '○ ';
+      }
+      .dev {
+        margin-top: 18px;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+        font-size: 0.9rem;
+      }
+      .dev label {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      #metrics[hidden] {
+        display: none;
+      }
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 14px;
+      }
+      .gallery figure {
+        margin: 0;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow: hidden;
+        background: var(--surface);
+      }
+      .gallery img {
+        display: block;
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        object-position: top left;
+      }
+      .gallery figcaption {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      .gallery a {
+        text-decoration: none;
+      }
+      section.block {
+        margin-top: 48px;
+      }
+      dialog {
+        max-width: 560px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--bg);
+        color: var(--text);
+        padding: 24px;
+      }
+      dialog::backdrop {
+        background: rgb(0 0 0 / 45%);
+      }
+      dialog ul {
+        padding-left: 1.2rem;
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+      }
+      @media (max-width: 620px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="/projects">← Projects</a>
+
+      <p class="eyebrow">Observability lab</p>
+      <h1>The Daily Grind</h1>
+      <p class="lede">
+        A coffee shop built from three services (order-api, inventory-service, barista-service) and
+        PostgreSQL, instrumented with OpenTelemetry. Order a coffee, ask where it is, and follow it
+        through the logs, traces, and metrics it leaves behind.
+      </p>
+      <div class="links">
+        <a href="https://github.com/kakabisht/Coffee-shop-observability" target="_blank" rel="noopener noreferrer">Repository ↗</a>
+        <a href="https://dev.to/aws-builders/building-a-coffee-opentelemetry-observability-stack-open-source-vs-dash0-f9o" target="_blank" rel="noopener noreferrer">Blog post ↗</a>
+      </div>
+      <p class="badge" id="data-badge">Simulated in your browser · metrics reset on reload</p>
+
+      <div class="scene">
+        <svg viewBox="0 0 960 420" role="group" aria-label="Coffee shop scene. Each object is a button.">
+          <!-- wall & floor -->
+          <rect width="960" height="420" fill="var(--wall)" />
+          <rect y="330" width="960" height="90" fill="var(--surface-2)" />
+
+          <!-- menu board -->
+          <g class="hit" data-action="order" tabindex="0" role="button" aria-label="Menu board: order a coffee">
+            <rect x="60" y="18" width="250" height="170" rx="8" fill="var(--board)" stroke="var(--wood-dark)" stroke-width="8" />
+            <text x="185" y="56" text-anchor="middle" fill="var(--chalk)" font-size="22" font-weight="700">MENU</text>
+            <text x="90" y="90" fill="var(--chalk)" font-size="15">Espresso</text>
+            <text x="280" y="90" text-anchor="end" fill="var(--chalk)" font-size="15">2.80</text>
+            <text x="90" y="118" fill="var(--chalk)" font-size="15">Cappuccino</text>
+            <text x="280" y="118" text-anchor="end" fill="var(--chalk)" font-size="15">4.20</text>
+            <text x="90" y="146" fill="var(--chalk)" font-size="15">Cold brew</text>
+            <text x="280" y="146" text-anchor="end" fill="var(--chalk)" font-size="15">4.40</text>
+            <text x="185" y="174" text-anchor="middle" fill="var(--chalk)" font-size="11" opacity="0.7">tap to order</text>
+            <rect class="glow" x="48" y="6" width="274" height="194" rx="12" />
+          </g>
+
+          <!-- telescope -->
+          <g class="hit" data-action="telescope" tabindex="0" role="button" aria-label="Telescope: observability easter egg">
+            <rect x="840" y="70" width="90" height="120" rx="6" fill="var(--surface)" stroke="var(--line)" stroke-width="3" />
+            <circle cx="885" cy="110" r="3" fill="var(--muted)" />
+            <circle cx="870" cy="95" r="2" fill="var(--muted)" />
+            <circle cx="905" cy="140" r="2" fill="var(--muted)" />
+            <g transform="rotate(-28 860 250)">
+              <rect x="820" y="225" width="90" height="22" rx="6" fill="var(--wood-dark)" />
+              <rect x="904" y="221" width="16" height="30" rx="4" fill="var(--accent)" />
+            </g>
+            <line x1="860" y1="255" x2="835" y2="330" stroke="var(--wood-dark)" stroke-width="5" />
+            <line x1="860" y1="255" x2="885" y2="330" stroke="var(--wood-dark)" stroke-width="5" />
+            <rect class="glow" x="805" y="60" width="140" height="280" rx="12" />
+          </g>
+
+          <!-- counter -->
+          <rect x="40" y="250" width="760" height="100" fill="var(--wood)" />
+          <rect x="30" y="240" width="780" height="16" rx="4" fill="var(--wood-dark)" />
+
+          <!-- espresso machine (decor) -->
+          <g aria-hidden="true">
+            <rect x="350" y="150" width="120" height="90" rx="8" fill="var(--muted)" />
+            <rect x="365" y="165" width="90" height="22" rx="4" fill="var(--surface)" />
+            <text x="410" y="181" text-anchor="middle" font-size="11" fill="var(--text)" id="machine-label">idle</text>
+            <rect x="398" y="195" width="24" height="12" fill="var(--text)" />
+            <path id="steam" d="M405 145 q8 -12 0 -24 M418 145 q8 -12 0 -24" stroke="var(--muted)" stroke-width="3" fill="none" opacity="0" />
+          </g>
+
+          <!-- bell -->
+          <g class="hit" data-action="where" tabindex="0" role="button" aria-label="Service bell: where is my coffee?">
+            <rect x="225" y="226" width="60" height="10" rx="3" fill="var(--text)" />
+            <path d="M232 226 a23 23 0 0 1 46 0 z" fill="#c9a24a" />
+            <circle cx="255" cy="200" r="4" fill="#c9a24a" />
+            <rect class="glow" x="214" y="186" width="82" height="58" rx="10" />
+          </g>
+
+          <!-- pickup counter -->
+          <g class="hit" data-action="pickup" tabindex="0" role="button" aria-label="Pickup counter: get my coffee">
+            <rect x="540" y="200" width="150" height="40" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="2" />
+            <text x="615" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">PICKUP</text>
+            <g id="cup" opacity="0">
+              <path d="M598 168 h34 l-4 30 h-26 z" fill="#f4efe6" stroke="var(--wood-dark)" stroke-width="2" />
+              <rect x="596" y="162" width="38" height="8" rx="3" fill="var(--warm)" />
+            </g>
+            <rect class="glow" x="530" y="150" width="170" height="100" rx="10" />
+          </g>
+
+          <!-- laptop -->
+          <g class="hit" data-action="repo" tabindex="0" role="button" aria-label="Laptop: open the GitHub repository">
+            <rect x="80" y="372" width="130" height="10" rx="3" fill="var(--text)" transform="translate(0 -6)" />
+            <rect x="92" y="300" width="106" height="66" rx="5" fill="var(--text)" />
+            <rect x="99" y="307" width="92" height="52" rx="2" fill="var(--board)" />
+            <text x="145" y="338" text-anchor="middle" font-size="12" fill="var(--chalk)" font-family="monospace">git clone</text>
+            <rect class="glow" x="72" y="290" width="146" height="94" rx="10" />
+          </g>
+
+          <!-- notebook -->
+          <g class="hit" data-action="notebook" tabindex="0" role="button" aria-label="Notebook: read the blog posts">
+            <rect x="300" y="340" width="110" height="40" rx="3" fill="var(--warm)" transform="rotate(-6 355 360)" />
+            <rect x="306" y="344" width="98" height="32" rx="2" fill="#f4efe6" transform="rotate(-6 355 360)" />
+            <text x="355" y="366" text-anchor="middle" font-size="12" fill="#3b3a35" transform="rotate(-6 355 360)">notes</text>
+            <rect class="glow" x="290" y="320" width="130" height="70" rx="10" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="actions" role="toolbar" aria-label="Coffee shop actions">
+        <button type="button" data-action="order" class="primary">Order a coffee</button>
+        <button type="button" data-action="where">Where is my coffee?</button>
+        <button type="button" data-action="pickup">Get my coffee</button>
+        <button type="button" data-action="repo">GitHub repo</button>
+        <button type="button" data-action="notebook">Blog posts</button>
+        <button type="button" data-action="telescope">Look closer</button>
+      </div>
+
+      <div class="panel" id="panel" aria-live="polite">
+        <p><strong>Welcome to the Daily Grind.</strong></p>
+        <p class="muted">Click the menu board or press “Order a coffee” to start. Every order gets a traceId you can search for.</p>
+      </div>
+
+      <div class="dev">
+        <label><input type="checkbox" id="devmode" /> Developer mode</label>
+        <label id="scenario-wrap" hidden>
+          Scenario
+          <select id="scenario">
+            <option value="random">random</option>
+            <option value="normal">normal</option>
+            <option value="slow_io">slow_io</option>
+            <option value="slow_cpu">slow_cpu</option>
+          </select>
+        </label>
+      </div>
+      <section id="metrics" hidden aria-label="Metrics">
+        <p class="muted" style="margin: 10px 0 0; font-size: 0.85rem">GET /metrics (Prometheus exposition from the Collector’s exporter)</p>
+        <pre id="metrics-out"></pre>
+      </section>
+
+      <section class="block" aria-labelledby="backoffice-title">
+        <p class="eyebrow">Back office</p>
+        <h2 id="backoffice-title">The real stack, running locally</h2>
+        <p class="lede">
+          Screenshots from the self-managed stack in the repository. Profiles can only be shown this
+          way, so Pyroscope is here rather than in the replay.
+        </p>
+        <div class="gallery">
+          <a href="images/architecture.png"><figure><img src="images/architecture.png" alt="Architecture: the Order API, Inventory and Barista services share PostgreSQL and use the OpenTelemetry Python SDK. Option A, self-managed: the OpenTelemetry Collector routes traces to Jaeger, metrics to Prometheus and logs through Data Prepper to OpenSearch, the Pyroscope SDK sends profiles to Pyroscope, and Perses dashboards query all of them. Option B, Dash0: an eBPF profiler and the Collector send traces, metrics, logs and profiles to the managed Dash0 platform" loading="lazy" /><figcaption>Architecture: self-managed stack and Dash0</figcaption></figure></a>
+          <a href="images/app.jpg"><figure><img src="images/app.jpg" alt="The Daily Grind web app home page" loading="lazy" /><figcaption>The coffee shop app</figcaption></figure></a>
+          <a href="images/jaeger.jpg"><figure><img src="images/jaeger.jpg" alt="Jaeger trace view of an order across services" loading="lazy" /><figcaption>Jaeger: one order as a trace</figcaption></figure></a>
+          <a href="images/prometheus.jpg"><figure><img src="images/prometheus.jpg" alt="Prometheus query of coffee shop metrics" loading="lazy" /><figcaption>Prometheus: order metrics</figcaption></figure></a>
+          <a href="images/opensearch.jpg"><figure><img src="images/opensearch.jpg" alt="OpenSearch Dashboards log search filtered by trace" loading="lazy" /><figcaption>OpenSearch: logs by traceId</figcaption></figure></a>
+          <a href="images/pyroscope.jpg"><figure><img src="images/pyroscope.jpg" alt="Pyroscope flame graph of the barista service" loading="lazy" /><figcaption>Pyroscope: CPU profile</figcaption></figure></a>
+          <a href="images/perses.jpg"><figure><img src="images/perses.jpg" alt="Perses dashboard for the coffee shop" loading="lazy" /><figcaption>Perses: dashboards</figcaption></figure></a>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="egg" aria-labelledby="egg-title">
+      <h2 id="egg-title">🔭 Four signals, one cup</h2>
+      <p>Every order in this shop leaves four kinds of evidence:</p>
+      <ul>
+        <li><strong>Traces</strong>: the path of one order across order-api, inventory-service, and barista-service (Jaeger).</li>
+        <li><strong>Metrics</strong>: counts and durations across all orders, such as <code>coffee_orders_total</code> (Prometheus).</li>
+        <li><strong>Logs</strong>: what each service said, stamped with the same traceId (OpenSearch via Data Prepper).</li>
+        <li><strong>Profiles</strong>: where the CPU time went inside <code>barista.recipe_calculation</code> (Pyroscope).</li>
+      </ul>
+      <p class="muted">The OpenTelemetry Collector ties them together, and Perses puts them on one dashboard. Shared IDs are what let you jump from a slow metric to the trace to the log line.</p>
+      <form method="dialog"><button class="primary">Back to the counter</button></form>
+    </dialog>
+
+    <script>
+      (() => {
+        const DRINKS = {
+          espresso: { name: 'Espresso', price: 2.8 },
+          cappuccino: { name: 'Cappuccino', price: 4.2 },
+          cold_brew: { name: 'Cold brew', price: 4.4 }
+        };
+        const SIZES = { small: 0.8, medium: 1.0, large: 1.25 };
+        const STATUS = {
+          received: 'We received your order.',
+          checking_inventory: 'The team is checking your ingredients.',
+          ingredients_reserved: 'Your ingredients are ready for the barista.',
+          preparing: 'Your coffee is being prepared.',
+          ready: 'Your coffee is ready for pickup. Enjoy!'
+        };
+        const ORDER = Object.keys(STATUS);
+
+        // Timelines in ms after the order. Replaced by fixtures.json when present.
+        let TIMELINES = {
+          normal: { checking_inventory: 150, ingredients_reserved: 420, preparing: 520, ready: 1650 },
+          slow_io: { checking_inventory: 150, ingredients_reserved: 430, preparing: 530, ready: 3150 },
+          slow_cpu: { checking_inventory: 150, ingredients_reserved: 410, preparing: 520, ready: 4200 }
+        };
+        const SPEED = 2; // stretch time so the stages are visible
+        const MIN_STAGE = 600; // display ms per stage; real early stages last only a few ms
+        let FIX = null; // the recorded run, when fixtures.json is present
+
+        const $ = (id) => document.getElementById(id);
+        const panel = $('panel');
+        const hex = (n) => Array.from(crypto.getRandomValues(new Uint8Array(n)), (b) => b.toString(16).padStart(2, '0')).join('');
+        const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+        const money = (n) => n.toFixed(2);
+
+        let order = null;
+        let nextId = 1;
+        let selection = { drink: 'cappuccino', size: 'medium' };
+        const metrics = { orders: {}, status: {}, prep: {}, durations: [], prepDurations: [] };
+        const BUCKETS = [0.5, 1, 2.5, 5, 10];
+
+        fetch('fixtures.json')
+          .then((r) => (r.ok ? r.json() : null))
+          .then((f) => {
+            if (f && f.timelines && Array.isArray(f.orders) && f.orders.length) {
+              FIX = f;
+              TIMELINES = f.timelines;
+              $('data-badge').textContent = 'Replaying real orders, logs, traces and metrics recorded from a local run' + (f.recordedAt ? ' (' + f.recordedAt + ')' : '');
+              renderMetrics();
+            }
+          })
+          .catch(() => {});
+
+        function pickScenario() {
+          const chosen = $('devmode').checked ? $('scenario').value : 'random';
+          if (chosen !== 'random') return chosen;
+          const r = Math.random();
+          return r < 0.2 ? 'slow_io' : r < 0.4 ? 'slow_cpu' : 'normal';
+        }
+
+        function inc(map, key, by = 1) {
+          map[key] = (map[key] || 0) + by;
+        }
+
+        function renderOrderForm() {
+          const drinkBtns = Object.entries(DRINKS)
+            .map(([id, d]) => `<button type="button" data-drink="${id}" aria-pressed="${selection.drink === id}">${d.name}<br><span class="muted">from ${money(d.price * SIZES.small)}</span></button>`)
+            .join('');
+          const sizeBtns = Object.keys(SIZES)
+            .map((s) => `<button type="button" data-size="${s}" aria-pressed="${selection.size === s}">${s}<br><span class="muted">${money(DRINKS[selection.drink].price * SIZES[s])}</span></button>`)
+            .join('');
+          panel.innerHTML = `<p><strong>What can I get you?</strong></p>
+            <div class="grid" role="group" aria-label="Drink">${drinkBtns}</div>
+            <div class="grid" role="group" aria-label="Size">${sizeBtns}</div>
+            <button type="button" class="primary" id="place">Place order · ${money(DRINKS[selection.drink].price * SIZES[selection.size])}</button>`;
+          panel.querySelectorAll('[data-drink]').forEach((b) => b.addEventListener('click', () => { selection.drink = b.dataset.drink; renderOrderForm(); }));
+          panel.querySelectorAll('[data-size]').forEach((b) => b.addEventListener('click', () => { selection.size = b.dataset.size; renderOrderForm(); }));
+          $('place').addEventListener('click', placeOrder);
+        }
+
+        function placeOrder() {
+          if (order && order.status !== 'ready' && order.status !== 'collected') {
+            panel.innerHTML = `<p>Order #${order.id} is still on its way. Ring the bell to see where it is.</p>`;
+            return;
+          }
+          const scenario = pickScenario();
+          const t0 = Date.now();
+          const runs = FIX ? FIX.orders.filter((o) => o.scenario === scenario) : [];
+          const rec = runs.length ? runs[Math.floor(Math.random() * runs.length)] : null;
+          // tl: recorded ms after the order for each status. sched: when this page shows it.
+          const tl = rec
+            ? Object.fromEntries(rec.history.map((h) => [h.status, h.atMs]))
+            : { received: 0, ...(TIMELINES[scenario] || TIMELINES.normal) };
+          const sched = { received: 0 };
+          let prev = 0;
+          for (const s of ORDER.slice(1)) prev = sched[s] = Math.max(tl[s] * SPEED, prev + MIN_STAGE);
+          order = {
+            id: nextId++,
+            ...selection,
+            price: DRINKS[selection.drink].price * SIZES[selection.size],
+            scenario,
+            rec,
+            tl,
+            sched,
+            traceId: rec ? rec.traceId : hex(16),
+            spans: { order: hex(8), process: hex(8), inventory: hex(8), barista: hex(8) },
+            t0,
+            status: 'received',
+            history: [{ status: 'received', at: t0 }],
+            timers: []
+          };
+          inc(metrics.orders, `drink="${order.drink}",scenario="${scenario}",size="${order.size}"`);
+          inc(metrics.status, `status="received"`);
+          for (const s of ORDER.slice(1)) {
+            order.timers.push(setTimeout(() => advance(order, s), sched[s]));
+          }
+          machine('brewing…', true);
+          const replay = rec
+            ? `<p class="muted">This replays recorded order ${esc(rec.orderId)}, a ${esc(rec.size)} ${esc(rec.drink.replace('_', ' '))} with the <code>${scenario}</code> scenario. Its logs and trace are what the real stack produced.</p>`
+            : '';
+          panel.innerHTML = `<p><strong>Order #${order.id}: ${order.size} ${DRINKS[order.drink].name.toLowerCase()}, ${money(order.price)}.</strong></p>
+            <p class="muted">traceId <code>${order.traceId}</code></p>
+            ${replay}
+            <p>${STATUS.received} Ring the bell to ask where it is, or wait at the pickup counter.</p>`;
+          renderMetrics();
+        }
+
+        function advance(o, status) {
+          o.status = status;
+          o.history.push({ status, at: Date.now() });
+          inc(metrics.status, `status="${status}"`);
+          if (status === 'ready') {
+            metrics.durations.push(o.tl.ready / 1000);
+            metrics.prepDurations.push((o.tl.ready - o.tl.preparing) / 1000);
+            inc(metrics.prep, `drink="${o.drink}",result="success",scenario="${o.scenario}"`);
+            machine('ready', false);
+            $('cup').setAttribute('opacity', '1');
+          }
+          renderMetrics();
+        }
+
+        function machine(label, steam) {
+          $('machine-label').textContent = label;
+          $('steam').setAttribute('opacity', steam ? '0.8' : '0');
+        }
+
+        // Where the order is on the recorded clock (ms after it was placed).
+        function recNow(o) {
+          const elapsed = Date.now() - o.t0;
+          let i = ORDER.length - 1;
+          while (i > 0 && o.sched[ORDER[i]] > elapsed) i--;
+          const s = ORDER[i];
+          const next = ORDER[i + 1];
+          const now = o.tl[s] + (elapsed - o.sched[s]) / SPEED;
+          return next ? Math.min(now, o.tl[next] - 1) : Math.max(now, o.tl.ready);
+        }
+
+        const isTransport = (s) => / http (send|receive)$/.test(s.name);
+
+        function depthOf(o, s) {
+          const byId = (o.byId ||= Object.fromEntries(o.rec.trace.map((x) => [x.spanId, x])));
+          return s.parentSpanId && byId[s.parentSpanId] ? depthOf(o, byId[s.parentSpanId]) + 1 : 0;
+        }
+
+        // The innermost span still running: where the order is right now.
+        function openSpan(o, now) {
+          const open = o.rec.trace.filter((s) => !isTransport(s) && s.startMs <= now && now < s.startMs + s.durationMs);
+          return open.sort((a, b) => depthOf(o, b) - depthOf(o, a) || b.startMs - a.startMs)[0];
+        }
+
+        function traceLines(o, now) {
+          const spans = o.rec.trace.filter((s) => !isTransport(s) && s.startMs <= now);
+          const ids = new Set(spans.map((s) => s.spanId));
+          const kids = {};
+          for (const s of spans) (kids[ids.has(s.parentSpanId) ? s.parentSpanId : ''] ||= []).push(s);
+          const lines = [];
+          const walk = (s, d) => {
+            const done = s.startMs + s.durationMs <= now;
+            const name = ('  '.repeat(d) + s.name).padEnd(40);
+            const time = done ? `${s.durationMs.toFixed(1)}ms` : 'running…';
+            lines.push(`${name} ${String(s.service).padEnd(17)} +${String(Math.max(0, s.startMs)).padStart(4)}ms  ${time}`);
+            (kids[s.spanId] || []).sort((a, b) => a.startMs - b.startMs).forEach((c) => walk(c, d + 1));
+          };
+          (kids[''] || []).sort((a, b) => a.startMs - b.startMs).forEach((s) => walk(s, 0));
+          return lines;
+        }
+
+        function logLines(o) {
+          if (o.rec) {
+            const now = recNow(o);
+            return o.rec.logs
+              .filter((l) => l.atMs !== null && l.atMs <= now)
+              .map((l) => {
+                const attrs = Object.entries(l.attributes || {}).map(([k, v]) => ` ${k}=${v}`).join('');
+                return `+${String(l.atMs).padStart(4)}ms  ${String(l.severity).padEnd(5)} ${String(l.service).padEnd(17)} span=${l.spanId}  "${l.body}"${attrs}`;
+              });
+          }
+          const iso = (t) => new Date(t).toISOString();
+          const at = (s) => o.history.find((h) => h.status === s)?.at;
+          const lines = [];
+          const push = (t, svc, span, sev, msg, extra = '') => t && lines.push(`${iso(t)}  ${sev.padEnd(7)} ${svc.padEnd(17)} span=${span}  "${msg}"${extra}`);
+          push(at('received'), 'order-api', o.spans.order, 'INFO', 'Order received', ` order_id=${o.id}`);
+          push(at('checking_inventory'), 'order-api', o.spans.process, 'INFO', 'Checking inventory for order');
+          push(at('checking_inventory') && at('checking_inventory') + 40, 'inventory-service', o.spans.inventory, 'INFO', 'Ingredients reserved');
+          push(at('preparing'), 'order-api', o.spans.process, 'INFO', 'Barista started preparing order');
+          push(at('preparing') && at('preparing') + 30, 'barista-service', o.spans.barista, 'INFO', 'Coffee preparation started', ` scenario=${o.scenario}`);
+          push(at('ready') && at('ready') - 20, 'barista-service', o.spans.barista, 'INFO', 'Coffee prepared');
+          push(at('ready'), 'order-api', o.spans.process, 'INFO', 'Order ready for pickup');
+          return lines;
+        }
+
+        function where() {
+          if (!order) {
+            panel.innerHTML = '<p>Ding! The barista looks up. “You haven’t ordered anything yet.”</p>';
+            return;
+          }
+          const o = order;
+          const lines = logLines(o);
+          panel.innerHTML = `<p><strong>Ding! Searching the logs for order #${o.id}…</strong></p>
+            <pre id="logq">GET coffee-shop-logs-*/_search\n{ "query": { "match": { "traceId": "${o.traceId}" } } }\n\n</pre>
+            <div id="verdict"></div>`;
+          const now = o.rec ? recNow(o) : 0;
+          const pre = $('logq');
+          let i = 0;
+          const tick = () => {
+            if (i < lines.length) {
+              pre.textContent += lines[i++] + '\n';
+              setTimeout(tick, 220);
+            } else {
+              pre.textContent += `\n${lines.length} hits`;
+              $('verdict').innerHTML = verdict(o, now);
+              if (o.rec) {
+                const tp = document.createElement('pre');
+                tp.textContent = `GET /api/v3/traces/${o.traceId}   (Jaeger, recorded)\n\n` + traceLines(o, now).join('\n');
+                $('verdict').appendChild(tp);
+              }
+            }
+          };
+          setTimeout(tick, 300);
+        }
+
+        function verdict(o, now) {
+          const steps = ORDER.map((s) => {
+            const done = o.history.some((h) => h.status === s);
+            const cls = done ? (s === o.status && s !== 'ready' ? 'now' : 'done') : '';
+            return `<li class="${cls}">${s}</li>`;
+          }).join('');
+          let msg;
+          if (o.status === 'ready' || o.status === 'collected') {
+            msg = o.status === 'collected' ? 'You already picked this one up.' : 'It’s ready. Head to the pickup counter.';
+          } else if (o.rec && openSpan(o, now)) {
+            const s = openSpan(o, now);
+            msg = `Last seen in <strong>${esc(s.service)}</strong>, inside span <code>${esc(s.name)}</code>, open for ${((now - s.startMs) / 1000).toFixed(2)}s of recorded time.`;
+            if (o.scenario === 'slow_io' && o.status === 'preparing') msg += ' The barista is waiting on I/O: see the long <code>barista.simulate_io_wait</code> span below.';
+            if (o.scenario === 'slow_cpu' && o.status === 'preparing') msg += ' The barista is busy on the CPU in <code>barista.recipe_calculation</code>, which is what the profile would show.';
+          } else if (o.status === 'preparing') {
+            const elapsed = (Date.now() - o.history.at(-1).at) / 1000 / SPEED;
+            msg = `Last seen in <strong>barista-service</strong> (span <code>barista.prepare</code>), ${elapsed.toFixed(1)}s ago.`;
+            if (o.scenario === 'slow_io') msg += ' The barista is waiting on I/O: the trace shows a long <code>barista.simulate_io_wait</code> child span.';
+            if (o.scenario === 'slow_cpu') msg += ' The barista is busy on the CPU: <code>barista.recipe_calculation</code> is taking its time, which is what the profile would show.';
+          } else {
+            msg = `Last seen in <strong>${o.status === 'received' ? 'order-api' : 'inventory-service'}</strong>: ${STATUS[o.status]}`;
+          }
+          return `<ul class="steps">${steps}</ul><p>${msg}</p>`;
+        }
+
+        function pickup() {
+          if (!order) {
+            panel.innerHTML = '<p>The pickup counter is empty. Order something first.</p>';
+          } else if (order.status === 'ready') {
+            order.status = 'collected';
+            $('cup').setAttribute('opacity', '0');
+            machine('idle', false);
+            const total = order.tl.ready / 1000;
+            panel.innerHTML = `<p><strong>Here’s your ${DRINKS[order.drink].name.toLowerCase()}. ☕</strong></p>
+              <p class="muted">From order to ready took ${total.toFixed(2)}s${order.rec ? ' on the real stack' : ''} (scenario: <code>${order.scenario}</code>). Order again to see a different path.</p>`;
+          } else if (order.status === 'collected') {
+            panel.innerHTML = '<p>You already have your coffee. Fancy another?</p>';
+          } else {
+            panel.innerHTML = `<p>Not yet: order #${order.id} is <code>${order.status}</code>. Ring the bell to find out where it is.</p>`;
+          }
+        }
+
+        function histogram(name, values, help) {
+          let out = `# HELP ${name} ${help}\n# TYPE ${name} histogram\n`;
+          for (const b of BUCKETS) out += `${name}_bucket{le="${b}"} ${values.filter((v) => v <= b).length}\n`;
+          out += `${name}_bucket{le="+Inf"} ${values.length}\n${name}_sum ${values.reduce((a, b) => a + b, 0).toFixed(3)}\n${name}_count ${values.length}\n`;
+          return out;
+        }
+
+        function counter(name, map, help) {
+          let out = `# HELP ${name} ${help}\n# TYPE ${name} counter\n`;
+          const entries = Object.entries(map);
+          if (!entries.length) out += `${name} 0\n`;
+          for (const [labels, v] of entries) out += `${name}{${labels}} ${v}\n`;
+          return out;
+        }
+
+        function renderMetrics() {
+          if ($('metrics').hidden) return;
+          if (FIX) {
+            const tidy = FIX.metrics.text
+              .replace(/otel_scope_\w+="[^"]*",?/g, '')
+              .replace(/,}/g, '}')
+              .replace(/ \d{13}$/gm, '');
+            $('metrics-out').textContent = `# Recorded snapshot, scraped ${FIX.metrics.scrapedAt} after the recorded orders.\n# Orders placed on this page are not added to it.\n\n` + tidy;
+            return;
+          }
+          $('metrics-out').textContent = [
+            counter('coffee_orders_total', metrics.orders, 'Coffee order attempts'),
+            counter('coffee_order_status_changes_total', metrics.status, 'Order lifecycle status transitions'),
+            counter('coffee_preparations_total', metrics.prep, 'Coffee preparation attempts'),
+            histogram('coffee_order_duration_seconds', metrics.durations, 'End-to-end order duration'),
+            histogram('coffee_preparation_duration_seconds', metrics.prepDurations, 'Coffee preparation duration')
+          ].join('\n');
+        }
+
+        const actions = {
+          order: renderOrderForm,
+          where,
+          pickup,
+          repo: () => {
+            panel.innerHTML = `<p><strong>The source is on GitHub.</strong></p>
+              <pre>git clone https://github.com/kakabisht/Coffee-shop-observability\ncd Coffee-shop-observability && docker compose up</pre>
+              <p class="muted">Run it on your own machine only: the Compose stack has local credentials and an unauthenticated OpenSearch.</p>
+              <p><a href="https://github.com/kakabisht/Coffee-shop-observability" target="_blank" rel="noopener noreferrer">Open the repository ↗</a></p>`;
+          },
+          notebook: () => {
+            const posts = [
+              ['Building the Daily Grind observability lab', 'https://dev.to/aws-builders/building-a-coffee-opentelemetry-observability-stack-open-source-vs-dash0-f9o'],
+              ['Your Telemetry Has Data. Does It Have Context?', 'https://programmerprodigy.code.blog/2026/11/13/your-telemetry-has-data-does-it-have-context/'],
+              ['Beyond the Collector: How the Open-Source Observability Stack Fits Together', 'https://programmerprodigy.code.blog/2026/11/01/beyond-the-collector-how-the-open-source-observability-stack-fits-together/'],
+              ['Understanding the OpenTelemetry Collector', 'https://programmerprodigy.code.blog/2026/10/30/your-telemetry-doesnt-go-straight-to-the-backend/']
+            ];
+            panel.innerHTML = `<p><strong>From the notebook</strong></p><ul>${posts.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)} ↗</a></li>`).join('')}</ul>`;
+          },
+          telescope: () => $('egg').showModal()
+        };
+
+        document.querySelectorAll('[data-action]').forEach((el) => {
+          const run = () => actions[el.dataset.action]();
+          el.addEventListener('click', run);
+          if (el.tagName.toLowerCase() === 'g') {
+            el.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                run();
+              }
+            });
+          }
+        });
+
+        $('devmode').addEventListener('change', (e) => {
+          const on = e.target.checked;
+          $('metrics').hidden = !on;
+          $('scenario-wrap').hidden = !on;
+          renderMetrics();
+        });
+
+        let typed = '';
+        document.addEventListener('keydown', (e) => {
+          if (e.target.closest && e.target.closest('input, select, textarea')) return;
+          typed = (typed + e.key.toLowerCase()).slice(-4);
+          if (typed === 'otel' && !$('egg').open) $('egg').showModal();
+        });
+      })();
+    </script>
+  </body>
+</html>
