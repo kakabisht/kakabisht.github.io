@@ -36,23 +36,10 @@ const projects: Project[] = [
     links: [{ label: 'Repository', url: 'https://github.com/kakabisht/Docs-toolkit' }]
   },
   {
-    title: 'Docs-as-Code Repository Patterns',
-    description:
-      'A practical exploration of repository patterns for product documentation, including ownership, reuse, boundaries, and release cadence. Presented at Write the Docs Berlin 2026.',
-    tags: ['Docs-as-Code', 'Git', 'Architecture'],
-    links: [{ label: 'Watch the talk', url: 'https://youtu.be/LmYSeM3T-a8' }]
-  },
-  {
     title: 'AsciiDoc-to-Markdown converter',
     description: 'Converts AsciiDoc files to Markdown so training content is easier to parse.',
     tags: ['AsciiDoc', 'Markdown', 'Automation'],
     links: [{ label: 'Repository', url: 'https://github.com/kakabisht/Convert-ascii-md' }]
-  },
-  {
-    title: 'Fleet release-notes automation',
-    description:
-      'Code merged into Rancher Fleet that publishes and synchronises release notes automatically.',
-    tags: ['Rancher Fleet', 'Release notes', 'GitHub Actions']
   },
   {
     title: 'Open-source documentation work',
@@ -60,22 +47,6 @@ const projects: Project[] = [
       'Documentation contributions and technical content created for open-source projects and developer communities, including AsyncAPI, SigNoz, Rancher Fleet, NeuVector, and Prometheus.',
     tags: ['Open Source', 'Technical Writing'],
     links: [{ label: 'Selected documentation', url: '/about#documentation' }]
-  }
-];
-
-const earlierWork = [
-  {
-    title: 'Personality-prediction API',
-    description:
-      'A Flask API using AWS S3 for binary data and AWS Lambda for hosting, with models trained on AWS SageMaker using data scraped from Reddit.'
-  },
-  {
-    title: 'Encryption-decryption application',
-    description: 'Secure file transfer supporting six encryption types.'
-  },
-  {
-    title: 'Applicant_filter',
-    description: 'A Django app to filter applicants by personality, confidence, and emotions.'
   }
 ];
 ---
@@ -121,26 +92,6 @@ const earlierWork = [
         </div>
       </article>
     ))}
-  </section>
-
-  <div class="ornament" aria-hidden="true">
-    ⁂
-  </div>
-
-  <section class="section" aria-labelledby="earlier-title">
-    <div class="section-heading">
-      <p class="eyebrow">University</p>
-      <h2 id="earlier-title">Earlier work</h2>
-    </div>
-
-    <div class="community-list">
-      {earlierWork.map((item) => (
-        <div class="community-item">
-          <p class="eyebrow">{item.title}</p>
-          <p>{item.description}</p>
-        </div>
-      ))}
-    </div>
   </section>
 </Layout>
 
