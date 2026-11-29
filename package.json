@@ -16,9 +16,9 @@
     "stylelint:fix": "stylelint \"src/**/*.css\" --fix",
     "test": "vitest run",
     "test:watch": "vitest",
-    "sync:wordpress": "node scripts/sync-wordpress.ts",
     "validate:blogs": "node scripts/validate-blog-build.ts",
-    "sync:docsbot": "node scripts/sync-docsbot.ts"
+    "sync:docsbot": "node scripts/sync-docsbot.ts",
+    "import:wordpress": "node scripts/import-wordpress.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
@@ -27,6 +27,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
     "@eslint/js": "^10.0.1",
+    "@types/turndown": "^5.0.6",
     "entities": "^4.5.0",
     "eslint": "^10.11.0",
     "eslint-plugin-astro": "^3.2.1",
@@ -35,6 +36,8 @@
     "prettier-plugin-astro": "^1.1.0",
     "stylelint": "^17.15.0",
     "stylelint-config-standard": "^40.0.0",
+    "turndown": "^7.2.5",
+    "turndown-plugin-gfm": "^1.0.2",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.70.1",
     "ultrahtml": "^1.7.0",

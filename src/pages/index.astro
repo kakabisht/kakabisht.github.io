@@ -1,11 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { talks } from '../data/talks';
-import wordpressPosts from '../data/wordpress-posts.json';
+import { getBlogPosts } from '../lib/blog';
 import { formatPostDate } from '../lib/date';
 
 const featuredTalks = talks;
-const posts = wordpressPosts
+const posts = (await getBlogPosts())
   .toSorted((a, b) => (b.modified ?? b.date ?? '').localeCompare(a.modified ?? a.date ?? ''))
   .slice(0, 3);
 
@@ -246,13 +246,13 @@ const personSchema = {
 
     <div class="writing-list">
       {posts.map((post) => (
-        <a class="writing-item" href={post.url} target="_blank" rel="noopener noreferrer">
+        <a class="writing-item" href={post.url}>
           <span class="writing-date">{formatPostDate(post.date)}</span>
 
           <span class="writing-title">{post.title}</span>
 
           <span class="arrow" aria-hidden="true">
-            ↗
+            →
           </span>
         </a>
       ))}

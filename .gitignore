@@ -4,6 +4,7 @@ dist/
 tests/*
 !tests/wordpress.test.ts
 !tests/docsbot.test.ts
+!tests/wordpress-import.test.ts
 
 # Dependencies
 node_modules/
@@ -32,3 +33,6 @@ Thumbs.db
 # Local handoff and planning notes
 daily-grind-handoff.md
 hridyesh-dev-missing-content.md
+
+# WordPress import download cache
+.wordpress-import-cache/

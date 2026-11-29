@@ -1,0 +1,153 @@
+/* Long-form content rendered from Markdown: blog posts (/blogs) and docs (/docsbot). */
+
+.prose {
+  max-width: 740px;
+  font-size: 1rem;
+}
+
+.prose h1 {
+  font-size: clamp(2.2rem, 5vw, 3.1rem);
+  margin: 0 0 22px;
+}
+
+.prose h2 {
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+  margin: 52px 0 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  letter-spacing: -0.03em;
+}
+
+.prose h3 {
+  font-size: 1.2rem;
+  margin: 34px 0 10px;
+  letter-spacing: -0.02em;
+}
+
+.prose h4 {
+  font-size: 1rem;
+  margin: 26px 0 8px;
+}
+
+.prose h2,
+.prose h3,
+.prose h4 {
+  scroll-margin-top: 24px;
+}
+
+.prose p,
+.prose ul,
+.prose ol,
+.prose table,
+.prose pre,
+.prose blockquote {
+  margin: 0 0 18px;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.4em;
+}
+
+.prose li + li {
+  margin-top: 4px;
+}
+
+.prose li > ul,
+.prose li > ol,
+.prose li > pre {
+  margin-top: 8px;
+}
+
+.prose a {
+  color: var(--accent-strong);
+  text-underline-offset: 3px;
+}
+
+.prose strong {
+  font-weight: 700;
+}
+
+.prose blockquote {
+  padding: 2px 18px;
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 40px 0;
+}
+
+/* Code */
+
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86em;
+}
+
+.prose :not(pre) > code {
+  padding: 0.12em 0.36em;
+  background: var(--surface-2);
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+}
+
+.prose pre {
+  padding: 16px 18px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.prose pre:not(.astro-code) {
+  background: var(--surface);
+}
+
+:root[data-theme='dark'] .prose .astro-code,
+:root[data-theme='dark'] .prose .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
+
+/* Tables */
+
+.prose table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.prose th,
+.prose td {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  background: var(--surface);
+  font-weight: 700;
+}
+
+.prose td code {
+  white-space: nowrap;
+}
+
+.prose img {
+  height: auto;
+  margin: 8px auto;
+  border-radius: 6px;
+}
+
+@media (width <= 860px) {
+  .prose td code {
+    white-space: normal;
+  }
+}

@@ -9,7 +9,7 @@ The site brings together my work, talks, writing, projects, open-source contribu
 - [Astro](https://astro.build/)
 - TypeScript
 - CSS
-- WordPress.com REST API for the writing archive
+- Markdown content collections for the blog and the docsbot docs
 - JSON-LD / Schema.org structured data
 - Static JSON endpoints
 - GitHub
@@ -20,6 +20,7 @@ The site brings together my work, talks, writing, projects, open-source contribu
 ```text
 .
 ├── public/
+│   ├── blogs/<slug>/          # blog post images
 │   ├── images/
 │   │   └── talks/
 │   ├── Hridyesh_Resume_2026.pdf
@@ -27,13 +28,17 @@ The site brings together my work, talks, writing, projects, open-source contribu
 │   └── llms.txt
 │
 ├── src/
+│   ├── content/
+│   │   ├── blog/              # blog posts (Markdown)
+│   │   └── docsbot/           # docsbot docs, synced from Docs-toolkit
+│   │
 │   ├── components/
 │   │   ├── Header.astro
 │   │   └── ...
 │   │
 │   ├── data/
 │   │   ├── talks.ts
-│   │   └── wordpress.ts
+│   │   └── wordpress.ts      # WordPress API client, used by the one-time import
 │   │
 │   ├── layouts/
 │   │   └── Layout.astro
@@ -63,6 +68,8 @@ The site brings together my work, talks, writing, projects, open-source contribu
 | `/talks`            | Conference and community talks |
 | `/projects`         | Projects and experiments       |
 | `/blogs`            | Writing archive                |
+| `/blogs/<slug>`     | Blog posts                     |
+| `/docsbot`          | docsbot documentation          |
 | `/contact`          | Contact information            |
 | `/api/profile.json` | Machine-readable profile       |
 | `/llms.txt`         | LLM-oriented site map          |
@@ -109,25 +116,42 @@ Technical content is written with clear headings, explicit terminology, self-con
 
 ## 📝 Writing
 
-### Source and synchronization
+Blog posts live in this repository as Markdown, one file per post, and are published at `/blogs/<slug>/`. The `/blogs` page lists every post, newest first, and the homepage shows the three most recently updated.
 
-[WordPress](https://programmerprodigy.code.blog/) is the source of truth for the writing archive. The sync reads the [public WordPress.com REST API](https://public-api.wordpress.com/wp/v2/sites/programmerprodigy.code.blog/posts) without credentials. The site's direct `/wp-json/wp/v2/posts` URL returned HTTP 404. The working endpoint returns up to 100 published posts per request and reports the archive size and page count in `X-WP-Total` and `X-WP-TotalPages`.
+### Write a post
 
-The script replaces `src/data/wordpress-posts.json` only after it fetches and validates the complete archive. It keeps titles, dates, excerpts, and other listing metadata. Astro builds the complete `/blogs` archive in publication order and uses the same snapshot for the homepage's three recently updated articles. The links open the original WordPress articles.
+Add `src/content/blog/<slug>.md`. The file name is the URL.
 
-GitHub Actions runs **Sync WordPress archive** every 15 minutes on the default branch. When the snapshot changes, the workflow runs tests, builds Astro, and validates the generated archive. It then pushes only the updated snapshot so Vercel's existing Git integration can deploy it to the custom domain. An unchanged snapshot skips the build and push. A full refresh picks up edits and removes any posts that WordPress has deleted or unpublished.
+```markdown
+---
+title: 'Your post title'
+description: 'One or two sentences for the listing, search results and link previews.'
+date: '2026-12-01'
+categories: ['OpenTelemetry']
+tags: ['Observability', 'Tracing']
+image: '/blogs/<slug>/cover.png' # optional; used for link previews
+imageAlt: 'What the cover image shows'
+draft: true # optional; drafts show in `npm run dev` but are not built
+---
 
-### Setup and manual runs
+The post, in Markdown.
+```
 
-1. After production rollout is approved, merge the workflow and its initial snapshot to the default branch. In Vercel, confirm the project is connected to this repository and its Production branch tracks the GitHub default branch (`master`).
-2. Confirm GitHub Actions is enabled and repository rules allow this workflow's built-in token to push the generated snapshot to the default branch. The workflow requests `contents: write` and needs no repository secrets. The existing GitHub-managed Pages workflow is independent of the site's Vercel deployment.
-3. In GitHub, open **Actions → Sync WordPress archive → Run workflow**, select the default branch, and leave **Publish changes through the existing Vercel Git integration** unchecked for a dry run. Enable it for an approved production run. A publishing run pushes only if it finds a change. Confirm the first changed sync in Vercel's deployment log and on the public `/blogs` page.
+Put the post's images in `public/blogs/<slug>/` and link them as `/blogs/<slug>/name.png`. Code blocks are highlighted and follow the site's light and dark themes. The front matter is checked when the site builds (see `src/content.config.ts`).
 
-Use Node.js 24 for the same local environment as the workflow.
+Then run `npm run build && npm run validate:blogs` and push.
+
+### Posts imported from WordPress
+
+The 106 posts published on [programmerprodigy.code.blog](https://programmerprodigy.code.blog/) between 2019 and 2026 were imported with `npm run import:wordpress` ([`scripts/import-wordpress.ts`](scripts/import-wordpress.ts)). They carry an `originalUrl`, and each post page says where it was first published. Their images were downloaded into `public/blogs/<slug>/`.
+
+- [`migration/wordpress-report.md`](migration/wordpress-report.md) lists what could not be carried over: images that no longer load anywhere, Jetpack contact forms that were removed, and links to old-site pages that are not posts.
+- [`migration/redirects.csv`](migration/redirects.csv) maps every old post URL to its new one, for when the WordPress site is redirected or retired.
+
+The imported files are now the originals: edit them here, not in WordPress. Do not re-run the import, because it overwrites `src/content/blog/`. Prettier skips `src/content/blog/`, because reformatting changed code examples and emphasis in some imported posts.
 
 ```bash
 npm ci
-npm run sync:wordpress
 npm test
 npm run build
 npm run validate:blogs
@@ -135,17 +159,6 @@ npm run preview
 ```
 
 [TESTING.md](TESTING.md) describes every test and check, and how to add new ones.
-
-### WordPress webhooks
-
-The [WordPress.com webhook documentation](https://wordpress.com/support/webhooks/) describes an admin-only settings page for non-plugin-enabled sites. The source blog's [webhook settings](https://programmerprodigy.code.blog/wp-admin/options-general.php?page=webhooks) redirect to sign-in, so an administrator would need to confirm availability. If a receiver is added later, select **Add webhook**, choose `publish_post`, and point it at the HTTPS receiver. WordPress sends this event for new posts and edits to published posts. The receiver would need to authenticate WordPress requests and dispatch the workflow using server-side GitHub credentials. Keep the scheduled sync to reconcile deletions and unpublishing. This integration uses scheduled sync as its trigger.
-
-### Troubleshooting
-
-- **WordPress errors** Review the Actions log for the failed API page or HTTP status. The script retries transient failures once, respects short `Retry-After` values, and keeps the last successful snapshot if a request or pagination check fails. Run a manual sync once WordPress recovers.
-- **Push errors** Check token permissions and default-branch rules. If another commit reached the branch during sync, rerun against the latest branch. The workflow uses an ordinary Git push.
-- **Vercel errors** If Actions pushed the snapshot, check the matching commit in Vercel for rejected bot commits, skipped builds, or build errors. Redeploy the commit in Vercel after resolving the failure. Sync compares against the committed snapshot, so a repeat run with identical WordPress data skips the push.
-- **Missing scheduled runs** GitHub may delay scheduled runs and may disable them after 60 days of public repository inactivity. Check the workflow's status in Actions and re-enable it if needed. [GitHub Actions schedule documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
 
 ## 🎤 Talks
 

@@ -1,7 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import posts from '../data/wordpress-posts.json';
+import { getBlogPosts } from '../lib/blog';
 import { formatPostDate } from '../lib/date';
+
+const posts = await getBlogPosts();
 
 const featuredSlugs = [
   'building-a-coffee-shop-observability-lab-with-opentelemetry',
@@ -55,11 +57,11 @@ const elsewhere = [
 
       <div class="writing-list">
         {featuredPosts.map((post) => (
-          <a class="writing-item" href={post.url} target="_blank" rel="noopener noreferrer">
+          <a class="writing-item" href={post.url}>
             <span class="writing-date">{formatPostDate(post.date)}</span>
             <span class="writing-title">{post.title}</span>
             <span class="arrow" aria-hidden="true">
-              ↗
+              →
             </span>
           </a>
         ))}
@@ -107,8 +109,6 @@ const elsewhere = [
             <a
               class="writing-item"
               href={post.url}
-              target="_blank"
-              rel="noopener noreferrer"
               aria-labelledby={`article-title-${post.id} read-article-${post.id}`}
             >
               {post.date ? (
@@ -144,7 +144,7 @@ const elsewhere = [
               </div>
 
               <span class="writing-arrow" aria-hidden="true">
-                ↗
+                →
               </span>
             </a>
           );

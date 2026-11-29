@@ -1,9 +1,5 @@
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { pathToFileURL } from 'node:url';
+// The WordPress REST client and post normalisation, used by scripts/import-wordpress.ts.
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { syncWordPress } from '../scripts/sync-wordpress';
 import { fetchWordPressPosts, normalizeWordPressPosts } from '../src/data/wordpress';
 
 function post(
@@ -28,18 +24,8 @@ function page(posts: unknown, total = 1, pages = Math.ceil(total / 100)) {
   });
 }
 
-const directories: string[] = [];
-async function temporarySnapshot() {
-  const directory = await mkdtemp(join(tmpdir(), 'wordpress-sync-'));
-  directories.push(directory);
-  return pathToFileURL(join(directory, 'archive.json'));
-}
-
-afterEach(async () => {
+afterEach(() => {
   vi.useRealTimers();
-  await Promise.all(
-    directories.splice(0).map((directory) => rm(directory, { recursive: true, force: true }))
-  );
 });
 
 describe('WordPress REST API', () => {
@@ -221,45 +207,5 @@ describe('normalizing published posts', () => {
       title: 'Updated name',
       url: 'https://programmerprodigy.code.blog/updated-address/'
     });
-  });
-});
-
-describe('updating the snapshot', () => {
-  it('detects additions and edits and removes unpublished and deleted posts', async () => {
-    const destination = await temporarySnapshot();
-    const sync = (posts: Parameters<typeof normalizeWordPressPosts>[0]) =>
-      syncWordPress(destination, async () => normalizeWordPressPosts(posts));
-
-    await sync([post(1), post(2), post(3)]);
-    const latest = [
-      post(1, { title: { rendered: 'Edited' } }),
-      post(2, { status: 'draft' }),
-      post(4)
-    ];
-    await expect(sync(latest)).resolves.toContain('1 added, 1 edited, 2 removed');
-    expect(JSON.parse(await readFile(destination, 'utf8'))).toMatchObject([
-      { id: 4, title: 'Article 4' },
-      { id: 1, title: 'Edited' }
-    ]);
-    await expect(sync([...latest].reverse())).resolves.toBe(
-      'WordPress archive unchanged (2 posts).'
-    );
-  });
-
-  it('keeps the previous snapshot byte-for-byte when the second API page fails', async () => {
-    const destination = await temporarySnapshot();
-    await syncWordPress(destination, async () => normalizeWordPressPosts([post(1)]));
-    const previous = await readFile(destination);
-
-    const firstPage = Array.from({ length: 100 }, (_, index) => post(200 - index));
-    const fetchPage = vi
-      .fn<typeof fetch>()
-      .mockResolvedValueOnce(page(firstPage, 101))
-      .mockResolvedValueOnce(new Response(null, { status: 403 }));
-
-    await expect(syncWordPress(destination, () => fetchWordPressPosts(fetchPage))).rejects.toThrow(
-      'HTTP 403 on page 2'
-    );
-    expect(await readFile(destination)).toEqual(previous);
   });
 });

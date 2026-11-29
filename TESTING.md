@@ -2,8 +2,8 @@
 
 This site has two kinds of automated check:
 
-- **Unit tests** (Vitest) for the code that pulls content in from outside the repository:
-  the WordPress writing archive and the docsbot documentation.
+- **Unit tests** (Vitest) for the code that brings content in from outside the repository:
+  the one-time WordPress import and the docsbot documentation sync.
 - **Build checks**: linting, type checking, formatting, CSS rules and a validation of the
   built `/blogs` page.
 
@@ -21,7 +21,7 @@ npm run check           # Astro and TypeScript type checking
 npm run format:check    # Prettier
 npm run stylelint       # CSS rules
 npm run build           # build the site into dist/
-npm run validate:blogs  # check the built /blogs page against the snapshot (run after build)
+npm run validate:blogs  # check the built blog against src/content/blog (run after build)
 ```
 
 Before pushing a change, run at least `npm test`, `npm run lint`, `npm run check` and
@@ -31,9 +31,10 @@ Before pushing a change, run at least `npm test`, `npm run lint`, `npm run check
 
 | File                                                               | Tests    | What it covers                                                                                |
 | ------------------------------------------------------------------ | -------- | --------------------------------------------------------------------------------------------- |
-| [`tests/wordpress.test.ts`](tests/wordpress.test.ts)               | 12       | the WordPress REST client, post normalisation and the snapshot sync                           |
+| [`tests/wordpress-import.test.ts`](tests/wordpress-import.test.ts) | 16       | converting WordPress posts to Markdown: images, links, code, tables, front matter             |
+| [`tests/wordpress.test.ts`](tests/wordpress.test.ts)               | 10       | the WordPress REST client and post normalisation, which the importer uses                     |
 | [`tests/docsbot.test.ts`](tests/docsbot.test.ts)                   | 16       | turning the Docs-toolkit `docs/` folder into `/docsbot` pages, the sync, and the docs sidebar |
-| [`scripts/validate-blog-build.ts`](scripts/validate-blog-build.ts) | 1 script | the built `/blogs` page matches the snapshot                                                  |
+| [`scripts/validate-blog-build.ts`](scripts/validate-blog-build.ts) | 1 script | the built blog matches `src/content/blog/`                                                    |
 
 Vitest picks up files matching `tests/**/*.test.ts` (see [`vitest.config.ts`](vitest.config.ts)).
 
@@ -41,13 +42,59 @@ Vitest picks up files matching `tests/**/*.test.ts` (see [`vitest.config.ts`](vi
 > `.gitignore` ignores everything in `tests/` except named test files. When you add a test
 > file, add a `!tests/<name>.test.ts` line to `.gitignore`, or it will not be committed.
 
-## WordPress archive tests
+## WordPress import tests
+
+File: [`tests/wordpress-import.test.ts`](tests/wordpress-import.test.ts)
+
+Code under test: [`scripts/import-wordpress.ts`](scripts/import-wordpress.ts), which imported
+the posts from programmerprodigy.code.blog once. The import is not run again, but these
+tests record how each WordPress construct was converted, which matters if you re-import a
+post or read an imported one and wonder why it looks the way it does.
+
+### Images
+
+| Test                                                            | Verifies                                                                                                                                                                                       |
+| --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| prefers the original upload over a resized copy                 | `?w=1000` and other resizing parameters are dropped from WordPress media URLs, and `i0.wp.com` proxy URLs point at the image they proxy.                                                       |
+| tries the image behind a DuckDuckGo proxy link                  | For `external-content.duckduckgo.com` links, the proxied image is tried after the proxy.                                                                                                       |
+| finds each image once, skipping emoji, and reads data-orig-file | Repeated images are downloaded once, WordPress emoji images are skipped, and the full-size `data-orig-file` is tried first.                                                                    |
+| gives readable, unique file names                               | Names come from the original file name, in lower case with hyphens. Clashes get `-2`, and unreadable names (such as Google Docs image IDs) get `image-<hash>`.                                 |
+| uses the downloaded copy, or says the image is gone             | Images point at their copy in `public/blogs/<slug>/`. Captions become an italic line. An image that could not be downloaded becomes "_[Image no longer available: alt text]_" and is reported. |
+| drops a link around an image to its own file or attachment page | A link from an image to its own full-size file or WordPress attachment page is removed, leaving the image.                                                                                     |
+
+### Links
+
+| Test                                                                 | Verifies                                                                                                                                  |
+| -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| points links to imported posts at /blogs/<slug>/, keeping the anchor | `programmerprodigy.code.blog/YYYY/MM/DD/<slug>/#part` becomes `/blogs/<slug>/#part`, and the blog's home page becomes `/blogs/`.          |
+| leaves other links alone and reports other old-site pages            | External links are unchanged. Links to old-site pages that are not posts (such as `/about/`) are kept and listed in the migration report. |
+
+### Blocks
+
+| Test                                                            | Verifies                                                                                                                                                                        |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| turns SyntaxHighlighter blocks into fenced code with a language | `<pre class="brush: jscript">` becomes a `javascript` block. This guards a bug found during the import: a more general rule caught these blocks first and dropped the language. |
+| keeps the language of core code blocks                          | `<code class="language-yaml">` becomes a `yaml` block.                                                                                                                          |
+| turns verse blocks into paragraphs with their line breaks       | Verse blocks, which the old posts used for ordinary text, become paragraphs with line breaks, not code blocks. Markdown characters in them are escaped.                         |
+| turns other preformatted blocks into plain code blocks          | `wp-block-preformatted` becomes a code block without a language.                                                                                                                |
+| converts tables, using the first row as the header              | WordPress tables have no header row, so the first row is promoted to one, and the bold WordPress put around header text is dropped.                                             |
+| removes bold that wraps a whole heading                         | `<h2><strong>Setup</strong></h2>` becomes `## Setup`.                                                                                                                           |
+| removes Jetpack contact forms and counts them                   | Contact forms can't work on a static site, so they are removed and counted for the report.                                                                                      |
+
+### Front matter
+
+| Test                                                             | Verifies                                                                                                                                                                                       |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| records the original URL and leaves out an unchanged update date | Values are written as quoted JSON strings, so titles with quotes survive. `originalUrl` records where the post was first published, and `updated` is only written when it differs from `date`. |
+
+## WordPress API tests
 
 File: [`tests/wordpress.test.ts`](tests/wordpress.test.ts)
 
 Code under test: [`src/data/wordpress.ts`](src/data/wordpress.ts) (`fetchWordPressPosts`,
-`normalizeWordPressPosts`) and [`scripts/sync-wordpress.ts`](scripts/sync-wordpress.ts)
-(`syncWordPress`).
+`normalizeWordPressPosts`). The importer uses `normalizeWordPressPosts` for each post's
+title, description, dates, categories, tags and cover image. These tests date from the
+scheduled WordPress sync, which the import replaced.
 
 ### WordPress REST API
 
@@ -66,13 +113,6 @@ Code under test: [`src/data/wordpress.ts`](src/data/wordpress.ts) (`fetchWordPre
 | decodes entities and extracts the excerpt, image, terms, author, dates and original URL | HTML entities in titles, alt text, categories and author names are decoded. The excerpt is reduced to plain text: tags, the "Read More" link and `<script>` contents are removed. The featured image, categories, de-duplicated tags, author, ISO dates and original URL are kept. |
 | handles missing metadata and invalid dates, and limits long excerpts                    | Missing embeds give empty values rather than errors. Impossible dates (`0000-00-00`, 30 February) become `null`. A `javascript:` image URL is dropped. Long excerpts are cut at a word boundary, end with `…`, and are at most 240 characters.                                     |
 | uses publication order and keeps the newest revision of each ID                         | Drafts are removed. When a post ID appears twice, the most recently modified version wins, including a changed title and URL. Posts are sorted newest first; the local `date` is used when `date_gmt` is missing, and posts with invalid dates go last.                            |
-
-### Updating the snapshot
-
-| Test                                                                     | Verifies                                                                                                                                                                                                                  |
-| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| detects additions and edits and removes unpublished and deleted posts    | A second sync reports `1 added, 1 edited, 2 removed` and writes the new archive. Syncing the same posts in a different order reports `WordPress archive unchanged`, so the scheduled workflow doesn't make empty commits. |
-| keeps the previous snapshot byte-for-byte when the second API page fails | If page 2 returns `403`, the sync fails with `HTTP 403 on page 2` and the snapshot file is unchanged.                                                                                                                     |
 
 ## docsbot documentation tests
 
@@ -134,59 +174,60 @@ The tests use a fixed set of published pages: `README.md`, `getting-started.md`,
 
 ## Build checks
 
-### Validating the writing archive
+### Validating the blog
 
-[`scripts/validate-blog-build.ts`](scripts/validate-blog-build.ts) reads
-`src/data/wordpress-posts.json` and the built `dist/blogs/index.html`, and fails if:
+[`scripts/validate-blog-build.ts`](scripts/validate-blog-build.ts) compares the built site
+in `dist/` with `src/content/blog/`, and fails if:
 
-- the page doesn't render every post exactly once, or has duplicate IDs
-- the canonical URL is not `/blogs`
-- the archive is empty but the empty-state message is missing
-- posts are out of publication order
-- for any post: the link, title, "Read article" label, `<time datetime>`, excerpt, topics
-  (categories, or tags when there are none), image `src` or `alt` differ from the snapshot,
-  or the link's `aria-labelledby` doesn't point at its title and label
+- `/blogs` doesn't list every published post exactly once (drafts are not counted)
+- the canonical URL of `/blogs` is not `/blogs`
+- posts are listed out of publication order
+- a listing entry links somewhere other than a post page
+- a post page's title or date differs from its listing entry, or its canonical URL is not
+  `/blogs/<slug>/`
+- an image a post uses is missing from the build
 
 Run it after `npm run build`.
 
 ### Other checks
 
-| Command                | Checks                                                                                                                  |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `npm run lint`         | ESLint, with TypeScript and Astro rules ([`eslint.config.js`](eslint.config.js))                                        |
-| `npm run check`        | Astro and TypeScript types, including the content collection schema in [`src/content.config.ts`](src/content.config.ts) |
-| `npm run format:check` | Prettier formatting. Generated content in `src/content/docsbot/` is excluded ([`.prettierignore`](.prettierignore))     |
-| `npm run stylelint`    | CSS rules ([`.stylelintrc.json`](.stylelintrc.json))                                                                    |
+| Command                | Checks                                                                                                                                                                                                                |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run lint`         | ESLint, with TypeScript and Astro rules ([`eslint.config.js`](eslint.config.js))                                                                                                                                      |
+| `npm run check`        | Astro and TypeScript types, including the content collection schema in [`src/content.config.ts`](src/content.config.ts)                                                                                               |
+| `npm run format:check` | Prettier formatting. `src/content/docsbot/` (generated) and `src/content/blog/` are excluded ([`.prettierignore`](.prettierignore)): formatting the imported posts changed code examples and emphasis in some of them |
+| `npm run stylelint`    | CSS rules ([`.stylelintrc.json`](.stylelintrc.json))                                                                                                                                                                  |
 
-At the time of writing, two of these fail on files that were already in the repository:
-`format:check` flags `src/data/wordpress-posts.json`, which the WordPress sync writes in
-its own JSON format, and `stylelint` reports five errors in `src/styles/global.css`.
+At the time of writing, `stylelint` reports five errors in `src/styles/global.css`, which
+were there before the blog and docs work.
 
-### Checking the docsbot pages by hand
+### Checking links on the built site by hand
 
-The unit tests cover link rewriting, but not the rendered pages. After changing the docs
-template or syncing large changes, you can check every link and anchor on the built site
-with docsbot itself:
+The unit tests cover link rewriting, but not the rendered pages. After changing a template,
+syncing the docs or editing many posts, check every internal link, anchor and image on the
+built site with [docsbot](https://hridyesh.dev/docsbot/):
 
 ```bash
 npm run build
 docsbot serve dist --addr 127.0.0.1:8499 &
 docsbot check http://127.0.0.1:8499/docsbot/ --only links --offline
+docsbot check http://127.0.0.1:8499/blogs --only links,images --offline --max-pages 400
 ```
+
+For the blog, expect `image-missing-alt` warnings: most images imported from WordPress
+have no alt text.
 
 ## In CI
 
-The **Sync WordPress archive** workflow
-([`.github/workflows/sync-wordpress.yml`](.github/workflows/sync-wordpress.yml)) runs
-`npm test`, `npm run build` and `npm run validate:blogs` whenever the snapshot changes,
-and publishes only if all three pass. No workflow runs the tests on pull requests or
-pushes yet.
+No workflow runs the tests at the moment. The WordPress sync workflow, which used to run
+them, was removed when the posts moved into this repository. Run the checks above before
+pushing.
 
 ## Adding a test
 
 1. Add the test to the matching file, or create `tests/<area>.test.ts`. A new file also
    needs a `!tests/<area>.test.ts` line in `.gitignore`.
-2. Keep tests offline: pass a fake `fetch` to the function under test, as both existing
-   files do.
+2. Keep tests offline: pass a fake `fetch` to the function under test, or test the pure
+   functions, as the existing files do.
 3. Write files only into a folder from `mkdtemp`, and delete it in `afterEach`.
 4. Name the test after the behaviour it protects, and add a row for it to this file.

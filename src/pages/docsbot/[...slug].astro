@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import { resolveDocsNav } from '../../data/docsbot-nav';
 import { githubUrl } from '../../lib/docsbot';
+import '../../styles/prose.css';
 import '../../styles/docs.css';
 
 export async function getStaticPaths() {
@@ -116,7 +117,7 @@ const schema = {
         </nav>
       )}
 
-      <div class="docs-content">
+      <div class="docs-content prose">
         <Content />
       </div>
 
