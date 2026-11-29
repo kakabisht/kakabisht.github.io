@@ -375,7 +375,7 @@
       </p>
       <div class="links">
         <a href="https://github.com/kakabisht/Coffee-shop-observability" target="_blank" rel="noopener noreferrer">Repository ↗</a>
-        <a href="https://dev.to/aws-builders/building-a-coffee-opentelemetry-observability-stack-open-source-vs-dash0-f9o" target="_blank" rel="noopener noreferrer">Blog post ↗</a>
+        <a href="/blogs/building-a-coffee-shop-observability-lab-with-opentelemetry/">Blog post</a>
       </div>
       <p class="badge" id="data-badge">Simulated in your browser · metrics reset on reload</p>
 
@@ -855,12 +855,13 @@
           },
           notebook: () => {
             const posts = [
-              ['Building the Daily Grind observability lab', 'https://dev.to/aws-builders/building-a-coffee-opentelemetry-observability-stack-open-source-vs-dash0-f9o'],
-              ['Your Telemetry Has Data. Does It Have Context?', 'https://programmerprodigy.code.blog/2026/11/13/your-telemetry-has-data-does-it-have-context/'],
-              ['Beyond the Collector: How the Open-Source Observability Stack Fits Together', 'https://programmerprodigy.code.blog/2026/11/01/beyond-the-collector-how-the-open-source-observability-stack-fits-together/'],
-              ['Understanding the OpenTelemetry Collector', 'https://programmerprodigy.code.blog/2026/10/30/your-telemetry-doesnt-go-straight-to-the-backend/']
+              ['Building the Daily Grind observability lab', '/blogs/building-a-coffee-shop-observability-lab-with-opentelemetry/'],
+              ['Your Telemetry Has Data. Does It Have Context?', '/blogs/your-telemetry-has-data-does-it-have-context/'],
+              ['Beyond the Collector: How the Open-Source Observability Stack Fits Together', '/blogs/beyond-the-collector-how-the-open-source-observability-stack-fits-together/'],
+              ['Understanding the OpenTelemetry Collector', '/blogs/your-telemetry-doesnt-go-straight-to-the-backend/'],
+              ['Understanding Observability with OpenTelemetry and Coffee', '/blogs/understanding-observability-with-opentelemetry-and-coffee/']
             ];
-            panel.innerHTML = `<p><strong>From the notebook</strong></p><ul>${posts.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)} ↗</a></li>`).join('')}</ul>`;
+            panel.innerHTML = `<p><strong>From the notebook</strong></p><ul>${posts.map(([t, u]) => `<li><a href="${esc(u)}">${esc(t)}</a></li>`).join('')}</ul>`;
           },
           telescope: () => $('egg').showModal()
         };
