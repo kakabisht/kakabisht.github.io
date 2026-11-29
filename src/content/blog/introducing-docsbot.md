@@ -4,7 +4,6 @@ description: "Why I built docsbot, an open-source toolkit for documentation team
 date: "2026-11-29"
 categories: ["Documentation"]
 tags: ["docsbot", "Docs-as-Code", "Documentation Engineering", "AI agents", "MCP", "Go", "Open Source"]
-draft: true
 ---
 
 Every documentation team I have worked with has a folder of scripts. One checks links before a release. One turns AsciiDoc into Markdown for a migration that is always nearly finished. Another builds an `llms.txt` file because someone asked whether the docs work with AI assistants. Each script solves one problem for one repository, and each one quietly stops working when the site generator changes.
