@@ -5,7 +5,7 @@ date: "2021-11-07T14:58:32.000Z"
 updated: "2021-11-08T04:01:31.000Z"
 categories: ["Cyber Security"]
 tags: ["Threat modelling to find cyber security risks","how to make sure our data is secure","introduction to cyber security","what do you mean by cyber attacks"]
-image: "/blogs/introduction-to-cyber-security/cyber-security.jpg"
+image: "/blogs/introduction-to-cyber-security/cyber-security.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2021/11/07/introduction-to-cyber-security/"
 ---
@@ -22,7 +22,7 @@ According to the Cybersecurity and Infrastructure Security Agency(CISA),” Cybe
 
 There are many risks, some more serious than others. Among these dangers is malware erasing your entire system, an attacker breaking into your system and altering files, an attacker using your computer to attack others, or an attacker stealing your credit card information and making unauthorized purchases. There is no guarantee that even with the best precautions some of these things won’t happen to you, but there are steps you can take to minimize the chances.
 
-![](/blogs/introduction-to-cyber-security/image-1.png)
+![](/blogs/introduction-to-cyber-security/image-1.webp)
 
 _Credits: [https://res.cloudinary.com/dnlarfkn3/image/upload/v1587704215/quasarops/Risk\_Triad\_Vulnerability\_Impact\_Threat\_ajundu.png](https://res.cloudinary.com/dnlarfkn3/image/upload/v1587704215/quasarops/Risk_Triad_Vulnerability_Impact_Threat_ajundu.png)_
 
@@ -71,7 +71,7 @@ Cyberattacks can range from installing spyware on a personal computer to attempt
 
 The attacker seeks to make a machine or network resource unavailable to its intended users by temporarily or indefinitely disrupting services of a host connected to the Internet.  Typically accomplished by flooding the targeted machine or resource with superfluous requests in an attempt to overload systems and prevent some or all legitimate requests from being fulfilled.
 
-![](/blogs/introduction-to-cyber-security/346ce-new2bdoc2b14-1.jpg)
+![](/blogs/introduction-to-cyber-security/346ce-new2bdoc2b14-1.webp)
 
 _Credits: [https://www.pinterest.co.uk/pin/80853755788506712/](https://www.pinterest.co.uk/pin/80853755788506712/)_
 
@@ -81,7 +81,7 @@ The incoming traffic flooding the victim originates from many different sources.
 
 There are 3 types of DDos Attacks:
 
-![](/blogs/introduction-to-cyber-security/table-1-types-of-ddos-attacks.png)
+![](/blogs/introduction-to-cyber-security/table-1-types-of-ddos-attacks.webp)
 
 _Credits: [https://www.thousandeyes.com/blog/three-types-ddos-attacks](https://www.thousandeyes.com/blog/three-types-ddos-attacks)_
 
@@ -121,9 +121,9 @@ The success of a brute force attack is measured in the time it takes to successf
 
 Also known as cookie hijacking is the exploitation of a valid computer session sometimes also called a _session key_, to gain unauthorised access to information or services in a computer system. There are four main methods used to perpetrate a session hijack,
 
-![](/blogs/introduction-to-cyber-security/session-hijacking-3.jpg)
+![](/blogs/introduction-to-cyber-security/session-hijacking-3.webp)
 
-_Credits: [https://developer.mozilla.org/en-US/docs/Glossary/Session\_Hijacking/session\_hijacking\_3.jpg](/blogs/introduction-to-cyber-security/session-hijacking-3.jpg)_
+_Credits: [https://developer.mozilla.org/en-US/docs/Glossary/Session\_Hijacking/session\_hijacking\_3.jpg](/blogs/introduction-to-cyber-security/session-hijacking-3.webp)_
 
 **1\. Session fixation**: where the attacker sets a user’s session id to one known to them. For example: by sending the user an email with a link that contains a particular session id. The attacker now only has to wait until the user logs in.
 
@@ -141,7 +141,7 @@ A man-in-the-middle attack is a type of eavesdropping attack, where attackers in
 
 This enables an attacker to intercept information and data from either party while also sending malicious links or other information to both legitimate participants in a way that might not be detected until it is too late.
 
-![](/blogs/introduction-to-cyber-security/mitm-example-768x438.png)
+![](/blogs/introduction-to-cyber-security/mitm-example-768x438.webp)
 
 _Credits: [https://www.preveil.com/wp-content/uploads/2019/11/MITM-Example-768×438.png](https://www.preveil.com/wp-content/uploads/2019/11/MITM-Example-768×438.png)_
 
@@ -198,9 +198,9 @@ Threat modelling refers to the process of identifying, understanding, and commun
 3.  what could go wrong?(exception cases)
 4.  Are there any possible bugs, and what can be done to address these bugs?
 
-![](/blogs/introduction-to-cyber-security/your-threatmodel4.png)
+![](/blogs/introduction-to-cyber-security/your-threatmodel4.webp)
 
-_Credits: [https://mobilisationlab.org/wp-content/uploads/2019/03/Your-ThreatModel4.png](/blogs/introduction-to-cyber-security/your-threatmodel4.png)_
+_Credits: [https://mobilisationlab.org/wp-content/uploads/2019/03/Your-ThreatModel4.png](/blogs/introduction-to-cyber-security/your-threatmodel4.webp)_
 
 #### Different Threat modeling approaches
 

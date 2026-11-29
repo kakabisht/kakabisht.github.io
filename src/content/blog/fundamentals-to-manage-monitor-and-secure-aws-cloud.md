@@ -5,7 +5,7 @@ date: "2021-03-22T03:34:16.000Z"
 updated: "2021-04-04T06:47:11.000Z"
 categories: ["AWS"]
 tags: ["AWS CloudTrail","AWS Cloudwatch","AWS Config","AWS Firewall Manager","AWS HEalth Dashboards","AWS IAM","AWS Identity and Access Mangement","AWS Shield","AWS Trused Advisor","AWS Web Application Firewall (WAF)","Identity and Access Management","fundamentals to maintain AWS applications","fundamentals to monitor AWS applications","fundamentals to secure AWS applications"]
-image: "/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/manage-cloud-services.png"
+image: "/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/manage-cloud-services.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2021/03/22/fundamentals-to-manage-monitor-and-secure-aws-cloud/"
 ---
@@ -18,9 +18,9 @@ This blog focuses on maintaining and monitoring AWS applications to ensure they 
 
 The service has been designed to record and capture resource changes within your environment, allowing you to perform a number of actions against the data that helps to find answers to the questions that we highlighted previously.
 
-![](/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/image-fa2e8fac.png)
+![](/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/image-fa2e8fac.webp)
 
-_Credits: [https://d1.awsstatic.com/product-marketing/config/how\_it\_works\_diagram\_Config\_final.d9b4b139e1d207baf585e6ad6245162f565c4dbc.png](/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/image-fa2e8fac.png)_
+_Credits: [https://d1.awsstatic.com/product-marketing/config/how\_it\_works\_diagram\_Config\_final.d9b4b139e1d207baf585e6ad6245162f565c4dbc.png](/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/image-fa2e8fac.webp)_
 
 **_Q.What can AWS Config do?_**
 
@@ -40,9 +40,9 @@ _Credits: [https://d1.awsstatic.com/product-marketing/config/how\_it\_works\_dia
 
 CloudTrail is a service that has a primary function to record and track all AWS API requests made. These API calls can be programmatic requests initiated from a user using an SDK, the AWS Command Line Interface, from within the AWS management console, or even from a request made by another AWS service.
 
-![](/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/image-7d7f9407.png)
+![](/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/image-7d7f9407.webp)
 
-_Credits: [https://d1.awsstatic.com/products/CloudTrail/Cloudtrail\_How-it-works\_final.3fa7690040cb1b8fb5fa4f669b8a0148f370a76f.png](/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/image-7d7f9407.png)_
+_Credits: [https://d1.awsstatic.com/products/CloudTrail/Cloudtrail\_How-it-works\_final.3fa7690040cb1b8fb5fa4f669b8a0148f370a76f.png](/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/image-7d7f9407.webp)_
 
 Well there are a number of ways you can use the data captured by CloudTrail to help you enhance your AWS environment.
 
@@ -63,9 +63,9 @@ The main function of Trusted Advisor is to recommend improvements across your AW
 3.  **Security**, this category analyzes your environment for any potential security weaknesses or vulnerabilities.
 4.  **Fault Tolerance**, which suggests Best Practices to maintain service operations by increasing resiliency should a fault or incident occur across your resources
 
-![](/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/aws-trusted-advisor.png)
+![](/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/aws-trusted-advisor.webp)
 
-_Credits: [https://www.freecodecamp.org/news/content/images/2020/10/AWS-Trusted-Advisor.png](/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/aws-trusted-advisor.png)_
+_Credits: [https://www.freecodecamp.org/news/content/images/2020/10/AWS-Trusted-Advisor.png](/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/aws-trusted-advisor.webp)_
 
 There are also a number of other features that everyone has access to, including those outside of the Enterprise and Business support plans.
 
@@ -78,9 +78,9 @@ There are also a number of other features that everyone has access to, including
 
 The primary function of Amazon CloudWatch is to provide a means of monitoring your resources that you’re running within AWS via a series of metrics which are individual to each service that you are using. This allows you to quickly react to events, and diagnose, and dynamically adjust any availability or scalability issue that you might be experiencing.
 
-![](/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/cw-overview.png)
+![](/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/cw-overview.webp)
 
-_Credits: [https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/images/CW-Overview.png](/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/cw-overview.png)_
+_Credits: [https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/images/CW-Overview.png](/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/cw-overview.webp)_
 
 Each service and resource sends data to your CloudWatch dashboard as metrics. The metrics are very dependent, as each service is used differently, and as such contains different metric variables. CloudWatch offers you two modes of recording your metric data,
 
@@ -105,9 +105,9 @@ AWS offers two dashboards that can help you identify issues that may affect your
 1.  The AWS Service Health Dashboard provides a complete health check of all services in all regions at any one time.
 2.  The Personal Health Dashboard differs to that of the Service Health Dashboard, in that it will notify you of any services interruptions that may affect the resources and services that you are using within your own AWS account.
 
-![](/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/phd-scheduled-changes-2.png)
+![](/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/phd-scheduled-changes-2.webp)
 
-_Credits: [https://media.amazonwebservices.com/blog/2016/phd\_scheduled\_changes\_2.png](/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/phd-scheduled-changes-2.png)_
+_Credits: [https://media.amazonwebservices.com/blog/2016/phd\_scheduled\_changes\_2.png](/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/phd-scheduled-changes-2.webp)_
 
 For more information about AWS Personal Dashboard,
 
@@ -123,7 +123,7 @@ AWS IAM service is used to centrally manage and control security permissions for
 1.  Identity management: Identities such as AWS usernames are required to authenticate to your AWS account. Authorization determines what an identity can access within your AWS account once it’s been authenticated to it
 2.  Access management, relates to authorization and access control. Access control can be classed as a mechanism of accessing a secured resource.
 
-![](/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/iam-identities-and-permission-1024x541.png)
+![](/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/iam-identities-and-permission-1024x541.webp)
 
 _Credits: [https://www.msp360.com/resources/wp-content/uploads/2018/10/IAM-Identities-and-permission-1024×541.png](https://www.msp360.com/resources/wp-content/uploads/2018/10/IAM-Identities-and-permission-1024×541.png)_
 
@@ -159,9 +159,9 @@ IAM roles do not have any access keys or credentials associated to them. Instead
 
 IAM policies are formatted as JSON documents, Javascript objectionable. And each policy will have at least one statement, where the structure may look like this example.
 
-![](/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/image-60e260a5.jpg)
+![](/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/image-60e260a5.webp)
 
-_Credits: [https://image.slidesharecdn.com/iamcustompolicies-slideshare-170726000003/95/iam-deep-dive-custom-iam-policies-with-conditions-5-638.jpg?cb=1501027261](/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/image-60e260a5.jpg)_
+_Credits: [https://image.slidesharecdn.com/iamcustompolicies-slideshare-170726000003/95/iam-deep-dive-custom-iam-policies-with-conditions-5-638.jpg?cb=1501027261](/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/image-60e260a5.webp)_
 
 1.  **_Version_**: This going to the policy language version.
 2.  **_Statement_**: it defines the main element of the policy, which will also include other sub-elements, including Sid, Action, Effect, Resource, and Condition. These elements will identify the level of access, granted or denied, and to which resource.
@@ -177,9 +177,9 @@ _Credits: [https://image.slidesharecdn.com/iamcustompolicies-slideshare-17072600
     10.  **Condition**: This is an option element that allows you to control when the permissions will be effective based upon set criteria.
          1.  The element itself is made up of a condition and a key-value pair. And all elements of the condition must be met for the permissions to be effective.
 
-![](/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/intro-diagram-policies-800.png)
+![](/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/intro-diagram-policies-800.webp)
 
-_Credits: [https://docs.aws.amazon.com/it\_it/IAM/latest/UserGuide/images/intro-diagram%20\_policies\_800.png](/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/intro-diagram-policies-800.png)_
+_Credits: [https://docs.aws.amazon.com/it\_it/IAM/latest/UserGuide/images/intro-diagram%20\_policies\_800.png](/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/intro-diagram-policies-800.webp)_
 
 **_Two different types of IAM policies available. These being Managed Policies and In-line Policies_**,
 
@@ -225,9 +225,9 @@ The AWS WAF is a service that helps to prevent web sites and web applications fr
 
 The services work together to filter both HTTP and HTTPS by distinguishing between legitimate and harmful inbound requests that will then either be allowed or blocked with an HTTP 403 error code which is a Forbidden error.
 
-![](/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/0-hvviz2pyv6wqsktl.png)
+![](/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/0-hvviz2pyv6wqsktl.webp)
 
-_Credits: [https://miro.medium.com/max/4720/0\*HvVIZ2PyV6wqsKtl.png](/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/0-hvviz2pyv6wqsktl.png)_
+_Credits: [https://miro.medium.com/max/4720/0\*HvVIZ2PyV6wqsKtl.png](/blogs/fundamentals-to-manage-monitor-and-secure-aws-cloud/0-hvviz2pyv6wqsktl.webp)_
 
 **_So there are a number of essential components relating to WAF, these being_**,
 

@@ -5,14 +5,14 @@ date: "2025-05-07T07:35:26.000Z"
 updated: "2025-05-12T05:57:55.000Z"
 categories: ["containers"]
 tags: ["Docker","Kubernetes","azure","cloud","containers","devops","k8s"]
-image: "/blogs/a-developers-guide-to-kubernetes-components/996b352a-6aaa-415d-8712-39011bb8a046-2.png"
+image: "/blogs/a-developers-guide-to-kubernetes-components/996b352a-6aaa-415d-8712-39011bb8a046-2.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2025/05/07/a-developers-guide-to-kubernetes-components/"
 ---
 
 Kubernetes is the backbone of modern cloud-native applications. It simplifies deploying, scaling, and managing containerized workloads. But for developers, understanding its core concepts—like Pods, Deployments, and Services—is essential to building scalable and resilient apps.
 
-![](/blogs/a-developers-guide-to-kubernetes-components/996b352a-6aaa-415d-8712-39011bb8a046.png)
+![](/blogs/a-developers-guide-to-kubernetes-components/996b352a-6aaa-415d-8712-39011bb8a046.webp)
 
 In this guide, you learn about Kubernetes components from a developer’s point of view, complete with real-life use cases and visual diagrams.
 
@@ -51,7 +51,7 @@ There are two types of nodes:
 -   **Control plane nodes**: Manage the cluster. They run the API server, scheduler, controller manager, and etcd.
 -   **Worker nodes**: Run application workloads.
 
-![](/blogs/a-developers-guide-to-kubernetes-components/image-18708b31.png)
+![](/blogs/a-developers-guide-to-kubernetes-components/image-18708b31.webp)
 
 _Image credits : [https://trainingportal.linuxfoundation.org](https://trainingportal.linuxfoundation.or)_
 
@@ -97,7 +97,7 @@ A Pod is the smallest deployable unit in Kubernetes. It can contain one or more 
 
 Pods are ephemeral and typically managed by higher-level objects like Deployments.
 
-![Single- and Multi-Container Pods](/blogs/a-developers-guide-to-kubernetes-components/image-fcff6b0a.png)
+![Single- and Multi-Container Pods](/blogs/a-developers-guide-to-kubernetes-components/image-fcff6b0a.webp)
 
 _Image credits : [https://trainingportal.linuxfoundation.org](https://trainingportal.linuxfoundation.or)_
 
@@ -139,7 +139,7 @@ Label Selectors:
 -   **Set-based**: Select resources matching a set of values.​
     -   `kubectl get pods -l 'env in (dev, qa)'`
 
-![](/blogs/a-developers-guide-to-kubernetes-components/image-a7ce4ced.png)
+![](/blogs/a-developers-guide-to-kubernetes-components/image-a7ce4ced.webp)
 
 _Image credits : [https://trainingportal.linuxfoundation.org](https://trainingportal.linuxfoundation.or)_
 
@@ -193,7 +193,7 @@ Assume that one of the Pods is forced to unexpectedly terminate (due to insuffic
 
 The ReplicaSet detects that the current state is no longer matching the desired state and triggers a request for an additional Pod to be created, thus ensuring that the current state matches the desired state.
 
-![ReplicaSet (Creating a Pod to Match Current State with Desired State)](/blogs/a-developers-guide-to-kubernetes-components/image-90939b48.png)
+![ReplicaSet (Creating a Pod to Match Current State with Desired State)](/blogs/a-developers-guide-to-kubernetes-components/image-90939b48.webp)
 
 _Image credits : [https://trainingportal.linuxfoundation.org](https://trainingportal.linuxfoundation.or)_
 
@@ -239,7 +239,7 @@ When you update the Pod template (for example, a container image), Kubernetes pe
 
 Once the rolling update has completed, the **Deployment** will show both **ReplicaSets A** and **B**, where **A** is scaled to 0 (zero) Pods, and **B** is scaled to 3 Pods. This is how the Deployment records its prior state configuration settings, as **Revisions**. 
 
-![Deployment (ReplicaSet B Created)](/blogs/a-developers-guide-to-kubernetes-components/image-c1a83a38.png)
+![Deployment (ReplicaSet B Created)](/blogs/a-developers-guide-to-kubernetes-components/image-c1a83a38.webp)
 
 _Image credits : [https://trainingportal.linuxfoundation.org](https://trainingportal.linuxfoundation.or)_
 
@@ -290,7 +290,7 @@ To manage Kubernetes resources, all API requests go through three control stages
 -   **Authorization:** Authorizes the API requests submitted by the authenticated user.
 -   **Admission Control:** Software modules that validate and/or modify user requests. 
 
-![Controlling Access to the API](/blogs/a-developers-guide-to-kubernetes-components/image-1c31369d.png)
+![Controlling Access to the API](/blogs/a-developers-guide-to-kubernetes-components/image-1c31369d.webp)
 
 _Image credits : [https://trainingportal.linuxfoundation.org](https://trainingportal.linuxfoundation.or)_
 
@@ -390,7 +390,7 @@ Custom controllers can be created as **admission webhooks** to support dynamic, 
 
 Each Pod is assigned a dynamic IP address. If a Pod is restarted, Kubernetes assigns a new IP. If you’re connecting directly to a Pod IP, you’ll lose access when the Pod is replaced.
 
-![A New Pod Is Created After an Old One Terminated Unexpectedly](/blogs/a-developers-guide-to-kubernetes-components/image-faca14d8.png)
+![A New Pod Is Created After an Old One Terminated Unexpectedly](/blogs/a-developers-guide-to-kubernetes-components/image-faca14d8.webp)
 
 _Image credits : [https://trainingportal.linuxfoundation.org](https://trainingportal.linuxfoundation.or)_
 
@@ -410,7 +410,7 @@ A Kubernetes Service provides a stable network endpoint for a group of Pods. It 
 
 Services use label selectors to identify target Pods.
 
-![Grouping of Pods using Labels and Selectors](/blogs/a-developers-guide-to-kubernetes-components/image-12581020.png)
+![Grouping of Pods using Labels and Selectors](/blogs/a-developers-guide-to-kubernetes-components/image-12581020.webp)
 
 _Image credits : [https://trainingportal.linuxfoundation.org](https://trainingportal.linuxfoundation.or)_
 
@@ -478,7 +478,7 @@ Services use label selectors to identify groups of Pods. You can define separate
 -   `frontend-svc` — targets Pods with `app=frontend`
 -   `db-svc` — targets Pods with `app=db`
 
-![Accessing the Pods Using Service Object](/blogs/a-developers-guide-to-kubernetes-components/image-094c09d1.png)
+![Accessing the Pods Using Service Object](/blogs/a-developers-guide-to-kubernetes-components/image-094c09d1.webp)
 
 _Image credits : [https://trainingportal.linuxfoundation.org](https://trainingportal.linuxfoundation.or)_
 
@@ -517,7 +517,7 @@ For each new Service, kube-proxy configures iptables rules on each node to captu
 
 The kube-proxy agent runs on every node, and iptables rules are redundantly populated across nodes. Each iptables instance stores routing rules for the entire cluster, ensuring that Service objects implement distributed load balancing.
 
-![](/blogs/a-developers-guide-to-kubernetes-components/image-647b6703.png)
+![](/blogs/a-developers-guide-to-kubernetes-components/image-647b6703.webp)
 
 _Image credits : [https://trainingportal.linuxfoundation.org](https://trainingportal.linuxfoundation.or)_
 
@@ -570,7 +570,7 @@ Access scope is decided by **ServiceType** property, defined when creating the S
 
 Exposes the Service on an internal IP, making it accessible only within the cluster.
 
-![NodePort](/blogs/a-developers-guide-to-kubernetes-components/image-3bd53afa.png)
+![NodePort](/blogs/a-developers-guide-to-kubernetes-components/image-3bd53afa.webp)
 
 _Image credits : [https://trainingportal.linuxfoundation.org](https://trainingportal.linuxfoundation.or)_
 
@@ -582,7 +582,7 @@ Exposes the Service on a static port on each node’s IP. A ClusterIP Service, t
 
 Exposes the Service externally using a cloud provider’s load balancer. NodePort and ClusterIP Services, to which the external load balancer routes, are automatically created.
 
-![LoadBalancer](/blogs/a-developers-guide-to-kubernetes-components/image-464fe5c5.png)
+![LoadBalancer](/blogs/a-developers-guide-to-kubernetes-components/image-464fe5c5.webp)
 
 _Image credits : [https://trainingportal.linuxfoundation.org](https://trainingportal.linuxfoundation.or)_
 
@@ -592,7 +592,7 @@ _Image credits : [https://trainingportal.linuxfoundation.org](https://trainingpo
 
 Maps a Service to an external IP address. Traffic that is ingressed into the cluster with the ExternalIP (as destination IP) on the Service port, gets routed to one of the Service endpoints
 
-![](/blogs/a-developers-guide-to-kubernetes-components/image-995f6882.png)
+![](/blogs/a-developers-guide-to-kubernetes-components/image-995f6882.webp)
 
 _Image credits : [https://trainingportal.linuxfoundation.org](https://trainingportal.linuxfoundation.or)_
 
@@ -652,7 +652,7 @@ Ingress defines HTTP and HTTPS routing rules and acts as a single entry point fo
 -   **Custom routing rules**: Use annotations to enable advanced behaviors.
 -   **Load balancing**: Distribute traffic across Service backends.
 
-![Ingress](/blogs/a-developers-guide-to-kubernetes-components/image-5058c292.png)
+![Ingress](/blogs/a-developers-guide-to-kubernetes-components/image-5058c292.webp)
 
 _Image credits : [https://trainingportal.linuxfoundation.org](https://trainingportal.linuxfoundation.or)_
 
@@ -699,7 +699,7 @@ spec:
 
 In this example, requests to `blue.example.com` and `green.example.com` are routed to their respective backend Services.
 
-![Name-Based Virtual Hosting Ingress](/blogs/a-developers-guide-to-kubernetes-components/image-77284a17.png)
+![Name-Based Virtual Hosting Ingress](/blogs/a-developers-guide-to-kubernetes-components/image-77284a17.webp)
 
 _Image credits : [https://trainingportal.linuxfoundation.org](https://trainingportal.linuxfoundation.or)_
 
@@ -739,7 +739,7 @@ spec:
 
 Requests to `example.com/blue` and `example.com/green` are routed to the corresponding Services.
 
-![Fanout Ingress](/blogs/a-developers-guide-to-kubernetes-components/image-cb9ea6dd.png)
+![Fanout Ingress](/blogs/a-developers-guide-to-kubernetes-components/image-cb9ea6dd.webp)
 
 _Image credits : [https://trainingportal.linuxfoundation.org](https://trainingportal.linuxfoundation.or)_
 
@@ -855,7 +855,7 @@ VPA adjusts the CPU and memory requests and limits for containers based on usage
 
 The Cluster Autoscaler adjusts the number of nodes in your cluster when pods fail to launch due to insufficient resources or when nodes in the cluster are underutilized. In Azure Kubernetes Service (AKS), it’s recommended to let the Kubernetes Cluster Autoscaler manage the required scale settings.
 
-![](/blogs/a-developers-guide-to-kubernetes-components/autoscaling-kuber.png)
+![](/blogs/a-developers-guide-to-kubernetes-components/autoscaling-kuber.webp)
 
 ## Job Scheduling
 
@@ -1095,7 +1095,7 @@ spec:
 
 Combine multiple policies to fine-tune network security for microservices.
 
-![](/blogs/a-developers-guide-to-kubernetes-components/untitled-2025-04-1.png)
+![](/blogs/a-developers-guide-to-kubernetes-components/untitled-2025-04-1.webp)
 
 ## Metrics Server
 
@@ -1108,7 +1108,7 @@ kubectl top pods
 kubectl top nodes
 ```
 
-![](/blogs/a-developers-guide-to-kubernetes-components/untitled-2025-04-15-12.png)
+![](/blogs/a-developers-guide-to-kubernetes-components/untitled-2025-04-15-12.webp)
 
 ## Prometheus
 

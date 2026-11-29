@@ -4,7 +4,7 @@ description: "As the number of cyber security attacks are growing exponentially,
 date: "2021-10-12T15:52:09.000Z"
 categories: ["Cyber Security"]
 tags: ["introduction to cyber security","phishing attack","types of phishing attacks","ways to prevent phishing attacks"]
-image: "/blogs/things-to-know-about-phishing-attacks/phishing.jpg"
+image: "/blogs/things-to-know-about-phishing-attacks/phishing.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2021/10/12/things-to-know-about-phishing-attacks/"
 ---
@@ -13,9 +13,9 @@ originalUrl: "https://programmerprodigy.code.blog/2021/10/12/things-to-know-abou
 
 As the number of cyber security attacks are growing exponentially, In 2020, approximately 75% of enterprises around the world will have experienced a phishing attack. In this blog, we will cover what do you mean by a phishing attack, the most commonly used phishing techniques, the life cycle of a phishing technique, and ways to prevent a phishing technique.
 
-![](/blogs/things-to-know-about-phishing-attacks/image-91731a78.gif)
+![](/blogs/things-to-know-about-phishing-attacks/image-91731a78.webp)
 
-_Credits: [https://b4b788f354202e1a9f58-fe604a3135d2b4338dc2b31ac6dfebfa.ssl.cf1.rackcdn.com/iot-cybersecurity-big-data-financial-services.gif](/blogs/things-to-know-about-phishing-attacks/image-91731a78.gif)_
+_Credits: [https://b4b788f354202e1a9f58-fe604a3135d2b4338dc2b31ac6dfebfa.ssl.cf1.rackcdn.com/iot-cybersecurity-big-data-financial-services.gif](/blogs/things-to-know-about-phishing-attacks/image-91731a78.webp)_
 
 There are several ways to launch a cyber security attack. For example, we could use a denial of service attack, in which we flood a network with false queries to prevent it from responding to legitimate queries, or a man in the middle attack, in which we insert ourselves between two parties to filter and steal data, or SQL Injection, in which we insert SQL code into a server to corrupt or damaged data.
 
@@ -53,7 +53,7 @@ Apart from these, there are Vishing(Smishing but for voice calls), Evil Twin phi
 4.  Once the attackers get access to the user’s machine, the required data is retrieved, and if the user gives the attacker his account details, the attacker can now access the user’s account, potentially resulting in financial losses for the victim.
 5.  After obtaining the necessary information, the phisher destroys all evidence, including the fake website accounts. They also seem to keep note of the degree of success of their attacks in order to improve future attacks.
 
-![](/blogs/things-to-know-about-phishing-attacks/image-bbcac08c.png)
+![](/blogs/things-to-know-about-phishing-attacks/image-bbcac08c.webp)
 
 _Credits: [https://cdn.umbrella.marketops.umbrella.com/wp-content/uploads/2021/04/04194953/pdns-blog-ransomware-graphic-1200-1024×293.png](https://cdn.umbrella.marketops.umbrella.com/wp-content/uploads/2021/04/04194953/pdns-blog-ransomware-graphic-1200-1024×293.png)_
 

@@ -139,7 +139,43 @@ The post, in Markdown.
 
 Put the post's images in `public/blogs/<slug>/` and link them as `/blogs/<slug>/name.png`. Code blocks are highlighted and follow the site's light and dark themes. The front matter is checked when the site builds (see `src/content.config.ts`).
 
-Then run `npm run build && npm run validate:blogs` and push.
+Then optimise the images, check and push:
+
+```bash
+npm run optimize:images   # WebP, phone-sized copies, the listing thumbnail, image sizes
+npm run build && npm run validate:blogs
+```
+
+### Images and page weight
+
+Pages stay light because images are prepared before they are committed, not at build time:
+
+- `npm run optimize:images` ([`scripts/optimize-images.ts`](scripts/optimize-images.ts)) converts blog images to WebP no wider than 1480px (twice the 740px text column) and updates the Markdown to match. It writes a 740px copy of wide images for phones, a 320×180 thumbnail of each cover image for `/blogs`, smaller copies of the profile and talk photos, and `src/data/image-sizes.json`. It only changes what is not optimised yet, so it is safe to run any time. Originals in `public/images/` are kept, because other sites and link previews use their URLs.
+- When the site builds, [`src/lib/image-attributes.ts`](src/lib/image-attributes.ts) gives every Markdown image its width and height (so pages don't jump as images load), lazy loading after the first image, and the phone-sized copy as a `srcset`.
+
+A test fails if a post uses an image that is missing from `src/data/image-sizes.json`, which means `npm run optimize:images` was not run.
+
+Large animated GIFs are better as video: an MP4 is often a tenth of the size. Convert one with ffmpeg and put a `<video>` tag in the Markdown in place of the image:
+
+```bash
+ffmpeg -i in.gif -movflags +faststart -pix_fmt yuv420p \
+  -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" -c:v libx264 -crf 28 -preset slow out.mp4
+```
+
+```html
+<video
+  src="/blogs/<slug>/out.mp4"
+  width="718"
+  height="306"
+  autoplay
+  loop
+  muted
+  playsinline
+  aria-label="What the animation shows"
+></video>
+```
+
+[`vercel.json`](vercel.json) sets how long browsers cache files. Astro's hashed files in `/_astro/` are cached for a year. Images and videos under `/blogs/`, `/images/` and `/projects/` are cached for a week, because they keep their names when they change.
 
 ### Posts imported from WordPress
 

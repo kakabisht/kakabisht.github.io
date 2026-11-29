@@ -5,7 +5,7 @@ date: "2021-06-28T17:04:52.000Z"
 updated: "2021-06-28T17:09:03.000Z"
 categories: ["database"]
 tags: ["Introduction to document data store","Introduction to document database","advantages of document data store","architecture of mongodb"]
-image: "/blogs/introduction-to-document-value-data-store-along-with-use-case/document-db.jpg"
+image: "/blogs/introduction-to-document-value-data-store-along-with-use-case/document-db.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2021/06/28/introduction-to-document-value-data-store-along-with-use-case/"
 ---
@@ -29,7 +29,7 @@ While relational databases are highly-structured repositories of information, no
 
 Since it doesn’t use a predefined schema that is enforced by a database engine, a non-relational database can use structured, semi-structured, and unstructured data without difficulty.
 
-![](/blogs/introduction-to-document-value-data-store-along-with-use-case/schemaless.png)
+![](/blogs/introduction-to-document-value-data-store-along-with-use-case/schemaless.webp)
 
 _Credits: [https://www.flyingmachinestudios.com/assets/images/posts/datomic/schCredits](https://www.flyingmachinestudios.com/assets/images/posts/datomic/schCredits): [https://www.flyingmachinestudios.com/assets/images/posts/datomic/schemaless.pngemaless.png](https://www.flyingmachinestudios.com/assets/images/posts/datomic/schemaless.pngemaless.png)_
 
@@ -55,9 +55,9 @@ They are flexible, semi structured, and hierarchical nature of documents and doc
 
 So a document database would store the employee information as one document, along with the metadata, enabling the search based on the fields of the entity. Unlike relational databases, document stores are not strongly typed. Document databases get their type information from the data itself, normally store all related information together, and allow every instance of data to be different from any other.
 
-![](/blogs/introduction-to-document-value-data-store-along-with-use-case/relational-vs-documentdb-imgngssl17.png)
+![](/blogs/introduction-to-document-value-data-store-along-with-use-case/relational-vs-documentdb-imgngssl17.webp)
 
-_Credits: [https://webassets.mongodb.com/\_com\_assets/cms/Relational\_vs\_DocumentDB-imgngssl17.png](/blogs/introduction-to-document-value-data-store-along-with-use-case/relational-vs-documentdb-imgngssl17.png)_
+_Credits: [https://webassets.mongodb.com/\_com\_assets/cms/Relational\_vs\_DocumentDB-imgngssl17.png](/blogs/introduction-to-document-value-data-store-along-with-use-case/relational-vs-documentdb-imgngssl17.webp)_
 
 The metadata also allows the document format to be changed at any time without affecting the existing records. Fields can be added at any time, anywhere, with no need to change the physical storage.
 
@@ -67,9 +67,9 @@ The metadata also allows the document format to be changed at any time without a
 2.  A row is called a document
 3.  A column in called a field
 
-![](/blogs/introduction-to-document-value-data-store-along-with-use-case/rdbms-mongodb-mapping.jpg)
+![](/blogs/introduction-to-document-value-data-store-along-with-use-case/rdbms-mongodb-mapping.webp)
 
-_Credits: [https://beginnersbook.com/wp-content/uploads/2017/09/RDBMS\_MongoDB\_Mapping.jpg](/blogs/introduction-to-document-value-data-store-along-with-use-case/rdbms-mongodb-mapping.jpg)_
+_Credits: [https://beginnersbook.com/wp-content/uploads/2017/09/RDBMS\_MongoDB\_Mapping.jpg](/blogs/introduction-to-document-value-data-store-along-with-use-case/rdbms-mongodb-mapping.webp)_
 
 **Advantages of Document Data stores:**
 

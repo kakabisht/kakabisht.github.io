@@ -5,7 +5,7 @@ date: "2020-06-03T07:42:09.000Z"
 updated: "2020-06-11T04:09:57.000Z"
 categories: ["AWS","General","Tech trends"]
 tags: ["AWS","Iam roles","VPC","aws organisation","cloud","data","database","fundamentals of aws","network","network isolation","security"]
-image: "/blogs/aws-fundamentals-addressing-security-risk/aws-fundamentas2.png"
+image: "/blogs/aws-fundamentals-addressing-security-risk/aws-fundamentas2.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2020/06/03/aws-fundamentals-addressing-security-risk/"
 ---
@@ -94,7 +94,7 @@ Other practices I recommend are,
 
 **_Let’s say you have multiple IT engineers that are tasked to manage AWS accounts and resources. As an IT manager, you would need to grant AWS admin access for your engineers._**
 
-![](/blogs/aws-fundamentals-addressing-security-risk/image-027cd0ab.jpg)
+![](/blogs/aws-fundamentals-addressing-security-risk/image-027cd0ab.webp)
 
 ### Q. How do we scale and automate AWS account creations? How do we make sure that each team and organization has the appropriate permissions to use the right AWS services and resources?
 
@@ -155,7 +155,7 @@ Your application would need to manage user sign up and sign in, and you also nee
 
 4.Amazon Cloud Directory : a service with Cloud directory, you can create a directory for a variety of used cases such as organizational charge, course catalogs, and divine registry. Traditional directory solution such as Held-up based directory limit due to a single hierarchy Cloud directory offer you the flexibility to create directories within hierarchies that span multiple dimensions
 
-![](/blogs/aws-fundamentals-addressing-security-risk/image-f9bf5b1b.jpg)
+![](/blogs/aws-fundamentals-addressing-security-risk/image-f9bf5b1b.webp)
 
 ### AWS managed Directory :
 
@@ -248,7 +248,7 @@ The service consists of three parts –
 
 More information on Amazon Inspector can be found at: [https://aws.amazon.com/inspector/](https://aws.amazon.com/inspector/) 
 
-![](/blogs/aws-fundamentals-addressing-security-risk/image-416f1671.jpg)
+![](/blogs/aws-fundamentals-addressing-security-risk/image-416f1671.webp)
 
 #### 4.Trusted Advisor :
 
@@ -264,7 +264,7 @@ This service assists you in provisioning your AWS resources using best practices
 
 More information about AWS Trusted Advisor can be found at: [https://aws.amazon.com/premiumsupport/technology/trusted-advisor/](https://aws.amazon.com/premiumsupport/technology/trusted-advisor/) 
 
-![](/blogs/aws-fundamentals-addressing-security-risk/image-3e1a31f9.png)
+![](/blogs/aws-fundamentals-addressing-security-risk/image-3e1a31f9.webp)
 
 ### Amazon Guard Duty :
 
@@ -280,7 +280,7 @@ You can aggregate Guard Duty findings across multiple accounts. You can also int
 
 More information about Amazon GuardDuty can be found at: [https://aws.amazon.com/guardduty/](https://aws.amazon.com/guardduty/) 
 
-![](/blogs/aws-fundamentals-addressing-security-risk/image-d1e0fe1c.png)
+![](/blogs/aws-fundamentals-addressing-security-risk/image-d1e0fe1c.webp)
 
 ### AWS Security Hub :
 
@@ -352,7 +352,7 @@ Snowball is a petabyte-scale data transport solution that uses devices designed 
 
 AWS Snowmobile is an Exabyte-scale data transfer service used to move extremely large amounts of data to AWS. You can transfer up to 100PB per Snowmobile, a 45-foot long ruggedized shipping container, pulled by a semi-trailer truck. Snowmobile makes it easy to move massive volumes of data to the cloud, including video libraries, image repositories, or even a complete data center migration. Transferring data with Snowmobile is more secure, fast and cost effective.  Information about how to get started with AWS Snowmobile can be found at: [https://aws.amazon.com/snowmobile/](https://aws.amazon.com/snowmobile/) 
 
-![](/blogs/aws-fundamentals-addressing-security-risk/image-1.png)
+![](/blogs/aws-fundamentals-addressing-security-risk/image-1.webp)
 
 ## Encryption and Security :
 
@@ -502,7 +502,7 @@ AWS Shield is a managed Distributed Denial of Service (DDoS) protection service 
 
 AWS WAF is a web application firewall that helps protect your web applications from common web exploits that could affect application availability, compromise security, or consume excessive resources. AWS WAF gives you control over which traffic to allow or block to your web applications by defining customizable web security rules.Also, AWS WAF includes a full-featured API that you can use to automate the creation, deployment, and maintenance of web security rules. 
 
-![](/blogs/aws-fundamentals-addressing-security-risk/image-c9282b01.png)
+![](/blogs/aws-fundamentals-addressing-security-risk/image-c9282b01.webp)
 
 ## Secrets Manager :
 
@@ -516,7 +516,7 @@ AWS Secrets Manager is an AWS service that makes it easier for you to manage sec
 4.  because the admin allowed for the application to have access, the application is then allowed to retrieve the credentials
 5.  Once the credentials are retrieved, they are stored in a non-persistent way, and then the credentials can be used to access the database, as we see with step number five.
 
-![](/blogs/aws-fundamentals-addressing-security-risk/image-cf0fc38d.png)
+![](/blogs/aws-fundamentals-addressing-security-risk/image-cf0fc38d.webp)
 
 ## well architected framework :
 
@@ -530,7 +530,7 @@ It’s composed of five pillars to ensure a consistent approach to reviewing of 
 
 You can now access it via the AWS console, create a workload, and run it against your AWS account to generate a report showing areas that should be addressed. It’s similar to the traffic light system with AWS Inspector, with green being, everything is okay .Orange being, there is room for improvement and red being, there is a critical error that must be taken care of .
 
-![](/blogs/aws-fundamentals-addressing-security-risk/image-c56b9b23.png)
+![](/blogs/aws-fundamentals-addressing-security-risk/image-c56b9b23.webp)
 
 previous blog in the series :[https://programmerprodigy.code.blog/2020/05/31/aws-fundamentals-awscloud/](/blogs/aws-fundamentals-awscloud/)
 

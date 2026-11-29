@@ -5,7 +5,7 @@ date: "2021-01-22T08:40:29.000Z"
 updated: "2021-01-22T08:44:48.000Z"
 categories: ["Algorithms","data structures"]
 tags: ["Graph data structure","Graphs","Hash table data structure","Heap","Linked list","Priority queue","Queue","Stack","Tree data structure","Trees","applications of data structure","array","array data structure","data structures","hash table","types of linked list","vector","vector data structure"]
-image: "/blogs/intro-into-8-basic-data-structures/basic-ds.jpg"
+image: "/blogs/intro-into-8-basic-data-structures/basic-ds.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2021/01/22/intro-into-8-basic-data-structures/"
 ---
@@ -40,7 +40,7 @@ _[Image no longer available]_
 1.  **Stack**: it’s where some of your processor’s information gets saved , for ex : functions ,variables , etc .This memory is managed by program. It works on LIFO principle .
 2.  **Heap**: Used to allocate big data of memory ,this is what we call Dynamic Memory .This memory is managed by programmer .
 
-![Image result for stack memory](/blogs/intro-into-8-basic-data-structures/3c996-1eruy02ysmso4tbjm7mrhjg.png)
+![Image result for stack memory](/blogs/intro-into-8-basic-data-structures/3c996-1eruy02ysmso4tbjm7mrhjg.webp)
 
 _[Credits : https://heartbeat.fritz.ai/memory-management-in-swift-heaps-stacks-baa755abe16a](https://heartbeat.fritz.ai/memory-management-in-swift-heaps-stacks-baa755abe16a)_
 
@@ -60,9 +60,9 @@ It is a collection of same data types stored in a data structure of fixed size.
 
 **Memory is allocated immediately** after the array is created and it’s empty until you assign the values. Their **elements are located in contiguous locations in memory**,
 
-![](/blogs/intro-into-8-basic-data-structures/image-23361bbc.png)
+![](/blogs/intro-into-8-basic-data-structures/image-23361bbc.webp)
 
-_Credits: [https://i.stack.imgur.com/UIwm1.png](/blogs/intro-into-8-basic-data-structures/image-23361bbc.png)_
+_Credits: [https://i.stack.imgur.com/UIwm1.png](/blogs/intro-into-8-basic-data-structures/image-23361bbc.webp)_
 
 ```
 int a[10]  //declares an array of size 10 .
@@ -112,13 +112,13 @@ _Consider the data to be_
 
 Then it’s physical data structure might look like :
 
-![](/blogs/intro-into-8-basic-data-structures/image-8.png)
+![](/blogs/intro-into-8-basic-data-structures/image-8.webp)
 
 _Static representation_
 
 Linked list will look like :
 
-![](/blogs/intro-into-8-basic-data-structures/image-9.png)
+![](/blogs/intro-into-8-basic-data-structures/image-9.webp)
 
 _**A linked list is unidirectional.**_
 
@@ -150,7 +150,7 @@ Now stack works on the concept of LIFO , which means last element in will be the
 
 For our conceptual understanding consider a stack of plates example , you have to put plate one after another and can only take the top most plate out .
 
-![](/blogs/intro-into-8-basic-data-structures/image-c5201fec.jpg)
+![](/blogs/intro-into-8-basic-data-structures/image-c5201fec.webp)
 
 _Credits: [https://static.vecteezy.com/system/resources/previews/000/126/672/original/dirty-dishes-vector.jpg](https://static.vecteezy.com/system/resources/previews/000/126/672/original/dirty-dishes-vector.jpg)_
 
@@ -175,9 +175,9 @@ Now Queue works on the concept of first element pushed will be last element to b
 
 For our conceptual understanding , we use an example of a line at a store , the first person who arrived gets served first ,
 
-![](/blogs/intro-into-8-basic-data-structures/image-586dc7c6.jpg)
+![](/blogs/intro-into-8-basic-data-structures/image-586dc7c6.webp)
 
-_Credits: [https://static.vecteezy.com/system/resources/previews/000/363/832/original/vector-people-queuing-up-in-a-long-queue-line.jpg](/blogs/intro-into-8-basic-data-structures/image-586dc7c6.jpg)_
+_Credits: [https://static.vecteezy.com/system/resources/previews/000/363/832/original/vector-people-queuing-up-in-a-long-queue-line.jpg](/blogs/intro-into-8-basic-data-structures/image-586dc7c6.webp)_
 
 Now the problem with queue array was that , it was not scalable , our problems our going to be static in nature .Hence we use Linked list approach or vector approach or Dynamic memory allocation approach to counter this .
 
@@ -219,7 +219,7 @@ _Credits: [https://res.cloudinary.com/practicaldev/image/fetch/s–HhqAH6wD–/c
 
 **A general representation of binary tree structure.**
 
-![](/blogs/intro-into-8-basic-data-structures/image.png)
+![](/blogs/intro-into-8-basic-data-structures/image.webp)
 
 **_6.2.Binary Search Tree:_** A binary tree which keeps the keys in a sorted order for faster lookup.
 
@@ -244,11 +244,11 @@ _Credits: [https://nlogn.in/wp-content/uploads/Binary-Heap.png](https://nlogn.in
 
 **_6.4.Threaded Binary Tree:_** To utilize further more memory , we use leaf nodes. Where Leaf nodes where pointing to NULL, which would have been a waste.
 
-![](/blogs/intro-into-8-basic-data-structures/image-11.png)
+![](/blogs/intro-into-8-basic-data-structures/image-11.webp)
 
 **The leftmost and right most leaf node pointer , point towards a new Node called as Head or Dummy Node . left \_thread and right\_thread =1 means they are pointing towards ancestors , whereas =0 means they are pointing towards child’s**
 
-![](/blogs/intro-into-8-basic-data-structures/image-12.png)
+![](/blogs/intro-into-8-basic-data-structures/image-12.webp)
 
 We can implement all the tree in array, but the array approach is not scalable as array are of fixed size and If the tree is not complete we will end up wasting a lot of space.
 
@@ -262,7 +262,7 @@ We can implement all the tree in array, but the array approach is not scalable a
 
 **_2.Iterative functions:_** comparatively tough to implement, but are faster in execution as there is no use of internal stack.
 
-![](/blogs/intro-into-8-basic-data-structures/d4659-iu.png)
+![](/blogs/intro-into-8-basic-data-structures/d4659-iu.webp)
 
 _Credits: [https://leetcode.com/problems/validate-binary-search-tree/Figures/145\_transverse.png](https://leetcode.com/problems/validate-binary-search-tree/Figures/145_transverse.png)_
 
@@ -290,13 +290,13 @@ _Credits: [https://leetcode.com/problems/validate-binary-search-tree/Figures/145
 1.  A **collection of vertices (V)** or nodes.
 2.  A **collection of edges (E)** or paths.
 
-![](/blogs/intro-into-8-basic-data-structures/image-3.png)
+![](/blogs/intro-into-8-basic-data-structures/image-3.webp)
 
-![](/blogs/intro-into-8-basic-data-structures/image-2.png)
+![](/blogs/intro-into-8-basic-data-structures/image-2.webp)
 
 **There are three major ways to represent graphs,**
 
-![](/blogs/intro-into-8-basic-data-structures/image-48.png)
+![](/blogs/intro-into-8-basic-data-structures/image-48.webp)
 
 _Credits: [https://bournetocode.com/projects/AQA\_A\_Theory/pages/img/graphMatrixList.png](https://bournetocode.com/projects/AQA_A_Theory/pages/img/graphMatrixList.png)_
 
@@ -306,7 +306,7 @@ To list an edge, we have an array of two vertex numbers containing the vertex nu
 
 **Consider the following graph example,**
 
-![](/blogs/intro-into-8-basic-data-structures/image-51.png)
+![](/blogs/intro-into-8-basic-data-structures/image-51.webp)
 
 **_2\. Adjacency Matrix:_**
 
@@ -317,9 +317,9 @@ The adjacency matrix A of a graph G is a two dimensional array of n × n element
 
 **Consider the following graph example,**
 
-![](/blogs/intro-into-8-basic-data-structures/image-50.png)
+![](/blogs/intro-into-8-basic-data-structures/image-50.webp)
 
-![](/blogs/intro-into-8-basic-data-structures/image-52.png)
+![](/blogs/intro-into-8-basic-data-structures/image-52.webp)
 
 **It uses arrays and hence is memory inefficient.** 
 
@@ -331,7 +331,7 @@ The index of the array represents a vertex and each element in its linked list r
 
 **Let us consider this example,**
 
-![](/blogs/intro-into-8-basic-data-structures/image-53.png)
+![](/blogs/intro-into-8-basic-data-structures/image-53.webp)
 
 **Ways to traverse a graph:**
 
@@ -343,7 +343,7 @@ Starting from vertex ‘v’, we follow a path in the graph as deeply as we can 
 
 BFS starts with the root node and explores each adjacent node before exploring node(s) at the next level. BFS makes use of the adjacency list data structure to explore the nodes adjacent to the visited (current) node.
 
-![](/blogs/intro-into-8-basic-data-structures/c56ec-iu.jpg)
+![](/blogs/intro-into-8-basic-data-structures/c56ec-iu.webp)
 
 _Credits: [http://programmerprodigycode.wordpress.com/wp-content/uploads/2021/01/3ebcd-1vm84vpccqe0gsy44l9s5ya.jpeg](http://programmerprodigycode.wordpress.com/wp-content/uploads/2021/01/3ebcd-1vm84vpccqe0gsy44l9s5ya.jpeg)_
 
@@ -363,7 +363,7 @@ To search for a specific element, we will look at just a specific position. The 
 
 **_In hashing, the address or location of an identifier X is obtained by using some function f(X) which gives the address of X in a table._** 
 
-![](/blogs/intro-into-8-basic-data-structures/7b6e8-iu.jpg)
+![](/blogs/intro-into-8-basic-data-structures/7b6e8-iu.webp)
 
 _Credits: [https://cdn-images-1.medium.com/max/1200/1\*88wdGX8QKZDrGPEFkFuYrw.jpeg](https://cdn-images-1.medium.com/max/1200/1*88wdGX8QKZDrGPEFkFuYrw.jpeg)_
 
@@ -389,7 +389,7 @@ For example, the hash function could form groups of three from the key 123203241
 
 Group the digits in the search key as in shift folding but the middle numbers are folded on the boundary between the first group and the middle group and they are thus reversed. 
 
-![](/blogs/intro-into-8-basic-data-structures/image-3-2.png)
+![](/blogs/intro-into-8-basic-data-structures/image-3-2.webp)
 
 ### Applications of a Hash Table
 

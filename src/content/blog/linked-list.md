@@ -5,14 +5,14 @@ date: "2020-04-25T06:39:42.000Z"
 updated: "2020-10-22T18:25:14.000Z"
 categories: ["c++","data structures"]
 tags: ["Linked list","applications of link list","array","data structures"]
-image: "/blogs/linked-list/linklist.jpg"
+image: "/blogs/linked-list/linklist.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2020/04/25/linked-list/"
 ---
 
 A linked list may be defined if all the block are linked to each other ,using address of the blocks . It’s different from an array , as an array is a collection of simultaneous boxes , where as list is collection of boxes which are connected by a string .
 
-![Image result for linked list](/blogs/linked-list/image-fe4445f1.png)
+![Image result for linked list](/blogs/linked-list/image-fe4445f1.webp)
 
 _[https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.quora.com%2FWhat-is-a-LinkedList-in-Java&psig=AOvVaw0qjriagFsdlGaGcFhSfzs\_&ust=1585231687335000&source=images&cd=vfe&ved=0CAIQjRxqFwoTCKC00bPmtegCFQAAAAAdAAAAABAD](https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.quora.com%2FWhat-is-a-LinkedList-in-Java&psig=AOvVaw0qjriagFsdlGaGcFhSfzs_&ust=1585231687335000&source=images&cd=vfe&ved=0CAIQjRxqFwoTCKC00bPmtegCFQAAAAAdAAAAABAD)_
 
@@ -26,13 +26,13 @@ _Consider the data to be_
 
 Then it’s physical data structure might look like :
 
-![](/blogs/linked-list/image-8.png)
+![](/blogs/linked-list/image-8.webp)
 
 _Static representation_
 
 Linked list will look like :
 
-![](/blogs/linked-list/image-9.png)
+![](/blogs/linked-list/image-9.webp)
 
 ```
 *A linked list is unidirectional.
@@ -52,7 +52,7 @@ A general representation of Linked list class will be
 
 Now that we have a class node and class LinkedList , we can start linking the various objects of class LinkedList.
 
-![](/blogs/linked-list/image-10.png)
+![](/blogs/linked-list/image-10.webp)
 
 _How classes are gonna be look like .._
 
@@ -94,19 +94,19 @@ cout<<"\\n";
 3.1.A : At beginning
 ```
 
-![](/blogs/linked-list/image-12.png)
+![](/blogs/linked-list/image-12.webp)
 
 _beginning_
 
 3.2.B : At middle
 
-![](/blogs/linked-list/image-13.png)
+![](/blogs/linked-list/image-13.webp)
 
 _middle_
 
 3.3.C : At End
 
-![](/blogs/linked-list/image-14.png)
+![](/blogs/linked-list/image-14.webp)
 
 _End_
 
@@ -117,7 +117,7 @@ _End_
 
 4.1.1.A : At beginning
 
-![](/blogs/linked-list/image-15.png)
+![](/blogs/linked-list/image-15.webp)
 
 _beginning_
 
@@ -129,7 +129,7 @@ _middle_
 
 4.1.1.C : At End
 
-![](/blogs/linked-list/image-17.png)
+![](/blogs/linked-list/image-17.webp)
 
 _end_
 
@@ -262,7 +262,7 @@ void polynomial::addnodeatend(float coef,int power)
 	lk3.Display();
 ```
 
-[![](/blogs/linked-list/image-17-2.png)](https://learntechway.com/difference-between-delete-and-free-in-c/)
+[![](/blogs/linked-list/image-17-2.webp)](https://learntechway.com/difference-between-delete-and-free-in-c/)
 
 Well you can also handle multiplication handling of polynomials using Linked list ,
 

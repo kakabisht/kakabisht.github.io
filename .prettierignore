@@ -6,3 +6,4 @@ package-lock.json
 src/content/docsbot/
 src/content/blog/
 migration/
+src/data/image-sizes.json

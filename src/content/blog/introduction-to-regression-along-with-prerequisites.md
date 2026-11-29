@@ -5,7 +5,7 @@ date: "2021-05-15T15:15:27.000Z"
 updated: "2021-05-22T08:53:15.000Z"
 categories: ["AI"]
 tags: ["Regression","Regularization","Ridge and lasso Regression","categorical data","gradient descent","simple linear regression"]
-image: "/blogs/introduction-to-regression-along-with-prerequisites/regression-0.jpg"
+image: "/blogs/introduction-to-regression-along-with-prerequisites/regression-0.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2021/05/15/introduction-to-regression-along-with-prerequisites/"
 ---
@@ -34,9 +34,9 @@ _Y ^ -= the mean of the dependent variable _y_
 
 **Covariance** measures variables that have different units of measurement. Using covariance, you could determine whether units were increasing or decreasing, but it was impossible to measure the degree to which the variables moved together because covariance does not use one standard unit of measurement. **To measure the degree to which variables move together, you must use correlation.**
 
-![](/blogs/introduction-to-regression-along-with-prerequisites/covariance-vs-correlation-4-638.jpg)
+![](/blogs/introduction-to-regression-along-with-prerequisites/covariance-vs-correlation-4-638.webp)
 
-_Credits: [https://image.slidesharecdn.com/102301ee-4209-485a-9cd9-7098b5dbf1ae-170116132519/95/covariance-vs-correlation-4-638.jpg?cb=1484573159](/blogs/introduction-to-regression-along-with-prerequisites/covariance-vs-correlation-4-638.jpg)_
+_Credits: [https://image.slidesharecdn.com/102301ee-4209-485a-9cd9-7098b5dbf1ae-170116132519/95/covariance-vs-correlation-4-638.jpg?cb=1484573159](/blogs/introduction-to-regression-along-with-prerequisites/covariance-vs-correlation-4-638.webp)_
 
 To calculate the **correlation** coefficient for two variables, you would use the correlation formula,
 
@@ -57,9 +57,9 @@ Regression is a supervised learning technique where Y (output) is  continuous/qu
 
 **2.Dependent variable**: they are “dependent” on the independent variable. When you take data in an experiment, the dependent variable is the one being measured.
 
-![](/blogs/introduction-to-regression-along-with-prerequisites/independent-and-dependent-variable2.png)
+![](/blogs/introduction-to-regression-along-with-prerequisites/independent-and-dependent-variable2.webp)
 
-_Credits: [https://explorable.com/sites/default/files/independent-and-dependent-variable2.png](/blogs/introduction-to-regression-along-with-prerequisites/independent-and-dependent-variable2.png)_
+_Credits: [https://explorable.com/sites/default/files/independent-and-dependent-variable2.png](/blogs/introduction-to-regression-along-with-prerequisites/independent-and-dependent-variable2.webp)_
 
 **3.Target variable:** the variable that is or should be the output.
 
@@ -71,7 +71,7 @@ New features can also be extracted from old features using a method known as ‘
 
 **6.Label:** they are the final output or target Output. It can also be considered as the output classes.  We obtain labels as output when provided with features as input.
 
-![](/blogs/introduction-to-regression-along-with-prerequisites/36d22-l.jpg)
+![](/blogs/introduction-to-regression-along-with-prerequisites/36d22-l.webp)
 
 _Credits: [https://3.bp.blogspot.com/-UhZht-S1fwU/W6D0MazazxI/AAAAAAAABQU/X-LTeXBeYS0eeyPkUMuKBioUrX-BWnYzACLcBGAs/s1600/l.jpg](https://3.bp.blogspot.com/-UhZht-S1fwU/W6D0MazazxI/AAAAAAAABQU/X-LTeXBeYS0eeyPkUMuKBioUrX-BWnYzACLcBGAs/s1600/l.jpg)_
 
@@ -89,7 +89,7 @@ An example to explain under fitting and over fitting will be studying for a test
 2.  Over fitted students are the students who basically memorized the entire study material given, but will have problems with questions outside the material given. As they did not understand the topic they simply mugged it up.
 3.  Generalized/Robust students are the students who learned the concept from the study material and can solve similar questions outside from the study material.
 
-![](/blogs/introduction-to-regression-along-with-prerequisites/64b56-1-7opgojau8hkipuihogk-w.png)
+![](/blogs/introduction-to-regression-along-with-prerequisites/64b56-1-7opgojau8hkipuihogk-w.webp)
 
 _Credits: [http://programmerprodigycode.wordpress.com/wp-content/uploads/2021/05/64b56-1\_7opgojau8hkipuihogk\_w.png](http://programmerprodigycode.wordpress.com/wp-content/uploads/2021/05/64b56-1_7opgojau8hkipuihogk_w.png)_
 
@@ -192,11 +192,11 @@ _Here alpha is the learning rate_
 
 A model converges when additional training will not improve the model. **Gradient descent can converge to local minimum, event with the learning rate Alpha fixed.** As we approach a local minimum , gradient descent will automatically take smaller steps. So, no need to decrease alpha over time.
 
-![](/blogs/introduction-to-regression-along-with-prerequisites/image.png)
+![](/blogs/introduction-to-regression-along-with-prerequisites/image.webp)
 
 **If we substitute equation of linear regression into gradient descent algorithm, we could find the local minimum in the model.** The equation should look similar to this,
 
-![](/blogs/introduction-to-regression-along-with-prerequisites/image-1.png)
+![](/blogs/introduction-to-regression-along-with-prerequisites/image-1.webp)
 
 ### Categorical Data?
 
@@ -204,7 +204,7 @@ Our Machine Learning Algorithms can’t process categorical data, so how should 
 
 We use a variety of encoding algorithms, let us consider this data set for an example
 
-![](/blogs/introduction-to-regression-along-with-prerequisites/image-2.png)
+![](/blogs/introduction-to-regression-along-with-prerequisites/image-2.webp)
 
 Let us consider how we will, use two algorithms to make categorical data work in regression
 
@@ -218,7 +218,7 @@ Let us consider how we will, use two algorithms to make categorical data work in
 Hence A=0,B=1 and C=1
 ```
 
-![](/blogs/introduction-to-regression-along-with-prerequisites/image-3.png)
+![](/blogs/introduction-to-regression-along-with-prerequisites/image-3.webp)
 
 **2.One hot Encoding**
 
@@ -231,9 +231,9 @@ Hence A=0,B=1 and C=1
 
 **Multiple linear regression** is used to estimate the relationship between **two or more independent variables** and **one dependent variable**. You can use multiple linear regression when you want to know.
 
-![](/blogs/introduction-to-regression-along-with-prerequisites/regressions-i2tutorials.png)
+![](/blogs/introduction-to-regression-along-with-prerequisites/regressions-i2tutorials.webp)
 
-_Credits:[https://www.i2tutorials.com/wp-content/media/2019/11/Regressions-i2tutorials.png](/blogs/introduction-to-regression-along-with-prerequisites/regressions-i2tutorials.png)_
+_Credits:[https://www.i2tutorials.com/wp-content/media/2019/11/Regressions-i2tutorials.png](/blogs/introduction-to-regression-along-with-prerequisites/regressions-i2tutorials.webp)_
 
 ```
 Where y = the predicted value of the dependent variable, b0 = Intercept at Y and bn = the regression coefficient (bn) of the nth independent variable (Xn) 

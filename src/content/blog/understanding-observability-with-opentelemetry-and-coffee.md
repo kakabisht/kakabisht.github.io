@@ -5,7 +5,7 @@ date: "2025-06-04T11:10:51.000Z"
 updated: "2025-06-04T16:32:59.000Z"
 categories: ["Distributed","OpenTelemetry","containers"]
 tags: [".NET instrumentation","AI","Microservices","OpenTelemetry Collector","OpenTelemetry tutorial","SigNoz","cloud","coffee shop microservices example.","observability tools","telemetry pipeline","tracing with OpenTelemetry"]
-image: "/blogs/understanding-observability-with-opentelemetry-and-coffee/opentelemetry-coffee.png"
+image: "/blogs/understanding-observability-with-opentelemetry-and-coffee/opentelemetry-coffee.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2025/06/04/understanding-observability-with-opentelemetry-and-coffee/"
 ---
@@ -29,7 +29,7 @@ For this guide, consider a modern coffee shop app with the following microservic
 -   **Inventory Service**: Manages stock levels.
 -   **Notification Service**: Sends order confirmations.
 
-![An visual asset displaying flow of data from Service -> OTel Collector -> Observability Backend](/blogs/understanding-observability-with-opentelemetry-and-coffee/image-f0340585.png)
+![An visual asset displaying flow of data from Service -> OTel Collector -> Observability Backend](/blogs/understanding-observability-with-opentelemetry-and-coffee/image-f0340585.webp)
 
 Each service operates independently, possibly written in different languages and deployed across various environments. When a customer places an order, the request traverses multiple services, making it essential to have a comprehensive observability solution to monitor and troubleshoot the system effectively. 
 
@@ -81,7 +81,7 @@ Coffee Shop Example**:**  The order-service emits a metric would be displayed.
 
 orders\_placed\_total{beverage=”latte”} 1560
 
-![A visual asset displaying Metrics agent sending data to Prometheus DB and then Grafana Dashboard.](/blogs/understanding-observability-with-opentelemetry-and-coffee/image-163916ab.png)
+![A visual asset displaying Metrics agent sending data to Prometheus DB and then Grafana Dashboard.](/blogs/understanding-observability-with-opentelemetry-and-coffee/image-163916ab.webp)
 
 A Prometheus dashboard may show a sharp spike in latte orders, suggesting a promotional campaign is working or an anomaly is occurring.
 
@@ -93,7 +93,7 @@ Traces visualize the full journey of a single request across services. A trace c
 
 Coffee Shop Example**:**  A user places an order. The request flows through UI -> order-service -> payment-service -> inventory-service.
 
-![A visual asset displaying flow of request through UI-> order-service -> payment-service -> inventory-service.](/blogs/understanding-observability-with-opentelemetry-and-coffee/image-bd0fb597.png)
+![A visual asset displaying flow of request through UI-> order-service -> payment-service -> inventory-service.](/blogs/understanding-observability-with-opentelemetry-and-coffee/image-bd0fb597.webp)
 
 Each service adds a span with trace and span IDs, allowing you to view:
 
@@ -145,7 +145,7 @@ OpenTelemetry organizes observability data into three core signals:
 
 Each signal is independent but can be correlated to provide richer observability. OpenTelemetry’s architecture ensures signal consistency and interoperability across programming languages through its official OpenTelemetry Specification.
 
-![A visual asset displaying flow of data in OpenTelemetry Specifications](/blogs/understanding-observability-with-opentelemetry-and-coffee/image-0115f41e.png)
+![A visual asset displaying flow of data in OpenTelemetry Specifications](/blogs/understanding-observability-with-opentelemetry-and-coffee/image-0115f41e.webp)
 
 OpenTelemetry Specification Components
 
@@ -367,7 +367,7 @@ Console.WriteLine("Loyalty points awarded.");
 -   Must manage span lifecycle correctly
 -   Potential for inconsistent usage without guidelines
 
-![A visual asset displaying three ways to capture telemetry from your app and send it to OLTP](/blogs/understanding-observability-with-opentelemetry-and-coffee/image-a60c0ea1.png)
+![A visual asset displaying three ways to capture telemetry from your app and send it to OLTP](/blogs/understanding-observability-with-opentelemetry-and-coffee/image-a60c0ea1.webp)
 
 ### Overlaps and Clarifications
 
@@ -393,7 +393,7 @@ The Collector provides three core capabilities:
 | **Process** | Filters, enriches, transforms, batches, or samples telemetry data. |
 | **Export** | Sends processed data to one or more observability backends. |
 
-![A visual asset displaying information sent from OTel Collector to Prometheus, Jaeger and S3](/blogs/understanding-observability-with-opentelemetry-and-coffee/image-6d5fd0df.png)
+![A visual asset displaying information sent from OTel Collector to Prometheus, Jaeger and S3](/blogs/understanding-observability-with-opentelemetry-and-coffee/image-6d5fd0df.webp)
 
 Key benefits
 
@@ -457,7 +457,7 @@ A LogRecord typically includes:
 -   body: The log message or structured content.
 -   attributes: Custom metadata (e.g., user.id, http.method).
 
-![A visual asset displaying flow of logs from OpenTelemetry Logging module](/blogs/understanding-observability-with-opentelemetry-and-coffee/image-4209cad1.png)
+![A visual asset displaying flow of logs from OpenTelemetry Logging module](/blogs/understanding-observability-with-opentelemetry-and-coffee/image-4209cad1.webp)
 
 **Example Use Case**: Coffee app has a /get\_coffee endpoint. When a coffee request fails due to a missing ID, the app logs this event.
 
@@ -498,7 +498,7 @@ The OpenTelemetry Collector supports multiple deployment models, allowing you to
 
 **Sidecar Deployment :** OpenTelemetry Collector runs **as a sidecar** alongside each application instance. This setup is common in containerized environments like Kubernetes, where the Collector is injected into each Pod.
 
-![A visual asset displaying Sidecar Deployment in OpenTelemetry Collector](/blogs/understanding-observability-with-opentelemetry-and-coffee/image.png)
+![A visual asset displaying Sidecar Deployment in OpenTelemetry Collector](/blogs/understanding-observability-with-opentelemetry-and-coffee/image.webp)
 
 **Advantages:**
 
@@ -510,7 +510,7 @@ Ideal for **microservices architectures** where services operate independently a
 
 **Node Agent Deployment:** a single Collector instance runs per host or node. This is typically implemented as a **Kubernetes DaemonSet** or similar system service in virtual machine environments.
 
-![A visual asset displaying Node Agent Deployment in OpenTelemetry Collector](/blogs/understanding-observability-with-opentelemetry-and-coffee/image-1.png)
+![A visual asset displaying Node Agent Deployment in OpenTelemetry Collector](/blogs/understanding-observability-with-opentelemetry-and-coffee/image-1.webp)
 
 **Advantages:**
 
@@ -525,7 +525,7 @@ Ideal for **microservices architectures** where services operate independently a
 
 **Standalone or Gateway Deployment**: The Collector runs as a **dedicated service**, often behind a load balancer. Applications send telemetry data remotely to this central Collector (typically over OTLP).
 
-![A visual asset displaying Standalone Deployment in OpenTelemetry Collector](/blogs/understanding-observability-with-opentelemetry-and-coffee/image-7b30ce37.png)
+![A visual asset displaying Standalone Deployment in OpenTelemetry Collector](/blogs/understanding-observability-with-opentelemetry-and-coffee/image-7b30ce37.webp)
 
 **Advantages:**
 
@@ -551,7 +551,7 @@ SigNoz is a powerful observability platform built specifically for OpenTelemetry
 
 With OpenTelemetry, you collect signals (logs, metrics, and traces) from the coffee shop services. These signals are sent to the OpenTelemetry Collector, which processes and forwards them to SigNoz.
 
-![A visual asset displaying flow of metrics from OTel Collector to SigNoz](/blogs/understanding-observability-with-opentelemetry-and-coffee/image-c01ec557.png)
+![A visual asset displaying flow of metrics from OTel Collector to SigNoz](/blogs/understanding-observability-with-opentelemetry-and-coffee/image-c01ec557.webp)
 
 In our coffee shop microservices example, SigNoz plays the role of the observability backend, giving your team full visibility into traces, metrics, and logs generated by the app. Here’s how SigNoz helps the coffee shop:
 
@@ -559,7 +559,7 @@ In our coffee shop microservices example, SigNoz plays the role of the observabi
 -   **Metrics**: Monitor key service-level indicators like espresso\_orders\_per\_minute, latency, and error\_rate without writing custom dashboards.
 -   **Logs**: Correlate logs with trace IDs and span IDs to troubleshoot order failures (e.g., inventory out-of-stock or payment declined).
 
-![A screenshot displaying logs linked with traces in SigNoz](/blogs/understanding-observability-with-opentelemetry-and-coffee/image-2.png)
+![A screenshot displaying logs linked with traces in SigNoz](/blogs/understanding-observability-with-opentelemetry-and-coffee/image-2.webp)
 
 For more information, refer to:
 

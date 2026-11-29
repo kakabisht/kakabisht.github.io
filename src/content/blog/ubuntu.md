@@ -17,13 +17,13 @@ Ubuntu is a complete Linux operating system . Ubuntu was a try to take the Debia
 
 Ubuntu includes thousands of pieces of software, starting with the Linux kernel version 4.15 and GNOME 3.28, and covering every standard desktop application from word processing and spreadsheet applications to internet access applications, web server software, email software, programming languages and tools and of course several games.
 
-![](/blogs/ubuntu/image.png)
+![](/blogs/ubuntu/image.webp)
 
 _version of Ubuntu , i am using ._
 
 #### A simple representation of a Linux Architecture:
 
-![Image result for ubuntu architecture diagram](/blogs/ubuntu/linux-os.jpg)
+![Image result for ubuntu architecture diagram](/blogs/ubuntu/linux-os.webp)
 
 _credits :[https://www.tutorialspoint.com/operating\_system/os\_linux.htm](https://www.tutorialspoint.com/operating_system/os_linux.htm)_
 
@@ -60,7 +60,7 @@ Let me explain what windows gives you is **prebuilt house** , you can’t custom
 
 Ubuntu has one rare disadvantage , sometimes a few app’s are not available on Ubuntu.
 
-![](/blogs/ubuntu/image-1.png)
+![](/blogs/ubuntu/image-1.webp)
 
 _Performance monitor_
 

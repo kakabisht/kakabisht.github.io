@@ -5,7 +5,7 @@ date: "2020-05-02T11:14:56.000Z"
 updated: "2020-10-22T18:09:33.000Z"
 categories: ["c++","data structures"]
 tags: ["BST","Cpp","binarytree","data structures","tree"]
-image: "/blogs/binary-search-tree/bst-1.png"
+image: "/blogs/binary-search-tree/bst-1.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2020/05/02/binary-search-tree/"
 ---
@@ -14,7 +14,7 @@ picture credits :[http://turnoff.us/image/en/binary-tree.png](http://turnoff.us/
 
 So we have binary tree , but it was not sorted in a way . So difference between a binary tree ,
 
-![](/blogs/binary-search-tree/image-7.png)
+![](/blogs/binary-search-tree/image-7.webp)
 
 _binary Tree_
 
@@ -22,11 +22,11 @@ _binary Tree_
 
 So we follow the nomenclature used below ,
 
-![](/blogs/binary-search-tree/image-6.png)
+![](/blogs/binary-search-tree/image-6.webp)
 
 Our class will look like,
 
-![](/blogs/binary-search-tree/image-10.png)
+![](/blogs/binary-search-tree/image-10.webp)
 
 1.Create:
 
@@ -233,11 +233,11 @@ Now to utilize further more memory , we use leaf nodes. Where Leaf nodes where p
 
 left \_thread and right\_thread =1 means they are pointing towards ancestors , whereas =0 means they are pointing towards child’s
 
-![](/blogs/binary-search-tree/image-11.png)
+![](/blogs/binary-search-tree/image-11.webp)
 
 Consider the below example , in order to understand the create function
 
-![](/blogs/binary-search-tree/image-12.png)
+![](/blogs/binary-search-tree/image-12.webp)
 
 1.Create Function
 

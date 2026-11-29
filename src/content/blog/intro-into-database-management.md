@@ -5,7 +5,7 @@ date: "2020-12-16T03:14:56.000Z"
 updated: "2020-12-16T03:15:02.000Z"
 categories: ["SQL","database"]
 tags: ["Database design","ER","ER into Relational","Entity relation diagram","Relational Algebra","Relational Calculus","Relational schema","anomalies in database","database","normalization in database"]
-image: "/blogs/intro-into-database-management/image-84765104.jpg"
+image: "/blogs/intro-into-database-management/image-84765104.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2020/12/16/intro-into-database-management/"
 ---
@@ -25,7 +25,7 @@ Data is raw information. For example, your daily usage of mobile. It is raw info
 
 **A database is a collection of related data which can be used: ​**
 
-![](/blogs/intro-into-database-management/image-9660632d.gif)
+![](/blogs/intro-into-database-management/image-9660632d.webp)
 
 ##### Q. What is Database Management?
 
@@ -42,7 +42,7 @@ An example of database, where data is collected, maintained, and used would be t
 1.  Storing information
 2.  Sorting information
 
-![](/blogs/intro-into-database-management/image-2.jpg)
+![](/blogs/intro-into-database-management/image-2.webp)
 
 **_Database System = Database + Database Management System​_**
 
@@ -52,7 +52,7 @@ Schema describes the logical structure of the database, the overall of the datab
 
 A schema diagram, as shown below, displays only names of record types (entities) and names of data items (attributes) and does not show the relationships among the various files.​
 
-![](/blogs/intro-into-database-management/image-3.jpg)
+![](/blogs/intro-into-database-management/image-3.webp)
 
 The schema will remain the same while the values filled into it change from instant to instant. When the schema framework is filled in with data item values, it is referred as an instance of the schema.
 
@@ -67,7 +67,7 @@ The data in the database at a particular moment of time is called a database sta
 1.  Mainly concerned with definition of data . It is a language that allows the users to define data and their relationship to other types of data.  ​
 2.  It is also used to specify the structure of each table, set of associated values with each attribute, integrity constraints, security and authorization information for each table. The following table gives an overview about usage of DDL statements in SQL​
 
-![](/blogs/intro-into-database-management/image-5.jpg)
+![](/blogs/intro-into-database-management/image-5.webp)
 
 2.**Data Manipulation Language(DML)**​:
 
@@ -76,14 +76,14 @@ The data in the database at a particular moment of time is called a database sta
 3.  Deletion of information from the database​
 4.  Modification of information stored in the database​
 
-![](/blogs/intro-into-database-management/image-6.jpg)
+![](/blogs/intro-into-database-management/image-6.webp)
 
 3.**Data Control Language(DCL)**​:
 
 1.  DCL statements control access to data and the database using statements such as GRANT and REVOKE.  ​
 2.  The privileges assigned can be SELECT, ALTER, DELETE, EXECUTE, INSERT, INDEX etc. In addition to granting of privileges, you can also revoke (taken back) it by using REVOKE command.​
 
-![](/blogs/intro-into-database-management/f17b1-iu.jpg)
+![](/blogs/intro-into-database-management/f17b1-iu.webp)
 
 ## Data Models:
 
@@ -114,11 +114,11 @@ Real-world object distinguishable from other objects.​
 
 The order item will be meaningless without an order so it depends on the existence of order.​
 
-![](/blogs/intro-into-database-management/image-8.jpg)
+![](/blogs/intro-into-database-management/image-8.webp)
 
 **Difference between strong and weak entity.**
 
-![](/blogs/intro-into-database-management/image-b1f9040f.jpg)
+![](/blogs/intro-into-database-management/image-b1f9040f.webp)
 
 #### 4.Attributes:
 
@@ -139,7 +139,7 @@ A relationship describes how entities interact. ​ Degree of a relationship is 
 2.  Binary Relationship​: Entities of two different types related to each other​
 3.  Ternary Relationship​: Entities of three different types related to each other​
 
-![](/blogs/intro-into-database-management/image-afcb6069.jpg)
+![](/blogs/intro-into-database-management/image-afcb6069.webp)
 
 ##### 1.Cardinalities of Relationships
 
@@ -155,7 +155,7 @@ I try to use a verb to connect two entities. For example,
 3.  Many to One relationship: many elements in set A to one element in set B
 4.  Many to many relationship: many elements in set A to many elements in set B
 
-![](/blogs/intro-into-database-management/image-672e092c.png)
+![](/blogs/intro-into-database-management/image-672e092c.webp)
 
 ##### 2.Cardinality constraints
 
@@ -204,7 +204,7 @@ In order to be eligible for a candidate key it must pass certain criteria:​
 
 **7.Secondary Key:** The attributes that are not even the Super Key but can be still used for identification of records (not unique) are known as Secondary Key. ​
 
-![](/blogs/intro-into-database-management/image-9.jpg)
+![](/blogs/intro-into-database-management/image-9.webp)
 
 #### 7.Integrity Constraints​
 
@@ -217,29 +217,29 @@ Integrity constraints ensure that the data insertion, updating, and other proces
 1.  The entity integrity constraint states that primary key value can’t be null.​
 2.  This is because the primary key value is used to identify individual rows in relation and if the primary key has a null value, then we can’t identify those rows.​ ​
 
-![](/blogs/intro-into-database-management/image-23.jpg)
+![](/blogs/intro-into-database-management/image-23.webp)
 
 **2.Domain Constraint​**:
 
 1.  Domain constraints can be defined as the definition of a valid set of values for an attribute.​
 2.  The data type of domain includes string, character, integer, time, date, currency, etc. The value of the attribute must be available in the corresponding domain.​
 
-![](/blogs/intro-into-database-management/image-24.jpg)
+![](/blogs/intro-into-database-management/image-24.webp)
 
 **3.Check Constraint​:** A check constraint allows to state a minimum requirement for the value in a column.
 
-![](/blogs/intro-into-database-management/image-25.jpg)
+![](/blogs/intro-into-database-management/image-25.webp)
 
 **4.Unique Constraint**​: The UNIQUE constraint ensures that all values in a column are different. Both the UNIQUE and **PRIMARY KEY** constraints provide a guarantee for uniqueness for a column or set of columns. ​
 
-![](/blogs/intro-into-database-management/image-26.jpg)
+![](/blogs/intro-into-database-management/image-26.webp)
 
 **5.Referential Integrity**​:
 
 1.  A referential integrity constraint is specified between two tables.
 2.  In the Referential integrity constraints, if a foreign key in Table 1 refers to the Primary Key of Table 2, then every value of the Foreign Key in Table 1 must be null or be available in Table 2.​
 
-![](/blogs/intro-into-database-management/image-27.jpg)
+![](/blogs/intro-into-database-management/image-27.webp)
 
 #### 8.Key Constraints​
 
@@ -250,11 +250,11 @@ Integrity constraints ensure that the data insertion, updating, and other proces
 1.  Cascade Update​
 2.  Cascade Delete​
 
-![](/blogs/intro-into-database-management/image-28.jpg)
+![](/blogs/intro-into-database-management/image-28.webp)
 
 3.**Default Constraint**: ​The **DEFAULT constraint** is used to provide a **default** value for a column. The **default** value will be added to all new records IF no other value is specified.​
 
-![](/blogs/intro-into-database-management/image-29.jpg)
+![](/blogs/intro-into-database-management/image-29.webp)
 
 ## 2.Relational Model:
 
@@ -266,7 +266,7 @@ In this model ,data is organized in two dimensional tables called relations. ​
 4.  Cardinality               = number of rows​
 5.  Degree                     = number of columns​
 
-![](/blogs/intro-into-database-management/image-6e7fe331.png)
+![](/blogs/intro-into-database-management/image-6e7fe331.webp)
 
 ### 3.Conversion Rules​ to relational model
 
@@ -275,20 +275,20 @@ In this model ,data is organized in two dimensional tables called relations. ​
 1.  Do not include multi valued attributes or derived attributes at this time. If you have a composite attribute, include only the component attributes.​
 2.  Choose one of the candidate keys to be the primary key of the table.​
 
-![](/blogs/intro-into-database-management/image-10.jpg)
+![](/blogs/intro-into-database-management/image-10.webp)
 
 **STEP 2:** ​For each weak entity, create a relation that includes all simple attributes  of the weak entity.​
 
 1.  In addition, include as a foreign key attribute the primary key of the owning entity.​
 2.  The primary key of this relation will be the combination of the primary key of the owning entity and the partial key of the weak entity.​
 
-![](/blogs/intro-into-database-management/image-11.jpg)
+![](/blogs/intro-into-database-management/image-11.webp)
 
-![](/blogs/intro-into-database-management/image-12.jpg)
+![](/blogs/intro-into-database-management/image-12.webp)
 
 **Step 3:** For each multi valued attribute, create a new relation that includes that attribute, plus the primary key of the entity to whom that attribute belongs as a foreign key. The primary key of this new relation will be the combination of the foreign key and the attribute itself.​
 
-![](/blogs/intro-into-database-management/image-13.jpg)
+![](/blogs/intro-into-database-management/image-13.webp)
 
 **Step 4:** Convert relationships into relational model,
 
@@ -296,29 +296,29 @@ In this model ,data is organized in two dimensional tables called relations. ​
 
 For each binary 1:1 relationship, identify the two entities that participate in that relationship. Take the primary key from table and include it as a foreign key in the other table​
 
-![](/blogs/intro-into-database-management/image-14.jpg)
+![](/blogs/intro-into-database-management/image-14.webp)
 
-![](/blogs/intro-into-database-management/image-15.jpg)
+![](/blogs/intro-into-database-management/image-15.webp)
 
 **2.Relationship Conversion: 1:N​**
 
 For each 1:N relationship, the primary key of “1” side is added as a foreign key in the table on “N” side entity.​
 
-![](/blogs/intro-into-database-management/image-16.jpg)
+![](/blogs/intro-into-database-management/image-16.webp)
 
-![](/blogs/intro-into-database-management/image-17.jpg)
+![](/blogs/intro-into-database-management/image-17.webp)
 
 **3.Relationship Conversion: M:N​**
 
 For each binary M:N relationship, create a new relation to represent the relationship. Include in this relation as foreign keys the primary keys of each of the entities that participates in the relationship. The combination of these foreign keys will make up the primary key for the new table.​
 
-![](/blogs/intro-into-database-management/image-18.jpg)
+![](/blogs/intro-into-database-management/image-18.webp)
 
 **4.Conversion of N-ary relationship​**
 
 For each n-ary relationship create a relation to represent it. Add a foreign key into each participating entity type. Also add any attributes of the relationship. The primary key of this relation is the combination of all foreign keys into participating entity ​
 
-![](/blogs/intro-into-database-management/image-19.jpg)
+![](/blogs/intro-into-database-management/image-19.webp)
 
 **Step 5:** Checking for sub classes and super classes
 
@@ -329,19 +329,19 @@ For each n-ary relationship create a relation to represent it. Add a foreign key
 
 Generalization is the process of extracting common properties from a set of entities and creating a generalized entity from it. **It is a bottom-up approach in which two or more entities can be generalized to a higher level entity if they have some attributes in common**.
 
-![](/blogs/intro-into-database-management/image-31.jpg)
+![](/blogs/intro-into-database-management/image-31.webp)
 
 **2.Specialization:**
 
 In specialization, an entity is divided into sub-entities based on their characteristics. **It is a top-down approach where a higher level entity is specialized into two or more lower level entities.**
 
-![](/blogs/intro-into-database-management/image-21.jpg)
+![](/blogs/intro-into-database-management/image-21.webp)
 
 **3.Aggregation:**
 
 Sometimes you may want to model a ‘has-a,’ ‘is-a’ or ‘is-part-of’ relationship, in which one entity represents a larger entity (the ‘whole’) that will consist of smaller entities (the ‘parts’). This special kind of relationship is termed as an aggregation. Aggregation does not change the meaning of navigation and routing across the relationship between the whole and its parts.
 
-![](/blogs/intro-into-database-management/image-22.jpg)
+![](/blogs/intro-into-database-management/image-22.webp)
 
 #### Q. How to confirm a database is Relational?
 
@@ -355,7 +355,7 @@ For more information on codd’s twelve rules, [refer this article by Joe Celko]
 
 Query Languages are structured commands to insert and retrieve data from a database.​
 
-![](/blogs/intro-into-database-management/image-d6475808.png)
+![](/blogs/intro-into-database-management/image-d6475808.webp)
 
 **Relational  Query Languages**​
 
@@ -363,7 +363,7 @@ Query Languages are structured commands to insert and retrieve data from a datab
 
 -   The _Relational Calculus_ which is a logical notation, where queries are expressed by formulating some logical restrictions that the tuples in the answer must satisfy. ​
 
-![](/blogs/intro-into-database-management/image-32.jpg)
+![](/blogs/intro-into-database-management/image-32.webp)
 
 ### Relational Algebra​:
 
@@ -379,7 +379,7 @@ There are six basic operations in relational algebra,
 5.  Union​
 6.  Set Difference.​
 
-![](/blogs/intro-into-database-management/image-34.jpg)
+![](/blogs/intro-into-database-management/image-34.webp)
 
 **_1.Selection:_**
 
@@ -395,7 +395,7 @@ For example, List all staff with a salary greater than £10,000.​
 σsalary > 10000(Staff) ​
 ```
 
-![](/blogs/intro-into-database-management/image-63.jpg)
+![](/blogs/intro-into-database-management/image-63.webp)
 
 **_2.Projection:_**
 
@@ -416,7 +416,7 @@ For example, Produce a list of salaries for all staff, showing only staffNo, fNa
 
 **_We can use Selection as well as projection in one query statement,_**
 
-![](/blogs/intro-into-database-management/image-47.jpg)
+![](/blogs/intro-into-database-management/image-47.webp)
 
 ##### 3.Set Operations:
 
@@ -430,25 +430,25 @@ It takes an input of two relations instances, they require to input set to be co
 1.  Union of two relations R and S defines a relation that contains all the tuples of R, or S, or both R and S, duplicate tuples being eliminated. ​
 2.  ​R and S must be union-compatible. ​
 
-![](/blogs/intro-into-database-management/image-48.jpg)
+![](/blogs/intro-into-database-management/image-48.webp)
 
 **_2.Intersection:_**
 
 1.  Defines a relation consisting of the set of all tuples that are in both R and S. ​
 2.  R and S must be union-compatible.
 
-![](/blogs/intro-into-database-management/image-49.jpg)
+![](/blogs/intro-into-database-management/image-49.webp)
 
 **3.Set difference :**
 
 1.  Defines a relation consisting of the tuples that are in relation R, but not in S.
 2.  R and S must be union-compatible.
 
-![](/blogs/intro-into-database-management/image-50.jpg)
+![](/blogs/intro-into-database-management/image-50.webp)
 
 **_4.Cartesian product​:_** Defines a relation that is the concatenation of every tuple of relation R with every tuple of relation S. ​ ​
 
-![](/blogs/intro-into-database-management/image-51.jpg)
+![](/blogs/intro-into-database-management/image-51.webp)
 
 ##### 4.Division:
 
@@ -464,7 +464,7 @@ Division is not supported by SQL implementations. However, it can be represented
 
 **R(x,y) div S(y) means gives all distinct values of x from R that are associated with all values of y in S.​**
 
-![](/blogs/intro-into-database-management/image-52.jpg)
+![](/blogs/intro-into-database-management/image-52.webp)
 
 #### _5.Join​:_
 
@@ -480,18 +480,18 @@ The general form of a join operation on two relations R(A1,A2,…An) and S(B1,B2
 2.  If a join’s connecting columns contains nulls, the nulls never join.
 3.  Joins exist only for the duration a query and aren’t part of the database.
 
-![](/blogs/intro-into-database-management/image-4.png)
+![](/blogs/intro-into-database-management/image-4.webp)
 
 **1.Cross Joins:** Cross join is also referred to as Cartesian Product. For every row in the LEFT Table of the CROSS JOIN all the rows from the RIGHT table are returned and Vice-Versa.​
 
-![](/blogs/intro-into-database-management/image-53.jpg)
+![](/blogs/intro-into-database-management/image-53.webp)
 
 **2.Equi Joins:**
 
 1.  SQL EQUI JOIN performs a JOIN against equality or matching column(s) values of the associated tables. An equal sign (=) is used as comparison operator in the where clause to refer equality.​
 2.  You may also perform EQUI JOIN by using JOIN keyword followed by ON keyword and then specifying names of the columns along with their associated tables to check equality.​
 
-![](/blogs/intro-into-database-management/image-54.jpg)
+![](/blogs/intro-into-database-management/image-54.webp)
 
 **_3.Natural Joins:_**
 
@@ -499,7 +499,7 @@ The general form of a join operation on two relations R(A1,A2,…An) and S(B1,B2
 2.  Works only if the input tables have one or more pairs of meaningfully comparable, identically named columns
 3.  Performs join implicitly, It can be replicated explicitly with an ON clause in JOIN syntax or a WHERE clause in WHERE syntax.
 
-![](/blogs/intro-into-database-management/image-55.jpg)
+![](/blogs/intro-into-database-management/image-55.webp)
 
 **4.Inner Joins:**
 
@@ -511,19 +511,19 @@ The general form of a join operation on two relations R(A1,A2,…An) and S(B1,B2
 SELECT * FROM​ A INNER JOIN B​ USING (col1, col2,…)
 ```
 
-![](/blogs/intro-into-database-management/image-57.jpg)
+![](/blogs/intro-into-database-management/image-57.webp)
 
 **5.Left joins:**
 
 Left Outer Join/Left Join returns all the rows from the LEFT table and the corresponding matching rows from the right table. If right table doesn’t have the matching record then for such records right table column will have NULL value in the result.​
 
-![](/blogs/intro-into-database-management/image-58.jpg)
+![](/blogs/intro-into-database-management/image-58.webp)
 
 **6.Right Outer Join:**
 
 Right Outer Join/Right Join returns all the rows from the RIGHT table and the corresponding matching rows from the left table. If left table doesn’t have the matching record then for such records left table column will have NULL value in the result.​
 
-![](/blogs/intro-into-database-management/image-59.jpg)
+![](/blogs/intro-into-database-management/image-59.webp)
 
 **7.FULL OUTER JOIN​:**
 
@@ -531,17 +531,17 @@ It returns all the rows from both the tables, if there is no matching row in eit
 
 **Full Outer Join = Left Outer Join + Right Outer Join**​
 
-![](/blogs/intro-into-database-management/image-60.jpg)
+![](/blogs/intro-into-database-management/image-60.webp)
 
 **​8.Self Joins:**
 
 If a Table is joined to itself using one of the join types explained above, then such a type of join is called SELF JOIN.​
 
-![](/blogs/intro-into-database-management/image-62.jpg)
+![](/blogs/intro-into-database-management/image-62.webp)
 
 Now if we need to get the name of the Employee and his Manager name for each employee in the Employee Table. Then we have to Join Employee Table to itself as Employee and his Manager data is present in this table only as shown in the below query:​
 
-![](/blogs/intro-into-database-management/image-61.jpg)
+![](/blogs/intro-into-database-management/image-61.webp)
 
 ### Relational Calculus​:
 
@@ -550,7 +550,7 @@ Now if we need to get the name of the Employee and his Manager name for each emp
 3.  Non procedural language.​ ​
 4.  When applied to databases, relational calculus has forms : tuple and  domain. ​
 
-![](/blogs/intro-into-database-management/image-43180bad.jpg)
+![](/blogs/intro-into-database-management/image-43180bad.webp)
 
 **1.Tuple relational Calculus:**
 
@@ -650,7 +650,7 @@ If A is the determinant and B is the determined then we say that A functionally 
 
 ​
 
-![](/blogs/intro-into-database-management/image-7.png)
+![](/blogs/intro-into-database-management/image-7.webp)
 
 ##### Types of Functional Dependency​:
 
@@ -660,7 +660,7 @@ If A is the determinant and B is the determined then we say that A functionally 
 
 **2.Fully functional dependency:** Let A be the non-prime key attribute and value of A is dependent upon all prime key attributes. Then A is said to be fully functional dependent.
 
-![](/blogs/intro-into-database-management/image-67.jpg)
+![](/blogs/intro-into-database-management/image-67.webp)
 
 In the above example, Proj\_NAME depends on Proj\_\_NUM whereas EMP\_NAME, JOB\_CLASS and CHG\_HOUR is depends on EMP\_NUM.
 
@@ -672,7 +672,7 @@ A easy way to understand it would be if attribute Y is Partially dependent on th
 
 **2.Non Transitive dependency:** There is no dependency between non-prime key attributes
 
-![](/blogs/intro-into-database-management/image-68.jpg)
+![](/blogs/intro-into-database-management/image-68.webp)
 
 In the above example, CHG\_HOUR depends on JOB\_CLASS.
 
@@ -684,13 +684,13 @@ In the above example, CHG\_HOUR depends on JOB\_CLASS.
 
 **Denoted by x ->-> Y**
 
-![](/blogs/intro-into-database-management/image-69.jpg)
+![](/blogs/intro-into-database-management/image-69.webp)
 
 ### Anomalies:
 
 Database anomalies are the problems in relations that occur due to redundancy in the relations. These anomalies affect the process of inserting, deleting and modifying data in the relations. Some important data may be lost if a relation is updated that contains database anomalies.
 
-![](/blogs/intro-into-database-management/image-70.jpg)
+![](/blogs/intro-into-database-management/image-70.webp)
 
 Relations that have redundant data may have problems called **update anomalies**, which are classified as ,
 
@@ -712,9 +712,9 @@ The update anomaly occurs when you try to update any existing information in any
 
 For Example,
 
-![](/blogs/intro-into-database-management/image-71.jpg)
+![](/blogs/intro-into-database-management/image-71.webp)
 
-![](/blogs/intro-into-database-management/image-72.jpg)
+![](/blogs/intro-into-database-management/image-72.webp)
 
 #### Decomposition:
 
@@ -724,21 +724,21 @@ To Avoid anomalies and preserve the dependencies in the database.
 
 An example of this will be rather than storing all information in a single table, store it in multiple tables.
 
-![](/blogs/intro-into-database-management/image-76.jpg)
+![](/blogs/intro-into-database-management/image-76.webp)
 
 After Breaking a single big table into smaller tables,
 
-![](/blogs/intro-into-database-management/image-77.jpg)
+![](/blogs/intro-into-database-management/image-77.webp)
 
 **2.Dependency preserving :**
 
 If the original table is decomposed into multiple fragments, then somehow, we suppose to get all original FDs from these fragments. Every dependency in original table must be preserved or say, every dependency must be satisfied by at least one decomposed table.​
 
-![](/blogs/intro-into-database-management/image-78.jpg)
+![](/blogs/intro-into-database-management/image-78.webp)
 
 ### Database normalization:
 
-![](/blogs/intro-into-database-management/image-79.jpg)
+![](/blogs/intro-into-database-management/image-79.webp)
 
 Database designed based on ER model may have some amount of  inconsistency, ambiguity and redundancy. To resolve these issues some amount of refinement is required. This refinement process is called as Normalization.​ It has three goals: ​
 
@@ -749,7 +749,7 @@ Database designed based on ER model may have some amount of  inconsistency, ambi
 1.  Both goals reduce the amount of space a database consumes, ensures data is logically stored, and maximize operational efficiency.​
 2.  A good database design includes the normalization, without normalization a database system may slow, inefficient and might not produce the expected result.​
 
-![](/blogs/intro-into-database-management/image-80.jpg)
+![](/blogs/intro-into-database-management/image-80.webp)
 
 ##### UNF to 1 NF:
 
@@ -831,7 +831,7 @@ After applying 4 NF form,
 
 **A summary would be**
 
-![](/blogs/intro-into-database-management/image-82.jpg)
+![](/blogs/intro-into-database-management/image-82.webp)
 
 I worked on a Parcel Delivery System for my Junior year data base project, you can find it on GitHub.
 

@@ -14,17 +14,17 @@ A Circular list , has the next of last node pointing towards the first node of t
 
 rear->next =front;
 
-![](/blogs/types-of-lists/image-41d5a793.png)
+![](/blogs/types-of-lists/image-41d5a793.webp)
 
 This forms a circle of nodes as now last node and first node is connected , just like a circle :
 
-![](/blogs/types-of-lists/image-5.png)
+![](/blogs/types-of-lists/image-5.webp)
 
 Now why Circular Link list , as you might have noticed when you pop a value the memory of the element goes waste , until an unless you free the memory location , So to counter this we use circular List .
 
 Class’s look like ,
 
-![](/blogs/types-of-lists/image-6.png)
+![](/blogs/types-of-lists/image-6.webp)
 
 Code is going to be similar to linked list , except the condition to iterate through the list, we can’t use NULL as there will not be a NULL Value , so we use last ptr or listptr , it point as the last node .
 
@@ -130,11 +130,11 @@ void CircularList :: Delete()
 
 A Doubly Linked list , is a simple linked list which also contains address of it’s previous node , So we can iterate to both side while iterating ,
 
-![](/blogs/types-of-lists/image-592a9d9d.png)
+![](/blogs/types-of-lists/image-592a9d9d.webp)
 
 When we reverse a Link list it takes a lot of computational power , just to reduce it we take prev as well as next address values , for easy iteration .
 
-![](/blogs/types-of-lists/image-ab1ca765.png)
+![](/blogs/types-of-lists/image-ab1ca765.webp)
 
 Now class’s are going to be similar , but will contain an extra variable in class Node , Node \*prev,
 
@@ -142,7 +142,7 @@ A.Here you can Insert a node in three Scenarios ,
 
 1.At beginning
 
-![](/blogs/types-of-lists/image-dcf65822.png)
+![](/blogs/types-of-lists/image-dcf65822.webp)
 
 ```
     int ele;
@@ -157,7 +157,7 @@ A.Here you can Insert a node in three Scenarios ,
 
 2.At Middle
 
-![](/blogs/types-of-lists/image-e4274ab8.png)
+![](/blogs/types-of-lists/image-e4274ab8.webp)
 
 ```
 Node *current_node=lp;
@@ -186,7 +186,7 @@ Node *current_node=lp;
 
 3.Insert at END
 
-![](/blogs/types-of-lists/image-7398c4bb.png)
+![](/blogs/types-of-lists/image-7398c4bb.webp)
 
 ```
  Node *current_node=lp;
@@ -205,7 +205,7 @@ B.You can delete node in three scenarios ,
 
 1.Deleting first node
 
-![](/blogs/types-of-lists/image-3aa1f88f.png)
+![](/blogs/types-of-lists/image-3aa1f88f.webp)
 
 ```
  if(lp==NULL)

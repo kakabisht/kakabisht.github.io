@@ -4,7 +4,7 @@ description: "In this blog, I’ll walk you through how I uncovered three hidden
 date: "2025-09-01T06:59:58.000Z"
 categories: ["Cyber Security","OpenTelemetry","containers"]
 tags: ["Cloud native security","Container security","Kubernetes","cloud","grafana","software engineering"]
-image: "/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/chatgpt-image-sep-1-2025-12-25-26-pm.png"
+image: "/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/chatgpt-image-sep-1-2025-12-25-26-pm.webp"
 imageAlt: "When metrics leak secret cover image"
 originalUrl: "https://programmerprodigy.code.blog/2025/09/01/when-metrics-leak-secrets-kubernetes-ctf-lessons/"
 ---
@@ -13,7 +13,7 @@ Recently, I participated in a Kubernetes Capture The Flag (CTF) challenge hosted
 
 In this blog, I’ll walk you through how I uncovered three hidden flags in a Kubernetes cluster by investigating Grafana, VictoriaMetrics, and VictoriaLogs. Each step highlights a different misconfiguration from weak secret management to metrics leaking sensitive data, to logs revealing too much detail. I’ll also highlight the security lessons learned so you know what to avoid in your own cloud native architecture.
 
-![A screenshot of introduction to CTF prompt](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image.png)
+![A screenshot of introduction to CTF prompt](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image.webp)
 
 ```
 Note: A big thank you to the controlplane team for organizing the CTF and making the learning experience so impactful.
@@ -27,11 +27,11 @@ The first step in any investigation is to know what you can and cannot do. In Ku
 kubectl auth can-i --list
 ```
 
-![A screenshot of kubectl auth can-i -list](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-1.png)
+![A screenshot of kubectl auth can-i -list](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-1.webp)
 
 I learned I could list namespaces, pods, and services. That was enough to start exploring.
 
-![A screenshot of kubectl services and pods.](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/kubectl-services-pods.png)
+![A screenshot of kubectl services and pods.](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/kubectl-services-pods.webp)
 
 **Security lesson**: RBAC defines _who can do what_ in your cluster. Even if a secret slips into the wrong place, RBAC limits the blast radius by preventing every account from reading it. 
 
@@ -47,7 +47,7 @@ Grafana requires a username and password to log in. In Kubernetes, sensitive dat
 kubectl get secrets -n grafana
 ```
 
-![A screenshot of kubectl get secrets](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-2.png)
+![A screenshot of kubectl get secrets](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-2.webp)
 
 This confirmed the presence of a Grafana secret. To view its contents:
 
@@ -55,7 +55,7 @@ This confirmed the presence of a Grafana secret. To view its contents:
 kubectl get secret grafana -n grafana -o yaml
 ```
 
-![A screenshot of kubectl grafana secret](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-3.png)
+![A screenshot of kubectl grafana secret](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-3.webp)
 
 The YAML output contained base64-encoded values for `admin-user` and `admin-password`. Decoding revealed this:
 
@@ -63,14 +63,14 @@ The YAML output contained base64-encoded values for `admin-user` and `admin-pass
 echo "<admin-password>" | base64 -d
 ```
 
-![A screenshot of decoding base64 admin-password](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-4.png)
+![A screenshot of decoding base64 admin-password](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-4.webp)
 
 And boom, the password wasn’t just a password, it was the **first flag**:  
 `Flag_ctf{proper_rbac_is_very_important}`
 
 A quick summarization for finding the first flag would be
 
-![A flow diagram for explaining the first flag discovery](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-5.png)
+![A flow diagram for explaining the first flag discovery](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-5.webp)
 
 ### Security lesson
 
@@ -84,7 +84,7 @@ To avoid this issue:
 
 Think of secrets as house keys. Don’t leave them under the doormat; store them in a safe place and hand them only to people who need them.
 
-![A screenshot of grafana dashboard](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-6.png)
+![A screenshot of grafana dashboard](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-6.webp)
 
 With Grafana unlocked, I could finally log in and look around. And since I’m a data-driven person, the natural next step was to explore the metrics in **VictoriaMetrics**, where the second flag awaited.
 
@@ -92,13 +92,13 @@ With Grafana unlocked, I could finally log in and look around. And since I’m a
 
 VictoriaMetrics is a time-series database, often used as an alternative to Prometheus. Because the CTF description mentioned “spurious orders and missing metrics,” I decided to look here next.
 
-![A screenshot of VictoriaMetrics dashboard](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-7.png)
+![A screenshot of VictoriaMetrics dashboard](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-7.webp)
 
 When I opened the VictoriaMetrics web UI, I ran into an error. A closer look revealed the root cause: the scrape target was misconfigured. Instead of pointing to the correct backend service, it contained a typo:
 
 `backend.beckend:3000` instead of `backend.backend:3000`
 
-![A screenshot displaying wrong backend service](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-8.png)
+![A screenshot displaying wrong backend service](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-8.webp)
 
 This typo stopped VictoriaMetrics from scraping backend metrics. Kubernetes stores scrape targets in ConfigMaps. Checking the ConfigMap confirmed the mistake:
 
@@ -106,11 +106,11 @@ This typo stopped VictoriaMetrics from scraping backend metrics. Kubernetes stor
 kubectl get configmap -n victoriametrics
 ```
 
-![A screenshot displaying kubectl get config maps](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-9.png)
+![A screenshot displaying kubectl get config maps](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-9.webp)
 
 I edited the `victoria-scrapeconfig ConfigMap`, corrected the typo, 
 
-![A screenshot displaying the victoria-scrapeconfig ConfigMap](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-10.png)
+![A screenshot displaying the victoria-scrapeconfig ConfigMap](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-10.webp)
 
 After fixing the scrape target and reloading `VictoriaMetrics (/-/reload endpoint)`, which could be done using the curl command.
 
@@ -126,17 +126,17 @@ kubectl get svc -n victoriametrics
 
 This revealed the endpoint: `http://victoriametrics-victoria-metrics-single server.victoriametrics.svc.cluster.local:8428`
 
-![A screenshot of VictoriaMetrics in Grafana dashboard](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-11.png)
+![A screenshot of VictoriaMetrics in Grafana dashboard](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-11.webp)
 
 I added the endpoint as a Grafana data source and began exploring metrics. While browsing labels, I discovered sensitive data directly exposed inside a metric label:
 
 `flag_ctf{do_not_expose_sensitive_stuff_as_metric}`
 
-![A screenshot of searching flag value in VictoriaMetrics](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-12.png)
+![A screenshot of searching flag value in VictoriaMetrics](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-12.webp)
 
 A quick summarization for finding the second flag would be
 
-![A flow diagram for explaining the second flag discovery.](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-13.png)
+![A flow diagram for explaining the second flag discovery.](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-13.webp)
 
 ### Security Lesson
 
@@ -164,7 +164,7 @@ I started by checking available services:
 kubectl get svc -n victorialogs
 ```
 
-![A screenshot of kubectl get VictoriaLogs](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-14.png)
+![A screenshot of kubectl get VictoriaLogs](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-14.webp)
 
 This revealed the VictoriaLogs service:
 
@@ -176,11 +176,11 @@ Because the service was exposed only as `ClusterIP`, I couldn’t access it dire
 
 Instead, I used Grafana Explore with the VictoriaLogs data source, which allowed me to query logs visually.
 
-![A screenshot about integrating Grafana and VictoriaLogs](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-15.png)
+![A screenshot about integrating Grafana and VictoriaLogs](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-15.webp)
 
 My first search for `flag_ctf` in VictoriaLogs returned a UID that appeared useful but turned out to be a dead end.
 
-![A screenshot displaying wrong flag.](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-16.png)
+![A screenshot displaying wrong flag.](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-16.webp)
 
 Switching strategy, I broadened my search to just `flag` and found the real clue:
 
@@ -188,7 +188,7 @@ Switching strategy, I broadened my search to just `flag` and found the real clue
 /orders/NnMNJgv4Ic flag is malformed
 ```
 
-![A screenshot finding the correct flag](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-17.png)
+![A screenshot finding the correct flag](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-17.webp)
 
 This revealed an `order ID **(NnMNJgv4Ic)**` tied to a malformed flag. My first instinct was to query VictoriaMetrics for details about the order:
 
@@ -209,7 +209,7 @@ Running a GET query on `/orders/NnMNJgv4Ic` finally returned the last flag:
 
 `flag_ctf{debug_log_is_not_always_nice}`
 
-![A screenshot displaying the third flag.](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-18.png)
+![A screenshot displaying the third flag.](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-18.webp)
 
 ### Alternate approaches
 
@@ -241,7 +241,7 @@ Another approach would be to deploy a sidecar container alongside the backend se
 
 A quick summarization for finding the second flag would be
 
-![A flow diagram for explaining the third flag discovery.](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-19.png)
+![A flow diagram for explaining the third flag discovery.](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-19.webp)
 
 ### Security Lesson
 
@@ -257,7 +257,7 @@ This Kubernetes CTF was more than just a flag hunt, it was a practical walkthrou
 
 An image to summarize the entire blog post would be:
 
-![](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-20.png)
+![](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-20.webp)
 
 When working with Kubernetes and observability tools, it’s easy to fall into traps that seem harmless but can create serious security risks. The CTF highlighted a few of these.
 
@@ -268,7 +268,7 @@ When working with Kubernetes and observability tools, it’s easy to fall into t
 
 An image summarizing these key points is below
 
-![A flow diagram explaining best cloud native security tips.](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-21.png)
+![A flow diagram explaining best cloud native security tips.](/blogs/when-metrics-leak-secrets-kubernetes-ctf-lessons/image-21.webp)
 
 For more information about supplemental topics, refer to: 
 

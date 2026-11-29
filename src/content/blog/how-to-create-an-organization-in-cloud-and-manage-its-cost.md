@@ -4,7 +4,7 @@ description: "This blog focuses on creating Organizations in AWS Cloud and Manag
 date: "2021-04-04T07:12:36.000Z"
 categories: ["AWS"]
 tags: ["AWS Billing dashboard","AWS Budgets","AWS Cost Explorer","AWS Cost Management","AWS Organizations"]
-image: "/blogs/how-to-create-an-organization-in-cloud-and-manage-its-cost/aws-organization.jpg"
+image: "/blogs/how-to-create-an-organization-in-cloud-and-manage-its-cost/aws-organization.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2021/04/04/how-to-create-an-organization-in-cloud-and-manage-its-cost/"
 ---
@@ -78,9 +78,9 @@ AWS offers multiple cost management services that can help you migrate to AWS, c
 3.  Assistance maintaining your business’s production environments,
 4.  Troubleshooting business-critical production environments.
 
-![](/blogs/how-to-create-an-organization-in-cloud-and-manage-its-cost/image-5260b9e8.jpg)
+![](/blogs/how-to-create-an-organization-in-cloud-and-manage-its-cost/image-5260b9e8.webp)
 
-_Credits: [https://image.slidesharecdn.com/communitydayadvancedcostoptimizationv1-181010175350/95/advanced-cost-management-strategies-in-aws-63-638.jpg?cb=1539194098](/blogs/how-to-create-an-organization-in-cloud-and-manage-its-cost/image-5260b9e8.jpg)_
+_Credits: [https://image.slidesharecdn.com/communitydayadvancedcostoptimizationv1-181010175350/95/advanced-cost-management-strategies-in-aws-63-638.jpg?cb=1539194098](/blogs/how-to-create-an-organization-in-cloud-and-manage-its-cost/image-5260b9e8.webp)_
 
 **_1.Total Cost of Ownership (TCO) Calculator:_**
 
@@ -107,9 +107,9 @@ Cost Explorer also provides spending and usage data but for a longer period of t
 2.  It provides forecasts for up to three months in the future.
 3.  It provides Reserved Instance Recommendations.
 
-![](/blogs/how-to-create-an-organization-in-cloud-and-manage-its-cost/image-46d63b82.png)
+![](/blogs/how-to-create-an-organization-in-cloud-and-manage-its-cost/image-46d63b82.webp)
 
-_Credits: [https://d1.awsstatic.com/awsinsights/hourly-mock-1280.8ab930be87181040e14cb182f494ec07cdfda90c.png](/blogs/how-to-create-an-organization-in-cloud-and-manage-its-cost/image-46d63b82.png)_
+_Credits: [https://d1.awsstatic.com/awsinsights/hourly-mock-1280.8ab930be87181040e14cb182f494ec07cdfda90c.png](/blogs/how-to-create-an-organization-in-cloud-and-manage-its-cost/image-46d63b82.webp)_
 
 **_4.AWS Budgets:_**
 
@@ -119,9 +119,9 @@ AWS Budgets allow you to set service limits and alert you if you exceed them. Th
 2.  Usage budgets, which limit service usage.
 3.  Reserved Instance Utilization Budgets, these budgets ensure your reserved instances are operating at their desired levels.
 
-![](/blogs/how-to-create-an-organization-in-cloud-and-manage-its-cost/image-871b1c52.png)
+![](/blogs/how-to-create-an-organization-in-cloud-and-manage-its-cost/image-871b1c52.webp)
 
-_Credits: [https://d1.awsstatic.com/AWSCostManagement/Budgets/aws-budgets-dashboard.78c5043d079d87a7d3cd7cb9939b81c6c17fbcd4.png](/blogs/how-to-create-an-organization-in-cloud-and-manage-its-cost/image-871b1c52.png)_
+_Credits: [https://d1.awsstatic.com/AWSCostManagement/Budgets/aws-budgets-dashboard.78c5043d079d87a7d3cd7cb9939b81c6c17fbcd4.png](/blogs/how-to-create-an-organization-in-cloud-and-manage-its-cost/image-871b1c52.webp)_
 
 **_For more information about Cost and Management in AWS Cloud,_**
 

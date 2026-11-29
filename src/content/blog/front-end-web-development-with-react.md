@@ -5,12 +5,12 @@ date: "2020-08-15T19:01:11.000Z"
 updated: "2020-08-16T06:37:11.000Z"
 categories: ["General","Java script"]
 tags: ["Form validations","Front End Web Development with React","JSX","JavaScript","NPM","React","React Router","React Virtual DOM","React container","Single Page Application","Web Development","controlled forms","forms","front end","javaScript frameworks","node js","node package manager","uncontrolled forms"]
-image: "/blogs/front-end-web-development-with-react/react1-1.png"
+image: "/blogs/front-end-web-development-with-react/react1-1.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2020/08/15/front-end-web-development-with-react/"
 ---
 
-![](/blogs/front-end-web-development-with-react/react-1.jpg)
+![](/blogs/front-end-web-development-with-react/react-1.webp)
 
 Hi, I took this course on [Front-End Web Development with React](https://www.coursera.org/learn/front-end-react/home/welcome) by The Hong Kong University of Science and Technology, so this is a gist of that course.
 
@@ -43,7 +43,7 @@ When you install Node on your computer, NPM automatically gets installed. The No
 
 Verify by checking the version of both of them
 
-![](/blogs/front-end-web-development-with-react/image.png)
+![](/blogs/front-end-web-development-with-react/image.webp)
 
 _My version of Node and npm_
 
@@ -57,7 +57,7 @@ _My version of Node and npm_
 
 Yarn is another package manager like NPM, but is better suited and faster to work with for React applications. So let us install yarn and use it for building our React applications.To install Yarn, you can find the instructions for your specific platform at [https://yarnpkg.com/en/docs/install](https://yarnpkg.com/en/docs/install).
 
-![](/blogs/front-end-web-development-with-react/image-11.png)
+![](/blogs/front-end-web-development-with-react/image-11.webp)
 
 _My version of yarn_
 
@@ -73,7 +73,7 @@ If you are starting a new project where you want to initialize the package.json 
 npm init
 ```
 
-![](/blogs/front-end-web-development-with-react/image-4.png)
+![](/blogs/front-end-web-development-with-react/image-4.webp)
 
 _How package.json looks like_
 
@@ -103,7 +103,7 @@ yarn add lite-server
 
 So to do that, we will set up a file named dot Git ignore. So that’s the name of the file, dot gitignore. To create this dot gitignore file, we will go to our editor.
 
-![](/blogs/front-end-web-development-with-react/image-5.png)
+![](/blogs/front-end-web-development-with-react/image-5.webp)
 
 ### Q.What are JavaScript frameworks and libraries? Why do we need them? And what do they help us accomplish that we cannot do with standard Vanilla JavaScript?
 
@@ -118,7 +118,7 @@ So this is where we also distinguish between two different approaches to impleme
 
 ### Q.What is React library?
 
-![](/blogs/front-end-web-development-with-react/react1.png)
+![](/blogs/front-end-web-development-with-react/react1.webp)
 
 **React as specified on its website says that, it makes it easy to create interactive UIs with simple views for each state within your application. And also React takes care of automatically updating the UI and then rendering any changes to their specific components as required on your page. In a Component based approach, we encapsulate behaviors into small units called Components.**
 
@@ -144,11 +144,11 @@ create-react-app --help
 yarn start
 ```
 
-![](/blogs/front-end-web-development-with-react/image-1.png)
+![](/blogs/front-end-web-development-with-react/image-1.webp)
 
 Type create-react-app –help and that will print out a set of instructions on how we can use the create react app to create a React application
 
-![](/blogs/front-end-web-development-with-react/image-6.png)
+![](/blogs/front-end-web-development-with-react/image-6.webp)
 
 **A few important files to know about:**
 
@@ -262,7 +262,7 @@ Let me draw your attention to this particular element in there written div id ro
 </html>
 ```
 
-![](/blogs/front-end-web-development-with-react/image-9c6f6570.jpg)
+![](/blogs/front-end-web-development-with-react/image-9c6f6570.webp)
 
 ## Introduction to JSX
 
@@ -321,7 +321,7 @@ function App() {
 export default App;
 ```
 
-![](/blogs/front-end-web-development-with-react/image-2.png)
+![](/blogs/front-end-web-development-with-react/image-2.webp)
 
 For more Information,
 
@@ -337,7 +337,7 @@ We can look at a component as a unit that returns a group of React elements that
 
 The app component that I’ve just created now becomes available within my app component. Now if I want to make use of the app component inside my component, all I need to do is go down and then simply state the exported variable with a self closing tack and that’s it.
 
-![](/blogs/front-end-web-development-with-react/image-8.png)
+![](/blogs/front-end-web-development-with-react/image-8.webp)
 
 [For more information](http://orghttps://reactjs.org/docs/react-component.html)
 
@@ -373,7 +373,7 @@ When a component is being updated, there are several lifecycle methods associate
 
 **So, as you realize, a component passes through a life cycle of creation, mounting, and then existing in the hierarchy, then unmounting, and then disappearing at the point.**
 
-![](/blogs/front-end-web-development-with-react/a1129-iu.png)
+![](/blogs/front-end-web-development-with-react/a1129-iu.webp)
 
 [For more information](https://reactjs.org/docs/state-and-lifecycle.html)
 
@@ -384,7 +384,7 @@ So, if you view your React application as consisting of these two kinds, then im
 1.  Presentational components that are purely responsible for the views,
 2.  Container components that make use of the presentational components in order to construct the overall view of your application.
 
-![](/blogs/front-end-web-development-with-react/image-8d0c85be.png)
+![](/blogs/front-end-web-development-with-react/image-8d0c85be.webp)
 
 For more information,
 
@@ -407,7 +407,7 @@ function Home(props) {
 }
 ```
 
-![](/blogs/front-end-web-development-with-react/92081-iu.png)
+![](/blogs/front-end-web-development-with-react/92081-iu.webp)
 
 For more information,
 
@@ -428,7 +428,7 @@ Every time there are changes to the Virtual DOM and you are at the point of re-r
 
 For example, in a list. You can use the key attribute in the list items in order to indicate which child elements are stable. Indeed, that is the reason when we rendered list, we always supply the key attribute to each list item, and each key attribute was a unique identifier for that particular item in the list. So, when the diffing algorithm works, if it notices that some parts of the list cannot change, they don’t need to be re-rendered. And so, it’ll re-render only those list items that have actually been modified.
 
-![](/blogs/front-end-web-development-with-react/image-e6c725fa.jpg)
+![](/blogs/front-end-web-development-with-react/image-e6c725fa.webp)
 
 ## React Router
 
@@ -486,7 +486,7 @@ Now when this happens, this route information, what the route component does, is
 </Switch>
 ```
 
-![](/blogs/front-end-web-development-with-react/image-12.png)
+![](/blogs/front-end-web-development-with-react/image-12.webp)
 
 ##### Q.How the match prop can be used to extract the parameter that is passed in the URL?
 
@@ -501,7 +501,7 @@ const DishWithId = ({match}) => {
     };
 ```
 
-![](/blogs/front-end-web-development-with-react/image-13.png)
+![](/blogs/front-end-web-development-with-react/image-13.webp)
 
 ## Single Page Applications
 
@@ -599,7 +599,7 @@ So in the handleInputChange method, we’ll make sure that this is invoked upon 
                 </FormGroup>
 ```
 
-![](/blogs/front-end-web-development-with-react/image-9.png)
+![](/blogs/front-end-web-development-with-react/image-9.webp)
 
 #### 2.Uncontrolled forms
 
@@ -627,7 +627,7 @@ Now, since we are using this inside reactstrap. Reactstrap already uses ref for 
 </FormGroup>
 ```
 
-![](/blogs/front-end-web-development-with-react/image-10.png)
+![](/blogs/front-end-web-development-with-react/image-10.webp)
 
 For more information,
 

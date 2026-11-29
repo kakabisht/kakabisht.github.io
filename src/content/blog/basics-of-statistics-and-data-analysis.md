@@ -5,7 +5,7 @@ date: "2021-04-24T03:19:20.000Z"
 updated: "2021-04-26T05:22:27.000Z"
 categories: ["AI"]
 tags: ["Descriptive Statistics","Inferential Statistics","data analysis"]
-image: "/blogs/basics-of-statistics-and-data-analysis/image-4-2.png"
+image: "/blogs/basics-of-statistics-and-data-analysis/image-4-2.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2021/04/24/basics-of-statistics-and-data-analysis/"
 ---
@@ -22,13 +22,13 @@ Intelligence is the ability to learn from the environment and change our behavio
 
 We make the machines copy or perform the cognitive functions that we associate with human minds such as problem solving, learning and decision making.
 
-![](/blogs/basics-of-statistics-and-data-analysis/image-4.png)
+![](/blogs/basics-of-statistics-and-data-analysis/image-4.webp)
 
 **_What do you mean by Machine Learning?_**
 
 Machine Learning is the application of Artificial Intelligence(AI) that provides systems the ability to automatically learn and improve from experience without being explicitly programmed.
 
-![](/blogs/basics-of-statistics-and-data-analysis/image-5.png)
+![](/blogs/basics-of-statistics-and-data-analysis/image-5.webp)
 
 ### _Basic Statistics and Exploratory Data Analysis_
 
@@ -39,9 +39,9 @@ Machine Learning is the application of Artificial Intelligence(AI) that provides
 
 A random sample is collected when each member of the sample is chosen from the population strictly by chance. A representative sample is a subset of the population that accurately reflects the members of the entire population.
 
-![](/blogs/basics-of-statistics-and-data-analysis/target-population.jpg)
+![](/blogs/basics-of-statistics-and-data-analysis/target-population.webp)
 
-_Credits: [https://www.snapsurveys.com/blog/wp-content/uploads/2011/08/target-population.jpg](/blogs/basics-of-statistics-and-data-analysis/target-population.jpg)_
+_Credits: [https://www.snapsurveys.com/blog/wp-content/uploads/2011/08/target-population.jpg](/blogs/basics-of-statistics-and-data-analysis/target-population.webp)_
 
 **Types of data**,
 
@@ -118,7 +118,7 @@ _Credits: [https://www.statisticshowto.com/wp-content/uploads/2012/10/pearson-2-
 
 The central limit theorem states that if you have a population with mean μ and standard deviation σ and take sufficiently large random samples from the population with replacement, then the distribution of the sample means will be approximately normally distributed.
 
-![](/blogs/basics-of-statistics-and-data-analysis/2cbf7-10soxs-tj5jff7fuk3apx2q.jpg)
+![](/blogs/basics-of-statistics-and-data-analysis/2cbf7-10soxs-tj5jff7fuk3apx2q.webp)
 
 _Credits: [http://programmerprodigycode.wordpress.com/wp-content/uploads/2021/04/2cbf7-10soxs-tj5jff7fuk3apx2q.jpeg](http://programmerprodigycode.wordpress.com/wp-content/uploads/2021/04/2cbf7-10soxs-tj5jff7fuk3apx2q.jpeg)_
 
@@ -135,9 +135,9 @@ _Credits: [http://programmerprodigycode.wordpress.com/wp-content/uploads/2021/04
 
 1.  [https://statisticsbyjim.com/basics/outliers/](https://statisticsbyjim.com/basics/outliers/)
 
-![](/blogs/basics-of-statistics-and-data-analysis/skeweness.jpg)
+![](/blogs/basics-of-statistics-and-data-analysis/skeweness.webp)
 
-_Credits: [https://s3.amazonaws.com/libapps/accounts/73082/images/Skeweness.jpg](/blogs/basics-of-statistics-and-data-analysis/skeweness.jpg)_
+_Credits: [https://s3.amazonaws.com/libapps/accounts/73082/images/Skeweness.jpg](/blogs/basics-of-statistics-and-data-analysis/skeweness.webp)_
 
 #### _What is sampling ?_
 
@@ -161,7 +161,7 @@ A point estimate of a population parameter is a single value used to estimate th
 
 Whereas, a **confidence interval**, naturally, is an interval.
 
-![](/blogs/basics-of-statistics-and-data-analysis/figure-variableprojectduration.png)
+![](/blogs/basics-of-statistics-and-data-analysis/figure-variableprojectduration.webp)
 
 _Credits: [http://www.pmknowledgecenter.com/sites/default/files/Figure\_VariableProjectDuration.png](http://www.pmknowledgecenter.com/sites/default/files/Figure_VariableProjectDuration.png)_
 
@@ -169,9 +169,9 @@ _Credits: [http://www.pmknowledgecenter.com/sites/default/files/Figure\_Variable
 
 **3.Inter-Quartile Range (IQR):** When an ordered data set is divided into four parts, the boundaries are called quartiles. If the same data is divided into 100 parts, each part is called a percentile.
 
-![](/blogs/basics-of-statistics-and-data-analysis/box-plot-ref-needed.png)
+_[Image no longer available]_
 
-_Credits: [https://naysan.ca/wp-content/uploads/2020/06/box\_plot\_ref\_needed.png](/blogs/basics-of-statistics-and-data-analysis/box-plot-ref-needed.png)_
+_Credits: [https://naysan.ca/wp-content/uploads/2020/06/box\_plot\_ref\_needed.png](https://naysan.ca/wp-content/uploads/2020/06/box_plot_ref_needed.png)_
 
 **We use 1.5 \* IQR rule to detect the Outliers (data points that are far from other data points) in the data set. It is also called 5 number summary.**
 

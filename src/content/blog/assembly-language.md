@@ -245,7 +245,7 @@ MOV DS, AX
 
 you are using function 01h of the interrupt type 21, where 01 h is to read character from the standard input , it is stored in AL
 
-![](/blogs/assembly-language/image-15.png)
+![](/blogs/assembly-language/image-15.webp)
 
 _[https://x86asm.fandom.com/wiki/Int\_21h](https://x86asm.fandom.com/wiki/Int_21h)_
 

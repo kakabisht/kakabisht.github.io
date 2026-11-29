@@ -10,7 +10,7 @@ originalUrl: "https://programmerprodigy.code.blog/2020/03/20/8255-microprocessor
 
 Architecture:
 
-![Image result for 8255 microprocessor](/blogs/8255-microprocessor/8255.png)
+![Image result for 8255 microprocessor](/blogs/8255-microprocessor/8255.webp)
 
 _[https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.geeksforgeeks.org%2Fprogrammable-peripheral-interface-8255%2F&psig=AOvVaw1ZvaXitFqHRa1BC5julu-o&ust=1584773761181000&source=images&cd=vfe&ved=0CAIQjRxqFwoTCJiDyL68qOgCFQAAAAAdAAAAABAD](https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.geeksforgeeks.org%2Fprogrammable-peripheral-interface-8255%2F&psig=AOvVaw1ZvaXitFqHRa1BC5julu-o&ust=1584773761181000&source=images&cd=vfe&ved=0CAIQjRxqFwoTCJiDyL68qOgCFQAAAAAdAAAAABAD)_
 
@@ -86,8 +86,8 @@ Features :
 2.Reduces Software requirements  
 3.When Port C is being used as status control for Port A or B ,these bits can be set or reset by using BSR.
 
-![](/blogs/8255-microprocessor/image-88eb2d93.png)
+![](/blogs/8255-microprocessor/image-88eb2d93.webp)
 
 I/O Control Word
 
-![](/blogs/8255-microprocessor/image-1.png)
+![](/blogs/8255-microprocessor/image-1.webp)

@@ -5,7 +5,7 @@ date: "2021-02-15T03:51:52.000Z"
 updated: "2021-02-22T08:42:54.000Z"
 categories: ["AWS"]
 tags: ["AWS Lambda","AWS batch","AWS elastic beanstalk","AWS lightsail","EBS","EC2","EC2 container service","ECR","EKS","ELB","ELB and EC2","Elastic Load balancer","Elastic container registry","Elastic container service for kubernetes","Integration of ELB and EC2","Introduction to AWS compute services","Introduction to aws","Security and compliance of cloud","basics of aws compute services","basics of cloud computing","different cloud deployment models","different cloud service models","introduction to cloud computing"]
-image: "/blogs/introduction-to-aws-and-aws-compute-services/aws-compute-f.jpg"
+image: "/blogs/introduction-to-aws-and-aws-compute-services/aws-compute-f.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2021/02/15/introduction-to-aws-and-aws-compute-services/"
 ---
@@ -93,7 +93,7 @@ _Credits: [https://www.valueblue.nl/wp-content/uploads/2017/08/Management-Iaas-S
     1.  Persistent storage
     2.  Ephemeral storage
 
-![](/blogs/introduction-to-aws-and-aws-compute-services/b2ed1-ami.png)
+![](/blogs/introduction-to-aws-and-aws-compute-services/b2ed1-ami.webp)
 
 _Credits: [http://programmerprodigycode.wordpress.com/wp-content/uploads/2021/02/b2ed1-ami.png](http://programmerprodigycode.wordpress.com/wp-content/uploads/2021/02/b2ed1-ami.png)_
 
@@ -117,9 +117,9 @@ _For more information on EBS, [https://docs.aws.amazon.com/AWSEC2/latest/UserGui
 
 **_This is a fully managed service, so you don’t need to provision any infrastructure to allow you to create this registry of docker images._**
 
-![](/blogs/introduction-to-aws-and-aws-compute-services/image-97310d46.png)
+![](/blogs/introduction-to-aws-and-aws-compute-services/image-97310d46.webp)
 
-_Credits: [https://d1.awsstatic.com/diagrams/product-page-diagrams/Product-Page-Diagram\_Amazon-ECR.bf2e7a03447ed3aba97a70e5f4aead46a5e04547.png](/blogs/introduction-to-aws-and-aws-compute-services/image-97310d46.png)_
+_Credits: [https://d1.awsstatic.com/diagrams/product-page-diagrams/Product-Page-Diagram\_Amazon-ECR.bf2e7a03447ed3aba97a70e5f4aead46a5e04547.png](/blogs/introduction-to-aws-and-aws-compute-services/image-97310d46.webp)_
 
 _For more information on ECR, [https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html](https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html)_
 
@@ -127,9 +127,9 @@ _For more information on ECR, [https://docs.aws.amazon.com/AmazonECR/latest/user
 
 **_EKS allows you to run Kubernetes across your AWS infrastructure without having to take care of provisioning and running the Kubernetes management infrastructure in what’s referred to as the control plane._**
 
-![](/blogs/introduction-to-aws-and-aws-compute-services/image-1.png)
+![](/blogs/introduction-to-aws-and-aws-compute-services/image-1.webp)
 
-_Credits: [https://rssoftware.files.wordpress.com/2020/11/image-1.png](/blogs/introduction-to-aws-and-aws-compute-services/image-1.png)_
+_Credits: [https://rssoftware.files.wordpress.com/2020/11/image-1.png](/blogs/introduction-to-aws-and-aws-compute-services/image-1.webp)_
 
 _For more information, [https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html](https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html)_
 
@@ -206,7 +206,7 @@ It helps to manage and control the flow of inbound requests destined to a group 
 
 The targets defined with the ELB could be situated across different availability zones or within a single availability zone.
 
-![](/blogs/introduction-to-aws-and-aws-compute-services/elastic-load-balancer-aws.jpg)
+![](/blogs/introduction-to-aws-and-aws-compute-services/elastic-load-balancer-aws.webp)
 
 _Credits: [http://www.w3ctrl.com/wp-content/uploads/2017/01/elastic-load-balancer-aws.jpg](http://www.w3ctrl.com/wp-content/uploads/2017/01/elastic-load-balancer-aws.jpg)_
 
@@ -238,9 +238,9 @@ _Credits: [https://cloudnweb.dev/static/956b44f154e73ccb6650f6968862ed53/efe17/0
 4.  Internet Facing ELB: accessible from internet.
 5.  Internal ELB: only has internal IP address, only requests from within your VPC.
 
-![](/blogs/introduction-to-aws-and-aws-compute-services/image-ce0eefa5.jpg)
+![](/blogs/introduction-to-aws-and-aws-compute-services/image-ce0eefa5.webp)
 
-_Credits: [https://tutorialsdojo.com/wp-content/uploads/2018/12/AWS-Training-AWS-Elastic-Load-Balancing-2.jpg](/blogs/introduction-to-aws-and-aws-compute-services/image-ce0eefa5.jpg)_
+_Credits: [https://tutorialsdojo.com/wp-content/uploads/2018/12/AWS-Training-AWS-Elastic-Load-Balancing-2.jpg](/blogs/introduction-to-aws-and-aws-compute-services/image-ce0eefa5.webp)_
 
 ### Server Certificates:
 
@@ -248,9 +248,9 @@ To allow your ALB to receive encrypted traffic over HTTPS it will need a server 
 
 ACM allows you to create and provision SSL/TLS server certificate to be used within your AWS environment across different services.
 
-![](/blogs/introduction-to-aws-and-aws-compute-services/acm-intro.png)
+![](/blogs/introduction-to-aws-and-aws-compute-services/acm-intro.webp)
 
-_Credits: [https://docs.aws.amazon.com/acm/latest/userguide/images/acm\_intro.png](/blogs/introduction-to-aws-and-aws-compute-services/acm-intro.png)_
+_Credits: [https://docs.aws.amazon.com/acm/latest/userguide/images/acm\_intro.png](/blogs/introduction-to-aws-and-aws-compute-services/acm-intro.webp)_
 
 for more information on ACM, [https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html](https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html)
 

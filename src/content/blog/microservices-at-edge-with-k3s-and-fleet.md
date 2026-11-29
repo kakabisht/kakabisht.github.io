@@ -5,7 +5,7 @@ date: "2025-07-09T12:27:07.000Z"
 updated: "2025-07-09T12:35:57.000Z"
 categories: ["containers"]
 tags: ["Kubernetes","cloud","containers","edge-computing","fleet","integrate-k3s-and-fleet","k3s","k8s","microservices-at-edge","technology"]
-image: "/blogs/microservices-at-edge-with-k3s-and-fleet/coverimage-k3s-fleet.png"
+image: "/blogs/microservices-at-edge-with-k3s-and-fleet/coverimage-k3s-fleet.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2025/07/09/microservices-at-edge-with-k3s-and-fleet/"
 ---
@@ -45,7 +45,7 @@ For example, in the coffee shop app each service: order-service, payment-service
 -   inventory-service: Go + SQLite + inventory tracker  
     
 
-![A visual example of coffee shop app container with CI pipeline.](/blogs/microservices-at-edge-with-k3s-and-fleet/image-49604781.png)
+![A visual example of coffee shop app container with CI pipeline.](/blogs/microservices-at-edge-with-k3s-and-fleet/image-49604781.webp)
 
 Kubernetes (K8s) is an open-source system that automates the deployment, scaling, and management of containerized applications. It provides a robust, extensible platform for orchestrating containers across clusters of machines, simplifying the management of distributed, cloud-native systems.
 
@@ -81,7 +81,7 @@ K3s is a lightweight, CNCF-certified Kubernetes distribution built specifically 
 -   Works on ARM and x86\_64 platforms.
 -   **Pre-configured defaults**: Includes Flannel for networking, Traefik for ingress, and metrics-server for observability.
 
-![A visual example of K3s for coffee shop app](/blogs/microservices-at-edge-with-k3s-and-fleet/image-d9b44ee2.png)
+![A visual example of K3s for coffee shop app](/blogs/microservices-at-edge-with-k3s-and-fleet/image-d9b44ee2.webp)
 
 **How K3s Optimizes for the Edge**:
 
@@ -118,7 +118,7 @@ K3s is purpose-built for edge and resource-constrained environments. Unlike upst
 
 K3s uses a simplified bootstrapping process where agents (workers) connect to the control plane (server) via an encrypted tunnel (k3s-agent uses reverse tunnels).
 
-![A visual example of K3s server components.](/blogs/microservices-at-edge-with-k3s-and-fleet/image-8e5457bd.png)
+![A visual example of K3s server components.](/blogs/microservices-at-edge-with-k3s-and-fleet/image-8e5457bd.webp)
 
 ```
 Note:  In smaller stores, a single-node K3s cluster can run all three services—order, payment, and inventory—on one device.
@@ -143,7 +143,7 @@ k3sup (pronounced “ketchup”) is a community tool that simplifies K3s install
 -   **One-line cluster provisioning**:ideal for bootstrapping multiple stores quickly.
 -   **kubectl auto-merge**: automatically adds new K3s clusters to your KUBECONFIG file.
 
-![A visual example for flow of data in K3sup.](/blogs/microservices-at-edge-with-k3s-and-fleet/image-62c8bebf.png)
+![A visual example for flow of data in K3sup.](/blogs/microservices-at-edge-with-k3s-and-fleet/image-62c8bebf.webp)
 
 ## Fleet: Centralized Multi-Cluster Management 
 
@@ -167,7 +167,7 @@ Fleet is Rancher’s GitOps controller purpose-built to manage thousands of Kube
     -   Applies the manifests locally.
     -   Reports status.
 
-![A visual example of K3s integration with Fleet.](/blogs/microservices-at-edge-with-k3s-and-fleet/image-737936d5.png)
+![A visual example of K3s integration with Fleet.](/blogs/microservices-at-edge-with-k3s-and-fleet/image-737936d5.webp)
 
 **Coffee Shop Deployment: `fleet.yaml`**
 
@@ -215,7 +215,7 @@ When managing 1,000+ coffee shops, you can’t SSH into each branch to make chan
 -   Work over common outbound ports (e.g., HTTPS).
 -   Enable auto-recovery when clusters reboot or reconnect
 
-![A visual example of remote access for Fleet and Edge of coffee shop](/blogs/microservices-at-edge-with-k3s-and-fleet/image-e36f8ba5.png)
+![A visual example of remote access for Fleet and Edge of coffee shop](/blogs/microservices-at-edge-with-k3s-and-fleet/image-e36f8ba5.webp)
 
 For example, in coffee shop app:
 
@@ -277,7 +277,7 @@ OpenFaaS (Function-as-a-Service) is a serverless framework designed to run light
 -   Supports HTTP, MQTT, and CRON as event sources
 -   Integrates with container registries and GitOps workflows
 
-![A visual example in coffee shop app using MQTT.](/blogs/microservices-at-edge-with-k3s-and-fleet/image-49a2d52c.png)
+![A visual example in coffee shop app using MQTT.](/blogs/microservices-at-edge-with-k3s-and-fleet/image-49a2d52c.webp)
 
 For example, in a coffee Shop app consider store 14 has a Raspberry Pi that:
 
@@ -304,7 +304,7 @@ OpenaaS wraps this as a function, builds a container image, and deploys it via K
 
 Integrating MQTT and OpenFaaS provides a powerful, event-driven model for edge computing. MQTT acts as the event transport layer, while OpenFaaS serves as the event processor. Together, they create a reactive system that processes local data in real time and only syncs to the cloud when necessary.
 
-![A visual example integrating MQTT and OpenFaas for coffee shop app](/blogs/microservices-at-edge-with-k3s-and-fleet/image-98d8c9ad.png)
+![A visual example integrating MQTT and OpenFaas for coffee shop app](/blogs/microservices-at-edge-with-k3s-and-fleet/image-98d8c9ad.webp)
 
 Consider Store 14’s Fridge Monitoring in a coffee shop app:
 

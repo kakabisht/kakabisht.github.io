@@ -1,6 +1,28 @@
 ---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import sharp from 'sharp';
 import Layout from '../layouts/Layout.astro';
 import { talks } from '../data/talks';
+
+// Talk photos are served as the 760px and 1520px WebP copies that
+// scripts/optimize-images.ts writes next to each original.
+const photos = await Promise.all(
+  talks.map(async (talk) => {
+    const base = talk.image.replace(/\.(jpe?g|png)$/i, '');
+    const small = `${base}-760.webp`;
+    const large = `${base}-1520.webp`;
+    const file = (path: string) => join(process.cwd(), 'public', path);
+    if (!existsSync(file(small))) return { src: talk.image };
+    const { width, height } = await sharp(file(small)).metadata();
+    return {
+      src: small,
+      srcset: existsSync(file(large)) ? `${small} 760w, ${large} 1520w` : undefined,
+      width,
+      height
+    };
+  })
+);
 ---
 
 <Layout title="Talks" description="Talks and conference sessions by Hridyesh Bisht.">
@@ -20,10 +42,19 @@ import { talks } from '../data/talks';
   </div>
 
   <section class="list-section" aria-label="Talks">
-    {talks.map((talk) => (
+    {talks.map((talk, index) => (
       <article class="list-item">
         <div class="talk-image">
-          <img src={talk.image} alt={`Hridyesh Bisht speaking at ${talk.event}`} loading="lazy" />
+          <img
+            src={photos[index].src}
+            srcset={photos[index].srcset}
+            sizes="(max-width: 800px) calc(100vw - 40px), 760px"
+            width={photos[index].width}
+            height={photos[index].height}
+            alt={`Hridyesh Bisht speaking at ${talk.event}`}
+            loading={index === 0 ? 'eager' : 'lazy'}
+            decoding="async"
+          />
         </div>
 
         <div class="list-meta">

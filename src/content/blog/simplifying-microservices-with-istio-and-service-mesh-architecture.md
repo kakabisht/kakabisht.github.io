@@ -5,7 +5,7 @@ date: "2025-07-02T17:40:13.000Z"
 updated: "2025-07-03T07:42:43.000Z"
 categories: ["Distributed","OpenTelemetry","containers"]
 tags: ["Extending Envoy with WebAssembly","Extending the Istio Mesh","Ingress and Egress Gateways","Istio","Istio Architecture","Kubernetes","Microservices","Onboarding VMs into the Mesh","Optimization and Advanced Deployments","Service Mesh","Sidecars","Traffic Routing and Resiliency","VirtualService with Gateway","cloud","technology"]
-image: "/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/istio-blog.png"
+image: "/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/istio-blog.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2025/07/02/simplifying-microservices-with-istio-and-service-mesh-architecture/"
 ---
@@ -92,7 +92,7 @@ You can use the IstioOperator resource alongside Helm:
 
 This modular setup is useful in environments where GitOps or CI/CD pipelines manage different aspects of configuration.
 
-![An image displaying Combining Helm and Operator](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image-5522f5a2.png)
+![An image displaying Combining Helm and Operator](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image-5522f5a2.webp)
 
 ## Istio Architecture
 
@@ -111,7 +111,7 @@ For example, each pod in the Coffee Shop app has a sidecar Envoy proxy that inte
 -   mTLS encryption
 -   Metrics and tracing
 
-![An architecture image of coffee shop app](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image-39b6784f.png)
+![An architecture image of coffee shop app](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image-39b6784f.webp)
 
 ### Sidecar
 
@@ -146,7 +146,7 @@ An init container sets up the iptables rules before the application starts. This
 
 For example, a request from `order-service` to `payment-service` is transparently routed via sidecars.
 
-![An image of request from order-service to payment-service routed via sidecars.](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image-f9440535.png)
+![An image of request from order-service to payment-service routed via sidecars.](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image-f9440535.webp)
 
 ### Configuring Envoy Proxies
 
@@ -163,7 +163,7 @@ The Istio control plane configures all Envoy proxies dynamically using **xDS API
 
 Istio automates all sidecar configurations according to the current mesh topology. Each time services are added, removed, or updated, Istio ensures that the latest configurations—network, routing, or security policies—are distributed to the appropriate sidecars.
 
-![A flow of data image when order-service wants to call payment-service in coffee shop example](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image-1.png)
+![A flow of data image when order-service wants to call payment-service in coffee shop example](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image-1.webp)
 
 For example, order-service wants to call payment-service:
 
@@ -220,7 +220,7 @@ spec:
 
 To route external traffic to internal services, a `Gateway` must be used in conjunction with a `VirtualService`. If a `VirtualService` is not bound to a Gateway, Envoy returns an HTTP 404, indicating no route has been defined.
 
-![A flow of data with virtualService and Gateway in coffee shop app](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image-883813e5.png)
+![A flow of data with virtualService and Gateway in coffee shop app](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image-883813e5.webp)
 
 Create a corresponding `VirtualService` that binds to the Gateway:
 
@@ -279,7 +279,7 @@ How the LoadBalancer Kubernetes service type works depends on how and where you 
 
 For example, In coffee shop app, gateways are essential to expose services like `order-service`, `payment-service`, and `inventory-service` to the outside world or external systems.
 
-![An image displaying gateways for services in coffee shop app.](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image-74194865.png)
+![An image displaying gateways for services in coffee shop app.](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image-74194865.webp)
 
 ## Traffic Routing and Resiliency
 
@@ -297,7 +297,7 @@ For example, consider a coffee-shop app with these services:
 -   Customer-service: handles customer profiles.
     -   Two versions of customer-service: v1 and v2.
 
-![An image of coffee shop Kubernetes pod.](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image-c174f972.png)
+![An image of coffee shop Kubernetes pod.](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image-c174f972.webp)
 
 You can define different subsets of a service, typically based on labels in the pod spec (e.g., version: v1 or version: v2 for a customer-service). Pods are labeled with version: v1 or version: v2. You set subsets in a `DestinationRule`:
 
@@ -822,7 +822,7 @@ spec:
     serviceAccount: barista-account
 ```
 
-![An image displaying flow of data from Coffee Shop pods to VM + Sidecar.](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image-4d1b465b.png)
+![An image displaying flow of data from Coffee Shop pods to VM + Sidecar.](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image-4d1b465b.webp)
 
 ### Customizing and Extending Envoy Proxies
 
@@ -836,7 +836,7 @@ Envoy’s configuration is structured into several key components:
 -   **Clusters**: Groups of similar upstream hosts (destinations or servers), analogous to Kubernetes Services, that accept traffic.
 -   **Endpoints**: Concrete `IP:port` pairs within a cluster, representing the specific addresses where traffic can be sent.
 
-![A flow displaying extending envoy proxies for coffee shop app](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image-3753e608.png)
+![A flow displaying extending envoy proxies for coffee shop app](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image-3753e608.webp)
 
 For example, when a request reaches coffee-frontend:
 
@@ -891,7 +891,7 @@ Wasm allows dynamic extensibility of the Envoy data plane without needing to reb
 
 For example, in the Coffee Shop app: Use a WASM filter to collect metrics on espresso orders handled by barista-service. This plugin runs inside the Envoy proxy and logs telemetry data.
 
-![An image displaying flow in coffee shop app using WebAssembly](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image-86fb049c.png)
+![An image displaying flow in coffee shop app using WebAssembly](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image-86fb049c.webp)
 
 In Istio, Wasm enables customization of the Envoy data plane without rebuilding or manually modifying Envoy configurations. It introduces dynamic extensibility to the mesh.
 
@@ -926,7 +926,7 @@ spec:
 
 Using `WasmPlugin` is preferred over `EnvoyFilter` as it simplifies deployment.
 
-![An image displaying OCI registry to Wasm Runtime.](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image-df7aceab.png)
+![An image displaying OCI registry to Wasm Runtime.](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image-df7aceab.webp)
 
 ## Security
 
@@ -939,7 +939,7 @@ Istio issues X.509 SPIFFE-compliant certificates to each pod, based on Kubernete
 -   **mTLS**: Ensures both client and server verify each other’s identities.
 -   **Certificates**: Automatically rotated and managed by Istio agent using SDS.
 
-![An image displaying Authentication flow using coffee shop services.](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image-9904802b.png)
+![An image displaying Authentication flow using coffee shop services.](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image-9904802b.webp)
 
 **Automated Identity Provisioning**: Istio automates workload identity through these components:
 
@@ -1028,7 +1028,7 @@ spec:
     mode: STRICT
 ```
 
-![An image displaying flow from coffee-order to external payment-service.](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image-a0c391de.png)
+![An image displaying flow from coffee-order to external payment-service.](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image-a0c391de.webp)
 
 **Request Authentication (User Authentication)**
 
@@ -1087,7 +1087,7 @@ spec:
         requestPrincipals: ["*"]
 ```
 
-![An image displaying Authorization in Istio.](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image-c6e52cbc.png)
+![An image displaying Authorization in Istio.](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image-c6e52cbc.webp)
 
 Match Conditions: Rules can match requests based on:
 
@@ -1164,7 +1164,7 @@ This profile enables 100% trace sampling—ideal for development. In production,
 
 Envoy sidecars expose Prometheus scrape endpoints. Metrics can also be accessed via each pod’s Envoy admin dashboard.
 
-![An image displaying Observability in coffee pod using Istio, SigNoz, Prometheus, and Grafana](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image-6ee4d93d.png)
+![An image displaying Observability in coffee pod using Istio, SigNoz, Prometheus, and Grafana](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image-6ee4d93d.webp)
 
 ### Tracing and Logs with SigNoz
 
@@ -1191,7 +1191,7 @@ In large meshes, every sidecar receives service discovery updates for all mesh s
 
 To limit this, use the `Sidecar` resource to restrict which services a workload can see.
 
-![An image displaying optimization of coffee app mesh](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image-6b33dfda.png)
+![An image displaying optimization of coffee app mesh](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image-6b33dfda.webp)
 
 For example, a Sidecar resource can restrict outbound traffic (egress) from a coffee-frontend workload to only communicate with order-service and payment-service within its namespace.
 
@@ -1219,7 +1219,7 @@ Deploying Istio across multiple Kubernetes clusters offers benefits such as high
 
 -   Network Models:
     -   Single Network: Pods across different clusters can communicate directly.
-    -   Multiple Networks: East-west gateways are used to facilitate communication between clusters.![An image displaying multiple networks connected by East-west gateway.](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image-80450e95.png)
+    -   Multiple Networks: East-west gateways are used to facilitate communication between clusters.![An image displaying multiple networks connected by East-west gateway.](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image-80450e95.webp)
 
 -   Control Plane Models:
     -   Single Control Plane: A single Istiod instance manages all clusters. While simpler, it represents a single point of failure.
@@ -1279,6 +1279,6 @@ trafficPolicy:
 
 Istio helps transform your distributed microservices from a tangle of complexity into a well-orchestrated system. Whether it’s fine-grained traffic routing, observability across services, enforcing security through mTLS, or extending the mesh with WebAssembly.
 
-![Summary image of the coffee shop with WebAssembly.](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image.png)
+![Summary image of the coffee shop with WebAssembly.](/blogs/simplifying-microservices-with-istio-and-service-mesh-architecture/image.webp)
 
 Like a well-run coffee shop, every component of your system needs to collaborate in real time. Istio acts as the operations manager behind the scenes, ensuring communication flows smoothly, issues are detected early, and only trusted interactions are allowed.

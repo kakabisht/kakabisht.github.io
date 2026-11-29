@@ -5,7 +5,7 @@ date: "2021-07-07T18:02:40.000Z"
 updated: "2021-07-07T19:04:02.000Z"
 categories: ["Distributed"]
 tags: ["Architecture of Distributed File Systems","Distributed Computing System Models","Introduction to Distributed File Systems","Introduction to Distributed Shared Memory","Introduction to central system","Introduction to distributed system","Introduction to network system","Issues in Designing a Distributed System","Mechanims used by Distributed File Systems","Services provided by Distributed File Systems","Stateful protocols","Stateful services","Stateless protocols","Stateless services"]
-image: "/blogs/what-do-you-mean-by-distributed-systems-shared-memory-and-file-systems/aws-cloud-storage.jpg"
+image: "/blogs/what-do-you-mean-by-distributed-systems-shared-memory-and-file-systems/aws-cloud-storage.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2021/07/07/what-do-you-mean-by-distributed-systems-shared-memory-and-file-systems/"
 ---
@@ -22,7 +22,7 @@ In a centralized system, all users are connected to a central network owner or â
 
 In a centralized system, **all users are connected to a central network owner (i.e server**). The central owner stores data, which other users can access, and also user information. A centralized system is easy to set up and can be developed quickly.
 
-![](/blogs/what-do-you-mean-by-distributed-systems-shared-memory-and-file-systems/image-4.png)
+![](/blogs/what-do-you-mean-by-distributed-systems-shared-memory-and-file-systems/image-4.webp)
 
 **_When to use Centralized System?_**
 
@@ -50,7 +50,7 @@ Majorly used to for Resource Management. For example,
 
 A system that facilitates to connect and communicate various autonomous computers over a network**.** An Autonomous computer is an independent computer that has its own local memory, hardware, and O.S. It is self capable to perform operations and processing for a single user.
 
-![](/blogs/what-do-you-mean-by-distributed-systems-shared-memory-and-file-systems/image-5.png)
+![](/blogs/what-do-you-mean-by-distributed-systems-shared-memory-and-file-systems/image-5.webp)
 
 **When to use Network System?**
 
@@ -113,7 +113,7 @@ Single computer view of multiple heterogeneous computer systems. i.e global view
 
 An extension of Time sharing system,
 
-![](/blogs/what-do-you-mean-by-distributed-systems-shared-memory-and-file-systems/image-6.png)
+![](/blogs/what-do-you-mean-by-distributed-systems-shared-memory-and-file-systems/image-6.webp)
 
 -   User must log on his/her home minicomputer.
 -   Thereafter, he/she can log on a remote machine by telnet.
@@ -129,7 +129,7 @@ Example: ARPAnet
 
 1.Process migration
 
-![](/blogs/what-do-you-mean-by-distributed-systems-shared-memory-and-file-systems/image-7.png)
+![](/blogs/what-do-you-mean-by-distributed-systems-shared-memory-and-file-systems/image-7.webp)
 
 -   Users first log on his/her personal workstation.
 -   If there are idle remote workstations, a heavy job may migrate to one of them.
@@ -144,7 +144,7 @@ Example: ARPAnet
 
 1.Client workstations
 
-![](/blogs/what-do-you-mean-by-distributed-systems-shared-memory-and-file-systems/image-10.png)
+![](/blogs/what-do-you-mean-by-distributed-systems-shared-memory-and-file-systems/image-10.webp)
 
 -   Disk less
 -   Graphic/interactive applications processed in local.
@@ -163,7 +163,7 @@ Example: ARPAnet
 
 ##### D. Processor-Pool Model
 
-![](/blogs/what-do-you-mean-by-distributed-systems-shared-memory-and-file-systems/image-12.png)
+![](/blogs/what-do-you-mean-by-distributed-systems-shared-memory-and-file-systems/image-12.webp)
 
 1.Clients:
 
@@ -258,9 +258,9 @@ System must be protected against destruction and unauthorized access. Enforcemen
 -   Receiver of the message should know that the message was sent by genuine sender.
 -   Both sender and receiver should be guaranteed that the content of message were not changed while it is in transfer.
 
-![](/blogs/what-do-you-mean-by-distributed-systems-shared-memory-and-file-systems/1101198958.png)
+![](/blogs/what-do-you-mean-by-distributed-systems-shared-memory-and-file-systems/1101198958.webp)
 
-_Credits: [https://www.mindmeister.com/export/image/1101198958?height=600&variable\_size=1&width=1200](/blogs/what-do-you-mean-by-distributed-systems-shared-memory-and-file-systems/1101198958.png)_
+_Credits: [https://www.mindmeister.com/export/image/1101198958?height=600&variable\_size=1&width=1200](/blogs/what-do-you-mean-by-distributed-systems-shared-memory-and-file-systems/1101198958.webp)_
 
 ### _Distributed Shared Memory_
 
@@ -278,9 +278,9 @@ When a process accesses data in the shared address space, the mapping manager ma
 1.  Data sharing is implicit, hiding data movement.
 2.  Passing data structures containing pointers is easier.
 
-![](/blogs/what-do-you-mean-by-distributed-systems-shared-memory-and-file-systems/88ca7-distributed2bshared2bmemory2b2.png)
+![](/blogs/what-do-you-mean-by-distributed-systems-shared-memory-and-file-systems/88ca7-distributed2bshared2bmemory2b2.webp)
 
-_Credits: [https://programmerprodigycode.wordpress.com/wp-content/uploads/2021/07/88ca7-distributed2bshared2bmemory2b2.png](/blogs/what-do-you-mean-by-distributed-systems-shared-memory-and-file-systems/88ca7-distributed2bshared2bmemory2b2.png)_
+_Credits: [https://programmerprodigycode.wordpress.com/wp-content/uploads/2021/07/88ca7-distributed2bshared2bmemory2b2.png](/blogs/what-do-you-mean-by-distributed-systems-shared-memory-and-file-systems/88ca7-distributed2bshared2bmemory2b2.webp)_
 
 #### Coherence Protocols?
 

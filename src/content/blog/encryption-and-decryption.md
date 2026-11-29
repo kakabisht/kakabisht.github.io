@@ -5,12 +5,12 @@ date: "2020-04-10T04:52:59.000Z"
 updated: "2020-05-26T12:34:42.000Z"
 categories: ["General","Tech trends","java"]
 tags: ["AES","AFFINE","BLOWFISH","CAESAR","DES","VIGENERE","decryption","encryption","java","security"]
-image: "/blogs/encryption-and-decryption/encydecy.png"
+image: "/blogs/encryption-and-decryption/encydecy.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2020/04/10/encryption-and-decryption/"
 ---
 
-![](/blogs/encryption-and-decryption/image-bbf720a8.png)
+![](/blogs/encryption-and-decryption/image-bbf720a8.webp)
 
 We have used Java Language , as it already has Inbuilt Encryption & Decryption methods , we also have used File handling part so as to make easy for file transfer .
 
@@ -18,7 +18,7 @@ We have used Java Language , as it already has Inbuilt Encryption & Decryption m
 
 If you search Data breach on google , the chances that you will get a lot of recent news about data breach happening in a lot of companies ,
 
-![](/blogs/encryption-and-decryption/image-2.png)
+![](/blogs/encryption-and-decryption/image-2.webp)
 
 _Just an example , All the news depict the data breach_
 
@@ -26,7 +26,7 @@ Now our problem statement was how can we reduce this data breach . So we tried t
 
 Now there are two fall backs in this problem statement , 1. The sender party needs to have their own way of transferring Encrypted file to the receiving party . 2.The key should only be know to the sender and receiving party .
 
-![](/blogs/encryption-and-decryption/bfafa-iu.png)
+![](/blogs/encryption-and-decryption/bfafa-iu.webp)
 
 #### Explaining Encryption & Decryption:
 
@@ -38,7 +38,7 @@ Now there are two fall backs in this problem statement , 1. The sender party nee
 
 **Key** , a piece of information used in combination with an algorithm (a ‘cipher’) to transform plaintext into ciphertext (encryption) and vice versa (decryption).
 
-![](/blogs/encryption-and-decryption/image-cc107813.jpg)
+![](/blogs/encryption-and-decryption/image-cc107813.webp)
 
 _How it works_
 
@@ -48,7 +48,7 @@ _How it works_
 
 **1.Caesar Cipher :**
 
-![](/blogs/encryption-and-decryption/image-5e85757f.jpg)
+![](/blogs/encryption-and-decryption/image-5e85757f.webp)
 
 Also know as Shift Cipher , it is one of the oldest cipher’s being used .Concept of this cipher is based on the int key , all the characters are incremented by key value .
 
@@ -128,7 +128,7 @@ _[Image no longer available]_
 
 It is based entirely on Vigenère square ,the cipher as well decipher .Here the key is a String , which make it more difficult to decrypt ,
 
-![](/blogs/encryption-and-decryption/image-5c130a74.jpg)
+![](/blogs/encryption-and-decryption/image-5c130a74.webp)
 
 Assume the following terminology
 
@@ -200,7 +200,7 @@ public static String decipher(String s, String key){
 
 3.Affine cipher :
 
-![](/blogs/encryption-and-decryption/image-0c7b6ddf.jpg)
+![](/blogs/encryption-and-decryption/image-0c7b6ddf.webp)
 
 Assume the following terminology :
 
@@ -255,7 +255,7 @@ static String decrypt(String input ,int firstKey, int secondKey) {
 
 It comprises of a series of linked operations, some of which involve replacing inputs by specific outputs (substitutions) and others involve shuffling bits around (permutations).
 
-![](/blogs/encryption-and-decryption/image-ac5e8b7a.jpg)
+![](/blogs/encryption-and-decryption/image-ac5e8b7a.webp)
 
 Encryption : It is divided into 7 abstract parts , there is a lot of math going under the hood which we will no the considering .
 
@@ -296,7 +296,7 @@ Encryption Procedure :
  
 ```
 
-![](/blogs/encryption-and-decryption/image-faf3ab84.jpg)
+![](/blogs/encryption-and-decryption/image-faf3ab84.webp)
 
 Decryption Procedure:
 
@@ -327,7 +327,7 @@ Decryption Procedure:
     }
 ```
 
-![Image Encryption Using AES Algorithm](/blogs/encryption-and-decryption/image-3dfbf2fb.png)
+![Image Encryption Using AES Algorithm](/blogs/encryption-and-decryption/image-3dfbf2fb.webp)
 
 For more information , open this link : [https://www.comparitech.com/blog/information-security/what-is-aes-encryption/](https://www.comparitech.com/blog/information-security/what-is-aes-encryption/)
 
@@ -335,7 +335,7 @@ For more information , open this link : [https://www.comparitech.com/blog/inform
 
 Blowfish is a 16-round Feistel cipher. It’s block size is 64-bit and key sizes range from 32 to 448 bit.Encryption with Blowfish has two main parts : 16 iterations of round method and output operation . Best thing about it is , **open source algorithm** .
 
-![](/blogs/encryption-and-decryption/image-95d43c9a.jpg)
+![](/blogs/encryption-and-decryption/image-95d43c9a.webp)
 
 1.  So understand first that our key is made into 18 sub keys,this is know as key expansion.They are called p arrays
 2.  Original boxes are made up of original key
@@ -347,7 +347,7 @@ It is based of Feistel cipher , it means it divides the string into 2 parts , Le
 
 Now the question here is , what is F . F is Block S block , which takes in 8 bit and returns 32 bits , as shown below :
 
-![](/blogs/encryption-and-decryption/13cb2-iu.png)
+![](/blogs/encryption-and-decryption/13cb2-iu.webp)
 
 Our Code snippet for is
 
@@ -392,7 +392,7 @@ _[Image no longer available]_
 
 Although its short key length of 56 bits makes it too insecure for modern applications, it has been highly influential in the advancement of [cryptography](https://en.wikipedia.org/wiki/Cryptography).The value permuted by changing the location of bits ,
 
-![](/blogs/encryption-and-decryption/image-bb606962.jpg)
+![](/blogs/encryption-and-decryption/image-bb606962.webp)
 
 Out of 64 bit input but after applying permuted choice the 56 bits are left , which are then applied to Left Circular Operation then produces 48 bits ,procedure is continued for 16 rounds
 

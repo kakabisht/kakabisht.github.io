@@ -5,7 +5,7 @@ date: "2022-03-16T12:36:44.000Z"
 updated: "2022-03-19T06:03:59.000Z"
 categories: ["AI","AWS","Algorithms"]
 tags: ["Amazon EMR","Amazon Rekognition","Amazon Sagemaker","amazon lex","distributed machine learning","machine learning"]
-image: "/blogs/things-to-know-about-machine-learningml-models-on-cloud/ml-pun.jpg"
+image: "/blogs/things-to-know-about-machine-learningml-models-on-cloud/ml-pun.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2022/03/16/things-to-know-about-machine-learningml-models-on-cloud/"
 ---
@@ -42,7 +42,7 @@ Amazon Rekognition provides highly accurate facial analysis, face comparison, an
 5.  Detect adult and violent content in images and stored videos. Developers can filter inappropriate content based on their business needs, using metadata.
 6.  Recognise and extract textual(text and numbers) content from images in different orientations.
 
-![](/blogs/things-to-know-about-machine-learningml-models-on-cloud/video-redaction-1024x575.png)
+![](/blogs/things-to-know-about-machine-learningml-models-on-cloud/video-redaction-1024x575.webp)
 
 _Image Credits: [https://aws.amazon.com/blogs/architecture/category/artificial-intelligence/amazon-rekognition/](https://aws.amazon.com/blogs/architecture/category/artificial-intelligence/amazon-rekognition/)_
 
@@ -69,7 +69,7 @@ The unit of build and deployment within Amazon Lex is the bot itself. Developers
 
 **Amazon Lex also provides several built-in intents that you can leverage**. Each intent may need and have to request extra attributes(slots) from the user to complete this intended outcome. **Each slot you define requires you to specify a slot type**. You can define and create your custom slot types, or leverage any of the inbuilt slot types.
 
-![](/blogs/things-to-know-about-machine-learningml-models-on-cloud/1-solutionarchitecture.jpg)
+![](/blogs/things-to-know-about-machine-learningml-models-on-cloud/1-solutionarchitecture.webp)
 
 _Image Credits: [https://aws.amazon.com/blogs/machine-learning/building-a-real-time-conversational-analytics-platform-for-amazon-lex-bots/](https://aws.amazon.com/blogs/machine-learning/building-a-real-time-conversational-analytics-platform-for-amazon-lex-bots/)_
 
@@ -89,7 +89,7 @@ At its core, sagemaker is a fully managed service that provides the tools to bui
 
 **SageMaker algorithms are available via container images**. Each region that supports SageMaker has its copy of the images. You will begin by retrieving the URI of the container image for the current session’s region. You can also utilise your own container images for specific ML algorithms.
 
-![](/blogs/things-to-know-about-machine-learningml-models-on-cloud/0bc53-1mfyty2swftpsulqybcgy-w.png)
+![](/blogs/things-to-know-about-machine-learningml-models-on-cloud/0bc53-1mfyty2swftpsulqybcgy-w.webp)
 
 _Image Credits: [http://programmerprodigycode.wordpress.com/wp-content/uploads/2022/03/0bc53-1mfyty2swftpsulqybcgy-w.png](http://programmerprodigycode.wordpress.com/wp-content/uploads/2022/03/0bc53-1mfyty2swftpsulqybcgy-w.png)_
 
@@ -105,7 +105,7 @@ Batch Transform partitions the Amazon S3 objects in the input by key and maps Am
 
 After processing, it creates an output file with the same name and the .out file extension. The batch transforms job stores the output files in the specified location in Amazon S3, such as s3://awsexamplebucket/output/.
 
-![](/blogs/things-to-know-about-machine-learningml-models-on-cloud/inference-with-tensorflow-1.gif)
+![](/blogs/things-to-know-about-machine-learningml-models-on-cloud/inference-with-tensorflow-1.webp)
 
 _Image Credits: [https://aws.amazon.com/blogs/machine-learning/performing-batch-inference-with-tensorflow-serving-in-amazon-sagemaker/](https://aws.amazon.com/blogs/machine-learning/performing-batch-inference-with-tensorflow-serving-in-amazon-sagemaker/)_
 
@@ -159,9 +159,9 @@ Amazon EMR can be used to perform: log analysis, web indexing, ETL, financial fo
 
 **Amazon EMR, together with Spark, simplifies the task of cluster and distributed job management. As we can use Amazon EMR at every stage of the Machine Learning pipeline.**
 
-![](/blogs/things-to-know-about-machine-learningml-models-on-cloud/image-bca0c89c.png)
+![](/blogs/things-to-know-about-machine-learningml-models-on-cloud/image-bca0c89c.webp)
 
-_Image Credits: [https://d1.awsstatic.com/products/EMR/Product-Page-Diagram\_Amazon-EMR.803d6adad956ba21ceb96311d15e5022c2b6722b.png](/blogs/things-to-know-about-machine-learningml-models-on-cloud/image-bca0c89c.png)_
+_Image Credits: [https://d1.awsstatic.com/products/EMR/Product-Page-Diagram\_Amazon-EMR.803d6adad956ba21ceb96311d15e5022c2b6722b.png](/blogs/things-to-know-about-machine-learningml-models-on-cloud/image-bca0c89c.webp)_
 
 You can customize the installation of applications that complement the core EMR Hadoop application. When you launch an EMR cluster, you need to define and allocate compute resources to three different nodes: Master, Core and Task.
 

@@ -18,7 +18,8 @@
     "test:watch": "vitest",
     "validate:blogs": "node scripts/validate-blog-build.ts",
     "sync:docsbot": "node scripts/sync-docsbot.ts",
-    "import:wordpress": "node scripts/import-wordpress.ts"
+    "import:wordpress": "node scripts/import-wordpress.ts",
+    "optimize:images": "node scripts/optimize-images.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
@@ -26,6 +27,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
+    "@astrojs/markdown-satteri": "^0.4.2",
     "@eslint/js": "^10.0.1",
     "@types/turndown": "^5.0.6",
     "entities": "^4.5.0",
@@ -34,6 +36,7 @@
     "globals": "^17.12.0",
     "prettier": "^3.9.9",
     "prettier-plugin-astro": "^1.1.0",
+    "sharp": "^0.35.4",
     "stylelint": "^17.15.0",
     "stylelint-config-standard": "^40.0.0",
     "turndown": "^7.2.5",

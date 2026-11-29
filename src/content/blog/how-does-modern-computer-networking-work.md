@@ -5,7 +5,7 @@ date: "2021-01-19T07:41:06.000Z"
 updated: "2021-01-20T03:23:19.000Z"
 categories: ["computer networking"]
 tags: ["Application layer","Bandwidth and Queue of the Router:","Bellman Ford","CSMA/CA","CSMA/CD","Carrier Sense Multiple Access with Collision Avoidance","Carrier Sense Multiple Access with Collision Detection","Checksum","Congestion Control","Cyclic redundancy check(CRC)","DNS","DNS Query","DNS Response","DNS resolver","Data Link Layer","Demand Priority","Domain Name System","Email Protocols","Error Correction","Error detection","Flow Control","Go back N ARQ","Go-Back-N Automatic Repeat Request","HTTP","HTTP Request","HTTP Response","HTTPS","Hamming code","IP Header","IPv4","IPv6","Media Access Control","Network Layer","Network performance","OSI Model","Open System Interconnection model","POrt","Parity check","Peer to peer model","Routing","Selective Repeat ARQ","Selective Repeat Automatic Repeat Request","Sliding Window Protocol","Socket","TCP","TCP header","TCP/IP Model","Token Passing","Transmission Control Protocol","Transmission Control Protocol/Internet Protocol","Transport layers","User Datagram Protocol","client server model","computer networking","computer networks"]
-image: "/blogs/how-does-modern-computer-networking-work/ac-cn-blog.jpg"
+image: "/blogs/how-does-modern-computer-networking-work/ac-cn-blog.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2021/01/19/how-does-modern-computer-networking-work/"
 ---
@@ -19,7 +19,7 @@ originalUrl: "https://programmerprodigy.code.blog/2021/01/19/how-does-modern-com
     1.  A router acts as a dispatcher, choosing the best route for your information to travel.
 5.  **Internet Protocol (IP)**: Is the address system of the Internet and has the core function of delivering packets of information from a source device to a target device.
 
-![](/blogs/how-does-modern-computer-networking-work/image-02027792.png)
+![](/blogs/how-does-modern-computer-networking-work/image-02027792.webp)
 
 **_Q.Is there any difference between URL, URN and URI?_**
 
@@ -29,7 +29,7 @@ originalUrl: "https://programmerprodigy.code.blog/2021/01/19/how-does-modern-com
 
 Both URNs (names) and URLs (locators) are URIs, and a particular URI may be both a name and a locator at the same time.
 
-![](/blogs/how-does-modern-computer-networking-work/2id7u.jpg)
+![](/blogs/how-does-modern-computer-networking-work/2id7u.webp)
 
 ## _application Architecture_
 
@@ -51,7 +51,7 @@ The primary goal of peer-to-peer networks is to share resources and help compute
 
 An example would be torrent sites, as transfer of data happens from peer to peer.
 
-![](/blogs/how-does-modern-computer-networking-work/image-ca9e21b5.jpg)
+![](/blogs/how-does-modern-computer-networking-work/image-ca9e21b5.webp)
 
 #### _3.Open System Interconnection model(OSI Model)_:
 
@@ -94,7 +94,7 @@ Like the network layer, the data link layer is also responsible for flow control
 
 This layer includes the physical equipment involved in the data transfer, such as the cables and switches. **This is also the layer where the data gets converted into a bit stream, which is a string of 1s and 0s.** The physical layer of both devices must also agree on a signal convention so that the 1s can be distinguished from the 0s on both devices.
 
-![](/blogs/how-does-modern-computer-networking-work/72b87-picture1.png)
+![](/blogs/how-does-modern-computer-networking-work/72b87-picture1.webp)
 
 ##### _For more information on OSI model,_
 
@@ -107,7 +107,7 @@ Transmission Control Protocol/Internet Protocol (TCP/IP) network provides a fram
 
 There was redundancy and repetition of functionalities in different layers in OSI Model, **So we combined Application, Presentation and Session Layer into one layer called Application layer.** This layer was responsible for all the functionalities of three layers.
 
-![](/blogs/how-does-modern-computer-networking-work/a2edb-tcpip-5-layer-overview.png)
+![](/blogs/how-does-modern-computer-networking-work/a2edb-tcpip-5-layer-overview.webp)
 
 **_1.Application Layer:_**
 
@@ -141,7 +141,7 @@ _[Image no longer available]_
 
 We have to minimize the Delay and Packet Loss, and maximize Throughput.
 
-![](/blogs/how-does-modern-computer-networking-work/image.png)
+![](/blogs/how-does-modern-computer-networking-work/image.webp)
 
 1.  _**D(proc):**_ Between the time the packet is correctly received at the head node of the incoming link and the time the packet is assigned to an outgoing link queue for transmission.
 2.  **_D(queue):_** Between the time the packet is assigned to a queue for transmission and the time it starts being transmitted. During this time, the packet waits while other packets in the transmission queue are transmitted.
@@ -178,7 +178,7 @@ A simple request message from a client computer consists of the following compon
 3.  An empty line.
 4.  A message body which is optional. Contains extra information to be delivered to the server.
 
-![](/blogs/how-does-modern-computer-networking-work/image-1459e26f.png)
+![](/blogs/how-does-modern-computer-networking-work/image-1459e26f.webp)
 
 ### HTTP Response:
 
@@ -213,7 +213,7 @@ It’s like a global phone book of the internet which contains numeric addresses
 
 End users access information using domain names, not IP addresses, for example, you are searching for my blog, now instead of remembering the site’s IP address number, you just have to remember the site’s name to connect and access information from it.
 
-![](/blogs/how-does-modern-computer-networking-work/image-1f05aa22.png)
+![](/blogs/how-does-modern-computer-networking-work/image-1f05aa22.webp)
 
 **_There are 4 DNS servers involved in loading a webpage:_**
 
@@ -230,13 +230,13 @@ End users access information using domain names, not IP addresses, for example, 
 
 The DNS resolver is the first stop in the DNS lookup, and it is responsible for dealing with the client that made the initial request. The resolver starts the sequence of queries that ultimately leads to a URL being translated into the necessary IP address.
 
-![](/blogs/how-does-modern-computer-networking-work/image-b9f0d1b3.png)
+![](/blogs/how-does-modern-computer-networking-work/image-b9f0d1b3.webp)
 
 ## DNS Query and Response:
 
 The DNS messages are sent over UDP( smaller than 512 bytes for common requests and responses) or TCP. 
 
-![](/blogs/how-does-modern-computer-networking-work/68escu5.png)
+![](/blogs/how-does-modern-computer-networking-work/68escu5.webp)
 
 1.  **Question Section:**This is a section consisting of one or more question records. It is present on both query and response messages.
 2.  **Answer Section:** This is a section consisting of one or more resource records. It is present only on response messages. This section includes the answer from the server to the client (resolver).
@@ -267,7 +267,7 @@ When ever we are sending mail from Bob to Alice, the protocol followed will be,
     1.  If they have same mail server then mail server will allow Alice to pull mail directly from it. An example for Inter organization mail communication.
     2.  If they have different Mail server then, Bob’s mail server will send the mail to Alice’s mail server and then Alice will be able to pull her mail from her mail server.
 
-![](/blogs/how-does-modern-computer-networking-work/image-f59457e1.jpg)
+![](/blogs/how-does-modern-computer-networking-work/image-f59457e1.webp)
 
 ### Q._What do you mean by a Port and a Socket?_
 
@@ -275,7 +275,7 @@ When ever we are sending mail from Bob to Alice, the protocol followed will be,
     1.  A port number uses 16 bits and so can therefore have a value from **0** to **65535** decimal
 2.  Socket: A connection between two computers uses a socket**.** It is a tuple of IP address and Port.
 
-![](/blogs/how-does-modern-computer-networking-work/image-e3a4666d.png)
+![](/blogs/how-does-modern-computer-networking-work/image-e3a4666d.webp)
 
 1.  Host A has an application running on port 7, It creates a socket or an endpoint to send /receive information.
 2.  Host B also has an application running on port 81, It creates a socket or an endpoint to send/ receive information.
@@ -294,7 +294,7 @@ The computer sending the data connects directly to the computer it is sending th
 
 A real life comparison to this method would be to pick up the phone and call a friend. Your friend picks up the phone and responds with a hello or a an acknowledgment that he his free to talk right now. When he gives you an acknowledgement, then you start speaking. You have a conversation and when it is over, you both hang up, releasing the connection.
 
-![](/blogs/how-does-modern-computer-networking-work/image-f597dc86.png)
+![](/blogs/how-does-modern-computer-networking-work/image-f597dc86.webp)
 
 This proves the point that TCP connections are:
 
@@ -304,7 +304,7 @@ This proves the point that TCP connections are:
 
 **TCP is a connection-oriented Layer. It moves data in a continuous, unstructured byte stream. Sequence numbers identify bytes within that stream.**
 
-![](/blogs/how-does-modern-computer-networking-work/image-6619ac8e.png)
+![](/blogs/how-does-modern-computer-networking-work/image-6619ac8e.webp)
 
 1.  **Source Port** and **Destination Port fields** (16 bits each) identify the end points of the connection.
 2.  **Sequence Number field** (32 bits) specifies the number assigned to the first byte of data in the current message. Under certain circumstances, it can also be used to identify an initial sequence number to be used in the upcoming transmission.
@@ -368,7 +368,7 @@ It is a data link layer protocol that uses a sliding window method. In this, if 
 
 If the receiver receives a corrupted frame, it cancels it. The receiver does not accept a corrupted frame. When the timer expires, the sender sends the correct frame again.
 
-![](/blogs/how-does-modern-computer-networking-work/image-0c46cbc3.jpg)
+![](/blogs/how-does-modern-computer-networking-work/image-0c46cbc3.webp)
 
 ##### _**2.Selective Repeat Automatic Repeat Request(Selective Repeat ARQ):**_
 
@@ -376,7 +376,7 @@ The Go-back-N ARQ protocol works well if it has fewer errors. But if there is a 
 
 If the receiver receives a corrupt frame, it does not directly discard it. It sends a negative acknowledgment to the sender. The sender sends that frame again as soon as on the receiving negative acknowledgment. There is no waiting for any time-out to send that frame.
 
-![](/blogs/how-does-modern-computer-networking-work/image-37ed9261.jpg)
+![](/blogs/how-does-modern-computer-networking-work/image-37ed9261.webp)
 
 When we have network issue, then we reduce the window size by half to debug the issue. When the window size reaches 1, it is called as Silly window.
 
@@ -387,7 +387,7 @@ Flow control methods are techniques that determine the data flow between sender 
 1.  Avoids the sender from overwhelming the receiver
 2.  Sender transmits the data slowly to the receiver
 
-![](/blogs/how-does-modern-computer-networking-work/image-e33b8da2.jpg)
+![](/blogs/how-does-modern-computer-networking-work/image-e33b8da2.webp)
 
 Algorithms Used for Flow control are [Nagle, Karn and Patridge, and Jacobson.](http://pages.cs.wisc.edu/~suman/courses/640/s18/tcp-part2.pdf)
 
@@ -406,7 +406,7 @@ Network congestion occurs in case of traffic overloading. We have two Algorithms
 
 Suppose we have a bucket with a hole at the bottom of it, now we may input water into the bucket at any rate but the water will pour at a constant rate from the bottom.
 
-![](/blogs/how-does-modern-computer-networking-work/43d3ace723f01193afc7043382b967b8.png)
+![](/blogs/how-does-modern-computer-networking-work/43d3ace723f01193afc7043382b967b8.webp)
 
 [Java code for leaky bucket algorithm](https://github.com/kakabisht/CN_Lab/tree/master/flow_control)
 
@@ -414,7 +414,7 @@ Suppose we have a bucket with a hole at the bottom of it, now we may input water
 
 To over come the problem of water overflowing in the leaky bucket. We use Token bucket, it has a finite set of tokens. Each packet is given a token, if token are finished then the packet has to wait in a queue, until token becomes available.
 
-![](/blogs/how-does-modern-computer-networking-work/image-b2593139.jpg)
+![](/blogs/how-does-modern-computer-networking-work/image-b2593139.webp)
 
 [Java code for token bucket algorithm](https://github.com/kakabisht/CN_Lab/tree/master/flow_control)
 
@@ -446,7 +446,7 @@ _[Image no longer available]_
 
 How to decide which source will be allowed to first input data packets in Queue router, to solve this we have three strategies
 
-![](/blogs/how-does-modern-computer-networking-work/f06-01-9780123850591.png)
+![](/blogs/how-does-modern-computer-networking-work/f06-01-9780123850591.webp)
 
 1.  First in First out: Which ever data packet is first received by the Queue router will be sent on the output link. This approach does not work as different data packages have different sizes.
 2.  Priority Queue: Which ever data packet has more priority than the other will be sent on the output link.
@@ -479,7 +479,7 @@ The IP packet format consists of these fields:
 
 **Fragmentation**: To distinguish between the ending of a data packet and starting of the another one.
 
-![](/blogs/how-does-modern-computer-networking-work/image-15080d8b.png)
+![](/blogs/how-does-modern-computer-networking-work/image-15080d8b.webp)
 
 **_1.IPv4 addresses_**:
 
@@ -491,7 +491,7 @@ An address space is the total number of addresses used by IPv4 protocol. If **N 
 
 **232 = 42, 94,967,296**
 
-![](/blogs/how-does-modern-computer-networking-work/image-5ab4a046.png)
+![](/blogs/how-does-modern-computer-networking-work/image-5ab4a046.webp)
 
 **_2.IPv6 addresses_**:
 
@@ -514,7 +514,7 @@ _[Image no longer available]_
 
 Finding the least expensive way from source to destination for a data packet.
 
-![](/blogs/how-does-modern-computer-networking-work/image-b33bf5f2.jpg)
+![](/blogs/how-does-modern-computer-networking-work/image-b33bf5f2.webp)
 
 1.  **Static**: A predefined route has been set from data packet A to B.
 2.  **Dynamic**: It dynamically finds the cheapest route from A to B at each node, the algorithm used here is Bellman ford algorithm.
@@ -545,7 +545,7 @@ _[Image no longer available]_
 
 3.**Cyclic redundancy check(CRC)**: This technique involves binary division of the data bits being sent. The divisor is generated using polynomials. The sender performs a division operation on the bits being sent and calculates the remainder. Before sending the actual bits, the sender adds the remainder at the end of the actual bits. Actual data bits plus the remainder is called a codeword. The sender transmits data bits as codewords.
 
-![](/blogs/how-does-modern-computer-networking-work/image-c42c0569.jpg)
+![](/blogs/how-does-modern-computer-networking-work/image-c42c0569.webp)
 
 ### Error Correction:
 
@@ -555,7 +555,7 @@ They are used to detect errors that helps in recovering the original binary word
 
 The basic concept of Hamming Code is to add Parity bits to the data stream to verify that the data received is correct or matches with the input. These bits are transmitted in such a way that they identify where the error has occurred in the data stream and rectifies it.
 
-![](/blogs/how-does-modern-computer-networking-work/image-25d32134.jpg)
+![](/blogs/how-does-modern-computer-networking-work/image-25d32134.webp)
 
 In order to detect ’d’ errors, it needs a code with (d + 1) bits and similarly to correct d errors it needs a code with (2d + 1) bits .These Codes uses extra Parity bits to identify the error.
 
@@ -577,7 +577,7 @@ Multiple access implies that many computers are attempting to transmit data. Col
 
 CSMA/CA is data traffic regulation is slow and adds cost in having each computer node signal its intention before transmitting data. It used only on Apple networks.
 
-![](/blogs/how-does-modern-computer-networking-work/image-da264034.jpg)
+![](/blogs/how-does-modern-computer-networking-work/image-da264034.webp)
 
 ##### 2.Carrier Sense Multiple Access with Collision Detection (CSMA/CD)
 
@@ -587,7 +587,7 @@ Collision detection means that when a collision is detected by the media access 
 
 It is faster than CSMA/CA as it functions in a network station that involves fewer data frames being transmitted. CSMA/CD is not as efficient as CSMA/CA in preventing network collisions. This is because it only detects huge data traffic in the network cable. Huge data traffic increases the possibility of a collision taking place. It is used on the Ethernet network. 
 
-![](/blogs/how-does-modern-computer-networking-work/image-952e4638.jpg)
+![](/blogs/how-does-modern-computer-networking-work/image-952e4638.webp)
 
 ##### 3.Demand Priority:
 
@@ -595,7 +595,7 @@ The demand priority is an improved version of the Carrier sense multiple access 
 
 Another distinct feature of this MAC control policy is that data can be transmitted between the two network terminals at the same time without collision. In the Ethernet media, demand priority directs that data is transmitted directly to the receiving network terminal.**‍**
 
-![](/blogs/how-does-modern-computer-networking-work/image-1d4082c0.jpg)
+![](/blogs/how-does-modern-computer-networking-work/image-1d4082c0.webp)
 
 ##### 4.Token Passing:
 

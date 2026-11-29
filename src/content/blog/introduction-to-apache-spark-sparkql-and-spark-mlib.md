@@ -5,7 +5,7 @@ date: "2022-01-09T08:49:17.000Z"
 updated: "2022-01-09T08:49:24.000Z"
 categories: ["Distributed","database"]
 tags: ["Architecture of Apache Spark","Architecture of Apache Spark MLib","Architecture of Apache SparkQL","features and limitations of Apache Spark","introduction to apache spark","introduction to apache spark Mlib","introduction to apache sparkQL"]
-image: "/blogs/introduction-to-apache-spark-sparkql-and-spark-mlib/apache-spark.png"
+image: "/blogs/introduction-to-apache-spark-sparkql-and-spark-mlib/apache-spark.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2022/01/09/introduction-to-apache-spark-sparkql-and-spark-mlib/"
 ---
@@ -44,9 +44,9 @@ Apache Spark is a unified computing engine and a set of libraries for parallel d
 5.  Supports interactive shells for exploratory data analysis
 6.  Spark API is extremely simple to use
 
-![](/blogs/introduction-to-apache-spark-sparkql-and-spark-mlib/image-3ec700aa.png)
+![](/blogs/introduction-to-apache-spark-sparkql-and-spark-mlib/image-3ec700aa.webp)
 
-_Credits: [https://cdn.ttgtmedia.com/rms/onlineimages/business\_analytics-hadoop\_vs\_spark-f\_mobile.png](/blogs/introduction-to-apache-spark-sparkql-and-spark-mlib/image-3ec700aa.png)_
+_Credits: [https://cdn.ttgtmedia.com/rms/onlineimages/business\_analytics-hadoop\_vs\_spark-f\_mobile.png](/blogs/introduction-to-apache-spark-sparkql-and-spark-mlib/image-3ec700aa.webp)_
 
 ### Architecture of Spark
 
@@ -55,9 +55,9 @@ Spark is accessible, intense, powerful and proficient Big Data tool for handling
 1.  Master Daemon – (Master/Driver Process)
 2.  Worker Daemon – (Slave Process)
 
-![](/blogs/introduction-to-apache-spark-sparkql-and-spark-mlib/cluster-overview.png)
+![](/blogs/introduction-to-apache-spark-sparkql-and-spark-mlib/cluster-overview.webp)
 
-_Credits:[https://spark.apache.org/docs/latest/img/cluster-overview.png](/blogs/introduction-to-apache-spark-sparkql-and-spark-mlib/cluster-overview.png)_
+_Credits:[https://spark.apache.org/docs/latest/img/cluster-overview.png](/blogs/introduction-to-apache-spark-sparkql-and-spark-mlib/cluster-overview.webp)_
 
 A spark cluster has a solitary Master and many numbers of Slaves/Workers. The driver and the agents run their individual Java procedures and users can execute them on individual machines. Below are the three methods of building Spark with Hadoop Components –
 
@@ -65,9 +65,9 @@ A spark cluster has a solitary Master and many numbers of Slaves/Workers. The dr
 2.  Hadoop Yarn – Hadoop Yarn arrangement implies, basically, Spark keeps running on Yarn with no pre-establishment or root get to required. It incorporates Spark into the Hadoop environment or the Hadoop stack. It enables different parts to keep running on the top of the stack having an explicit allocation for HDFS.
 3.  Spark in MapReduce – Spark in MapReduce is utilized to dispatch start work notwithstanding independent arrangement. With SIMR, the client can begin Spark and uses its shell with no regulatory access.
 
-![](/blogs/introduction-to-apache-spark-sparkql-and-spark-mlib/sparkhadoop.png)
+![](/blogs/introduction-to-apache-spark-sparkql-and-spark-mlib/sparkhadoop.webp)
 
-_Credits: [https://databricks.com/wp-content/uploads/2014/01/SparkHadoop.png](/blogs/introduction-to-apache-spark-sparkql-and-spark-mlib/sparkhadoop.png)_
+_Credits: [https://databricks.com/wp-content/uploads/2014/01/SparkHadoop.png](/blogs/introduction-to-apache-spark-sparkql-and-spark-mlib/sparkhadoop.webp)_
 
 **Abstractions in Spark Architecture**
 
@@ -83,9 +83,9 @@ In this architecture, all the components and layers are loosely coupled. These c
     2.  Graph – It is a combination of vertices and edges, with all the connections in a sequence
     3.  We can call it a sequence of computations, performed on data. In this graph, edge refers to transformation on top of data. while vertices refer to an RDD partition. This helps to eliminate the Hadoop mapreduce multistage execution model. It also provides efficient performance over Hadoop.
 
-![](/blogs/introduction-to-apache-spark-sparkql-and-spark-mlib/scheduling.jpg)
+![](/blogs/introduction-to-apache-spark-sparkql-and-spark-mlib/scheduling.webp)
 
-_Credits:[https://hxquangnhat.files.wordpress.com/2015/03/scheduling.jpeg](/blogs/introduction-to-apache-spark-sparkql-and-spark-mlib/scheduling.jpg)_
+_Credits:[https://hxquangnhat.files.wordpress.com/2015/03/scheduling.jpeg](/blogs/introduction-to-apache-spark-sparkql-and-spark-mlib/scheduling.webp)_
 
 **Spark Execution Flow :**
 
@@ -213,9 +213,9 @@ _Credits: [http://programmerprodigycode.wordpress.com/wp-content/uploads/2022/01
     3.  Faster than rdds
     4.  Processes all size data
 
-![](/blogs/introduction-to-apache-spark-sparkql-and-spark-mlib/spark-sql-spark-tutorial-edureka.png)
+![](/blogs/introduction-to-apache-spark-sparkql-and-spark-mlib/spark-sql-spark-tutorial-edureka.webp)
 
-_Credits: [https://www.edureka.co/blog/wp-content/uploads/2017/04/Spark-SQL-Spark-Tutorial-Edureka.png](/blogs/introduction-to-apache-spark-sparkql-and-spark-mlib/spark-sql-spark-tutorial-edureka.png)_
+_Credits: [https://www.edureka.co/blog/wp-content/uploads/2017/04/Spark-SQL-Spark-Tutorial-Edureka.png](/blogs/introduction-to-apache-spark-sparkql-and-spark-mlib/spark-sql-spark-tutorial-edureka.webp)_
 
 **SQL service is the entry point for working along structured data in spark, and is used to fetch the result from the interpreted and optimised data.**
 
@@ -238,9 +238,9 @@ It contains fast and scalable implementations of standard machine learning algor
 -   Spark MLlib’s scalability, simplicity, and language compatibility helps data scientists solve iterative data problems faster.
 -   MLlib provides ultimate performance gains (about 10 to 100 times faster than Hadoop and Apache Mahout).
 
-![](/blogs/introduction-to-apache-spark-sparkql-and-spark-mlib/ml-pipelinemodel.png)
+![](/blogs/introduction-to-apache-spark-sparkql-and-spark-mlib/ml-pipelinemodel.webp)
 
-_Credits: [https://spark.apache.org/docs/latest/img/ml-PipelineModel.png](/blogs/introduction-to-apache-spark-sparkql-and-spark-mlib/ml-pipelinemodel.png)_
+_Credits: [https://spark.apache.org/docs/latest/img/ml-PipelineModel.png](/blogs/introduction-to-apache-spark-sparkql-and-spark-mlib/ml-pipelinemodel.webp)_
 
 **Features of Spark MLlib Library**:
 

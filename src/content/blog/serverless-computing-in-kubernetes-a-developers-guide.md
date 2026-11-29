@@ -5,7 +5,7 @@ date: "2025-08-10T10:19:18.000Z"
 updated: "2025-08-10T10:54:27.000Z"
 categories: ["OpenTelemetry","containers"]
 tags: ["#CloudNative","#FunctionsAsAService","#K8s","#Kubernetes","#Microservices","#OpenFaaS","#Rancher","#Serverless","Kubernetes","cloud","technology"]
-image: "/blogs/serverless-computing-in-kubernetes-a-developers-guide/b4548f47-f2c6-413b-9bd2-f7d37b26566a.png"
+image: "/blogs/serverless-computing-in-kubernetes-a-developers-guide/b4548f47-f2c6-413b-9bd2-f7d37b26566a.webp"
 imageAlt: "Cover image for Serverless Computing in Kubernetes: A Developer's Guide"
 originalUrl: "https://programmerprodigy.code.blog/2025/08/10/serverless-computing-in-kubernetes-a-developers-guide/"
 ---
@@ -448,7 +448,7 @@ In edge computing scenarios, OpenFaaS and MQTT work together:
 
 Choosing between a traditional cloud native app and a serverless approach with OpenFaaS is not not an “either-or” choice. The most effective cloud-native solutions often combine both to balance their strengths.
 
-![How to choose balance between Containers and OpenFaaS](/blogs/serverless-computing-in-kubernetes-a-developers-guide/image-1.png)
+![How to choose balance between Containers and OpenFaaS](/blogs/serverless-computing-in-kubernetes-a-developers-guide/image-1.webp)
 
 In a coffee shop app, containerized workloads in Kubernetes work well for services that must always be available.
 

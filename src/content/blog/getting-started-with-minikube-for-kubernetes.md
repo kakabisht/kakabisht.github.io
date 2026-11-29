@@ -5,7 +5,7 @@ date: "2025-05-06T07:45:59.000Z"
 updated: "2025-05-14T06:07:31.000Z"
 categories: ["containers"]
 tags: ["Docker","Kubernetes","cloud","devops","k8s"]
-image: "/blogs/getting-started-with-minikube-for-kubernetes/0-qveszghkuqu0ilq6-1.jpg"
+image: "/blogs/getting-started-with-minikube-for-kubernetes/0-qveszghkuqu0ilq6-1.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2025/05/06/getting-started-with-minikube-for-kubernetes/"
 ---
@@ -166,7 +166,7 @@ You’ll use the nginx container image from Docker Hub.
 3.  Launch the Dashboard :Start the web-based Kubernetes Dashboard:
     -   `minikube dashboard`
 
-![Deploying an Application - Accessing the Dashboard](/blogs/getting-started-with-minikube-for-kubernetes/image-9d0b49d2.png)
+![Deploying an Application - Accessing the Dashboard](/blogs/getting-started-with-minikube-for-kubernetes/image-9d0b49d2.webp)
 
 This command opens the dashboard in your default browser. By default, it connects to the default namespace, where all operations occur unless you change the context.
 
@@ -192,7 +192,7 @@ The deployment creates:
 
 **Note:** Resource names are unique and may vary in your cluster. The naming pattern follows Kubernetes conventions.
 
-![Deploy a Containerized Application - Interface](/blogs/getting-started-with-minikube-for-kubernetes/image-dded618e.png)
+![Deploy a Containerized Application - Interface](/blogs/getting-started-with-minikube-for-kubernetes/image-dded618e.webp)
 
 Use the left navigation panel to explore the Deployment, ReplicaSet, and Pod resources.
 
@@ -205,7 +205,7 @@ You can:
 
 Once we create the **web-dash** Deployment, we can use the resource navigation panel from the left side of the Dashboard to display details of Deployments, ReplicaSets, and Pods in the **default** Namespace. 
 
-![Dashboard displaying Deployments, Pods, and ReplicaSets](/blogs/getting-started-with-minikube-for-kubernetes/image-dc3e72cf.png)
+![Dashboard displaying Deployments, Pods, and ReplicaSets](/blogs/getting-started-with-minikube-for-kubernetes/image-dc3e72cf.webp)
 
 ### Access the Application
 
@@ -218,7 +218,7 @@ In your browser, go to [http://192.168.99.100:<NodePort&gt](http://192.168.99.10
 
 Minikube opens the application in your browser. You should see the default NGINX welcome page.
 
-![Accessing the Application In the Browser over the NodePort](/blogs/getting-started-with-minikube-for-kubernetes/image-748806da.png)
+![Accessing the Application In the Browser over the NodePort](/blogs/getting-started-with-minikube-for-kubernetes/image-748806da.webp)
 
 We can see the _Nginx_ welcome page, displayed by the **webserver** application running inside the Pods created. Our requests could be served by either one of the three endpoints logically grouped by the Service since the Service acts as a Load Balancer in front of its endpoints.
 
@@ -230,7 +230,7 @@ Minikube includes the NGINX Ingress Controller as a built-in add-on. To enable i
 minikube addons enable ingress
 ```
 
-![](/blogs/getting-started-with-minikube-for-kubernetes/ingress.png)
+![](/blogs/getting-started-with-minikube-for-kubernetes/ingress.webp)
 
 ### Apply an Ingress manifest:
 

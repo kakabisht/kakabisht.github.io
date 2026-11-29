@@ -5,7 +5,7 @@ date: "2020-05-31T16:50:42.000Z"
 updated: "2020-06-11T04:06:01.000Z"
 categories: ["AWS","General","Tech trends"]
 tags: ["AWS","Amazon web services","cloud native","fundamentals","fundamentals of aws"]
-image: "/blogs/aws-fundamentals-awscloud/aws-cloud-native.jpg"
+image: "/blogs/aws-fundamentals-awscloud/aws-cloud-native.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2020/05/31/aws-fundamentals-awscloud/"
 ---
@@ -132,23 +132,23 @@ In EC2 way :
 
 1.  Select the underlying hardware for EC2
 
-![](/blogs/aws-fundamentals-awscloud/image-60.png)
+![](/blogs/aws-fundamentals-awscloud/image-60.webp)
 
 2.Select an AMI
 
-![](/blogs/aws-fundamentals-awscloud/image-61.png)
+![](/blogs/aws-fundamentals-awscloud/image-61.webp)
 
 3\. Running the file present
 
-![](/blogs/aws-fundamentals-awscloud/image-62.png)
+![](/blogs/aws-fundamentals-awscloud/image-62.webp)
 
 4.Storage option
 
-![](/blogs/aws-fundamentals-awscloud/image-63.png)
+![](/blogs/aws-fundamentals-awscloud/image-63.webp)
 
 5.Encryption option
 
-![](/blogs/aws-fundamentals-awscloud/image-64.png)
+![](/blogs/aws-fundamentals-awscloud/image-64.webp)
 
 Details on the features and cost of Amazon EC2 are available at: [https://aws.amazon.com/ec2/](https://aws.amazon.com/ec2/)
 
@@ -181,11 +181,11 @@ The subnet is a subset of the IP ranges for the VPC itself, and we’re going to
 
 1.select a VPC configuration
 
-![](/blogs/aws-fundamentals-awscloud/image-65.png)
+![](/blogs/aws-fundamentals-awscloud/image-65.webp)
 
 2.decide the two above specified conditions
 
-![](/blogs/aws-fundamentals-awscloud/image-66.png)
+![](/blogs/aws-fundamentals-awscloud/image-66.webp)
 
 ##### CIDR Notation ?
 
@@ -199,7 +199,7 @@ In each Region, AWS will provision a default VPC. This VPC has a /16 IPv4 CIDR a
 
 But a database does not go, shouldn’t go, in the same public access subnet where web servers are, because I never want anyone from the outside to access a database directly. So, we’re going to make another subnet inside my VPC. But this subnet will not have access to the IGW. So this subnet is what we call a private subnet. You create a subnet, but you don’t assign IGW access to it .
 
-![](/blogs/aws-fundamentals-awscloud/image-67.png)
+![](/blogs/aws-fundamentals-awscloud/image-67.webp)
 
 Our application will be able to connect to the database because they live inside the same VPC. But nobody from the outside will be able to connect directly to that database.
 
@@ -215,7 +215,7 @@ But do you really want your customers to have to choose which EC2 instance they 
 
 To launch an ELB and associate that ELB with both of the EC2 instances, so that it doesn’t matter which one gets the traffic. They’re both going to get an even amount of traffic distributed automatically by the elastic load balancer.
 
-![](/blogs/aws-fundamentals-awscloud/image-72.png)
+![](/blogs/aws-fundamentals-awscloud/image-72.webp)
 
 We’ve got all the pieces you need to run a successful web application. You’ve got your VPC, the virtual private cloud. That is going to isolate your traffic from anyone else inside AWS. You’ve got traffic coming in from the public IGW that is going to go through the elastic load balancer and be distributed to either one of the EC2 instances. The instances are going to all talk to the database. The master database has a standby database in the event that something goes wrong. Well, the only thing that we haven’t talked about is what if you want to communicate to your objects, but you don’t want to go to it over the public internet?
 
@@ -264,7 +264,7 @@ To get started with S3, there’s a few key concepts that you need to understand
 
 Full details on Amazon S3 can be found here: [https://aws.amazon.com/s3](https://aws.amazon.com/s3).
 
-![](/blogs/aws-fundamentals-awscloud/image-73.png)
+![](/blogs/aws-fundamentals-awscloud/image-73.webp)
 
 #### 3.Amazon Elastic File System :
 
@@ -282,19 +282,19 @@ Current details on Amazon EFS can be found at: [https://aws.amazon.com/efs/](htt
 
 I would be responsible for everything from power and heating and cooling, racking and stacking the servers, maintaining the servers, so on, all the way up to the application itself.
 
-![](/blogs/aws-fundamentals-awscloud/image-74.png)
+![](/blogs/aws-fundamentals-awscloud/image-74.webp)
 
 #### In EC2 way :
 
 A large section of what you would have to do on-premises, you don’t have to worry about in AWS. You don’t have to worry about provisioning the hardware as far as racking and stacking it, maintaining the server. Even installing the operating system is taken care of by simply running your system on EC2.
 
-![](/blogs/aws-fundamentals-awscloud/image-75.png)
+![](/blogs/aws-fundamentals-awscloud/image-75.webp)
 
 #### Amazon Relational Database service (RDS) :
 
 AWS takes care of all of the rest of the heavy lifting that otherwise your DBA would be in charge of. So no longer does she have to worry about managing the high availability, or managing backups, or taking care of scaling. But all of these pieces now get taken care of because of the Relational Database Service. And the only thing that your DBA needs to worry about is taking care of the application itself.
 
-![](/blogs/aws-fundamentals-awscloud/image-76.png)
+![](/blogs/aws-fundamentals-awscloud/image-76.webp)
 
 AWS has no access to the data. But all of the rest of the undifferentiated heavy lifting that goes into databases, AWS takes care of. Is RDS the perfect solution for everyone? You certainly may be in a case where you’re using a legacy database. Say you’re still running a Sybase shop, you’ll still run that on EC2. But as you look for ways to eliminate tasks from your team and let them focus on what they really prepare to do, RDS can certainly get rid of large portions that they don’t have to worry about anymore.
 

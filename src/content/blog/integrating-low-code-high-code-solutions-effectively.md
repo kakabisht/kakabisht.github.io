@@ -4,7 +4,7 @@ description: "Low-code and high-code solutions bring together the best of rapid 
 date: "2024-11-08T17:43:01.000Z"
 categories: ["AWS","low-code"]
 tags: ["APIGateway","HighCode","Infrastructure","LowCode","Microservices","UnifiedObservability","architecture","cloud","software-development","technology"]
-image: "/blogs/integrating-low-code-high-code-solutions-effectively/image4-1-2.png"
+image: "/blogs/integrating-low-code-high-code-solutions-effectively/image4-1-2.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2024/11/08/integrating-low-code-high-code-solutions-effectively/"
 ---
@@ -40,7 +40,7 @@ For example, consider an employee onboarding app that collects employee details,
 -   **Low-Code Approach**: Use drag-and-drop components for the UI, integrate APIs, automate task generation, and set up notifications.
 -   **High-Code Approach**: Manually code the UI, APIs, and business logic in Java or Python for full customization.
 
-![](/blogs/integrating-low-code-high-code-solutions-effectively/image4-1.png)
+![](/blogs/integrating-low-code-high-code-solutions-effectively/image4-1.webp)
 
 Benefits of Low-Code for Front-End Components:
 
@@ -68,7 +68,7 @@ In the earlier example about employee onboarding, the low code for the UI and th
 -   **Low-code**: Manages front-end tasks, onboarding workflows, and notifications.
 -   **High-code**: Handles backend processing, complex integrations, analyzing data to track metrics and generating documents.
 
-![](/blogs/integrating-low-code-high-code-solutions-effectively/image1.png)
+![](/blogs/integrating-low-code-high-code-solutions-effectively/image1.webp)
 
 This approach lets non-technical users manage the onboarding workflow while developers focus on implementing secure and efficient backend operations.
 
@@ -87,7 +87,7 @@ The benefits of architecting an Infrastructure with Low-Code and High-Code Solut
 -   **Scalability**: By separating low-code and high-code tasks, each component can be scaled based on specific usage requirements, optimizing resource allocation.
 -   **Efficient Collaboration**: Developers and non-developers can collaborate efficiently, with each team focusing on the parts that best align with their expertise.
 
-![](/blogs/integrating-low-code-high-code-solutions-effectively/image3.png)
+![](/blogs/integrating-low-code-high-code-solutions-effectively/image3.webp)
 
 For example, in the employee onboarding app. You add an extra component:
 
@@ -114,7 +114,7 @@ Unified logging and tracing across both approaches lets you:
 
 Use SigNoz’s UI to view real-time logs and traces across low- and high-code components. A unified dashboard allows you to correlate data from different sources, providing comprehensive insights and aiding in root-cause analysis.
 
-![](/blogs/integrating-low-code-high-code-solutions-effectively/image2.png)
+![](/blogs/integrating-low-code-high-code-solutions-effectively/image2.webp)
 
 Consider an employee onboarding app, and you need to add another layer to your infrastructure. An observability layer to:  
 

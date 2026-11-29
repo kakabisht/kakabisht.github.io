@@ -5,7 +5,7 @@ date: "2026-02-26T08:42:38.000Z"
 updated: "2026-02-26T08:46:19.000Z"
 categories: ["OpenTelemetry"]
 tags: ["CloudNative","Monitoring","Observability","OpenTelemetry","Prometheus"]
-image: "/blogs/collect-prometheus-native-histograms-and-export-them-to-otlp-backends/image-12-2.png"
+image: "/blogs/collect-prometheus-native-histograms-and-export-them-to-otlp-backends/image-12-2.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2026/02/26/collect-prometheus-native-histograms-and-export-them-to-otlp-backends/"
 ---
@@ -25,7 +25,7 @@ This guide shows how to solve this problem using a single pipeline. You will:
 3.  Convert it into the OpenTelemetry metric model.
 4.  Export it to an OTLP-only backend without modifying application instrumentation.
 
-![Visual diagram of exporting Prometheus Native Histograms to OTLP Backends](/blogs/collect-prometheus-native-histograms-and-export-them-to-otlp-backends/image-9.png)
+![Visual diagram of exporting Prometheus Native Histograms to OTLP Backends](/blogs/collect-prometheus-native-histograms-and-export-them-to-otlp-backends/image-9.webp)
 
 The example used throughout this guide is a **checkout service** that exposes request latency metrics. 
 
@@ -63,7 +63,7 @@ The pipeline includes three stages:
 
 The Collector performs a data model conversion. It does not aggregate data or recompute histogram values. Bucket boundaries, counts, sum, and count remain unchanged.
 
-![Visual diagram of architecture overview](/blogs/collect-prometheus-native-histograms-and-export-them-to-otlp-backends/image-8.png)
+![Visual diagram of architecture overview](/blogs/collect-prometheus-native-histograms-and-export-them-to-otlp-backends/image-8.webp)
 
 ## Collect Metrics in Dynamic Environments
 
@@ -76,11 +76,11 @@ This separation allows infrastructure to change without updating monitoring conf
 
 The checkout-service exposes: `http://checkout:8080/metrics`
 
-![Screenshot of exposed service](/blogs/collect-prometheus-native-histograms-and-export-them-to-otlp-backends/image-11.png)
+![Screenshot of exposed service](/blogs/collect-prometheus-native-histograms-and-export-them-to-otlp-backends/image-11.webp)
 
 **Note**: In static configurations, scrape targets are defined explicitly.  This approach works in stable environments but fails in containerized systems where IP addresses change frequently. Hence, Dynamic environments require automated service and target discovery.
 
-![Visual diagram of service discovery with Native Histograms.](/blogs/collect-prometheus-native-histograms-and-export-them-to-otlp-backends/image-10.png)
+![Visual diagram of service discovery with Native Histograms.](/blogs/collect-prometheus-native-histograms-and-export-them-to-otlp-backends/image-10.webp)
 
 ## Scrape Prometheus Metrics with the OpenTelemetry Collector
 
@@ -102,13 +102,13 @@ This configuration instructs the Collector to scrape the checkout service every 
 2.  If the target supports Protobuf exposition, it returns native histograms.
 3.  The receiver ingests the response as structured histogram samples instead of multiple `_bucket` time series.
 
-![A visual diagram of each scrape](/blogs/collect-prometheus-native-histograms-and-export-them-to-otlp-backends/image-12.png)
+![A visual diagram of each scrape](/blogs/collect-prometheus-native-histograms-and-export-them-to-otlp-backends/image-12.webp)
 
 ## Transform Prometheus Histograms into OTLP Metrics
 
 Transformation occurs immediately after collection. The OpenTelemetry Collector converts the Prometheus histogram into an OpenTelemetry exponential histogram. The checkout service only exposes metrics. Parsing and conversion occur entirely inside the Collector.
 
-![Visual diagram of transforming Prometheus into OTLP metrics](/blogs/collect-prometheus-native-histograms-and-export-them-to-otlp-backends/image-6.png)
+![Visual diagram of transforming Prometheus into OTLP metrics](/blogs/collect-prometheus-native-histograms-and-export-them-to-otlp-backends/image-6.webp)
 
 ### Step 1: Parse Prometheus native histograms
 
@@ -237,7 +237,7 @@ Validation should confirm that:
 
 Use the following checklist to validate the pipeline end to end.
 
-![Visual diagram to validate and troubleshoot](/blogs/collect-prometheus-native-histograms-and-export-them-to-otlp-backends/image-7.png)
+![Visual diagram to validate and troubleshoot](/blogs/collect-prometheus-native-histograms-and-export-them-to-otlp-backends/image-7.webp)
 
 #### Step 1. Source validation 
 

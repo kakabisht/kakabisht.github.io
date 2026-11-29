@@ -5,7 +5,7 @@ date: "2020-09-11T12:01:40.000Z"
 updated: "2020-09-12T04:38:24.000Z"
 categories: ["General","Tech trends"]
 tags: ["NumPy","Pandas","data analysis","matplotlib","python"]
-image: "/blogs/basics-of-numpy-and-pandas/data-analysis.png"
+image: "/blogs/basics-of-numpy-and-pandas/data-analysis.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2020/09/11/basics-of-numpy-and-pandas/"
 ---
@@ -38,7 +38,7 @@ jupyter notebook
 
 A few thing to help with your python knowledge:
 
-![](/blogs/basics-of-numpy-and-pandas/0cad0-iu.jpg)
+![](/blogs/basics-of-numpy-and-pandas/0cad0-iu.webp)
 
 **What is a module?**
 
@@ -74,7 +74,7 @@ We use Arrays and Vectors majorly in these packages, cause manipulating a list d
 
 we can have 1 D, 2 D and 3 D array. But for simplicity, let’s take 1D.
 
-![](/blogs/basics-of-numpy-and-pandas/image-1e253622.png)
+![](/blogs/basics-of-numpy-and-pandas/image-1e253622.webp)
 
 **1\. How to create a NumPy array :**
 
@@ -95,7 +95,7 @@ print('Strides used {}' .format(one.strides))
 print('Data of array {}' .format(one.data))
 ```
 
-![](/blogs/basics-of-numpy-and-pandas/image-4.png)
+![](/blogs/basics-of-numpy-and-pandas/image-4.webp)
 
 **2.Converting a list into a NumPy array:**
 
@@ -156,7 +156,7 @@ print(baseball_total_np.shape)
 print(baseball_total_np[0][2],baseball_total_np[1][2])
 ```
 
-![](/blogs/basics-of-numpy-and-pandas/image-6.png)
+![](/blogs/basics-of-numpy-and-pandas/image-6.webp)
 
 **To transpose an array you need to just use array.T method or you could use np.swapaxes ( array, axis1, axis2)**
 
@@ -174,7 +174,7 @@ print("\n")
 print(a_t.shape)
 ```
 
-![](/blogs/basics-of-numpy-and-pandas/image-7.png)
+![](/blogs/basics-of-numpy-and-pandas/image-7.webp)
 
 **5\. Perform basic operations on the array:**
 
@@ -246,7 +246,7 @@ print("After changing the ravelled array looking at original array")
 print(arr)
 ```
 
-![](/blogs/basics-of-numpy-and-pandas/image-8.png)
+![](/blogs/basics-of-numpy-and-pandas/image-8.webp)
 
 **2.Flatten () Function :**
 
@@ -269,7 +269,7 @@ print(arr)
 print("\n")
 ```
 
-![](/blogs/basics-of-numpy-and-pandas/image-9.png)
+![](/blogs/basics-of-numpy-and-pandas/image-9.webp)
 
 We can also concatenate or split an array or even create universal functions
 
@@ -317,7 +317,7 @@ s2 = pd.Series(d)
 print(s2)
 ```
 
-![](/blogs/basics-of-numpy-and-pandas/image-10.png)
+![](/blogs/basics-of-numpy-and-pandas/image-10.webp)
 
 **2.DataFrame Data Structure**
 
@@ -452,7 +452,7 @@ df5.to_excel('Data/new.xlsx', sheet_name='a')
 
 Matplotlib is one of the most popular Python packages used for data visualization. It is a cross-platform library for making 2D plots from data in arrays.
 
-![](/blogs/basics-of-numpy-and-pandas/7d32d-iu.png)
+![](/blogs/basics-of-numpy-and-pandas/7d32d-iu.webp)
 
 **1.Plotting a basic function**
 
@@ -467,7 +467,7 @@ plt.plot([1,2,3,4],[5,6,7,8])
 plt.show()
 ```
 
-![](/blogs/basics-of-numpy-and-pandas/image-12.png)
+![](/blogs/basics-of-numpy-and-pandas/image-12.webp)
 
 **2.Plotting Quantities**
 
@@ -492,7 +492,7 @@ plt.ylabel("Squares of the numbers")
 plt.show()
 ```
 
-![](/blogs/basics-of-numpy-and-pandas/image-13.png)
+![](/blogs/basics-of-numpy-and-pandas/image-13.webp)
 
 **3 Different Graphs**
 
@@ -519,7 +519,7 @@ plt.ylabel("Average marks")
 plt.show()
 ```
 
-![](/blogs/basics-of-numpy-and-pandas/image-14.png)
+![](/blogs/basics-of-numpy-and-pandas/image-14.webp)
 
 2.Histograms
 
@@ -547,7 +547,7 @@ plt.title('Histogram')
 plt.show()
 ```
 
-![](/blogs/basics-of-numpy-and-pandas/image-15.png)
+![](/blogs/basics-of-numpy-and-pandas/image-15.webp)
 
 3.Pie chart
 
@@ -571,7 +571,7 @@ plt.title("Polulation of megacities of India")
 plt.show()
 ```
 
-![](/blogs/basics-of-numpy-and-pandas/image-16.png)
+![](/blogs/basics-of-numpy-and-pandas/image-16.webp)
 
 4.Box Plot
 
@@ -582,6 +582,6 @@ plt.boxplot(i)
 plt.show()
 ```
 
-![](/blogs/basics-of-numpy-and-pandas/image-17.png)
+![](/blogs/basics-of-numpy-and-pandas/image-17.webp)
 
 GitHub Repository for the following blog: [https://github.com/kakabisht/data\_analysis\_workshop](https://github.com/kakabisht/data_analysis_workshop)

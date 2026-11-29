@@ -34,6 +34,7 @@ Before pushing a change, run at least `npm test`, `npm run lint`, `npm run check
 | [`tests/wordpress-import.test.ts`](tests/wordpress-import.test.ts) | 16       | converting WordPress posts to Markdown: images, links, code, tables, front matter             |
 | [`tests/wordpress.test.ts`](tests/wordpress.test.ts)               | 10       | the WordPress REST client and post normalisation, which the importer uses                     |
 | [`tests/docsbot.test.ts`](tests/docsbot.test.ts)                   | 16       | turning the Docs-toolkit `docs/` folder into `/docsbot` pages, the sync, and the docs sidebar |
+| [`tests/images.test.ts`](tests/images.test.ts)                     | 7        | width, height, lazy loading and phone-sized copies for Markdown images                        |
 | [`scripts/validate-blog-build.ts`](scripts/validate-blog-build.ts) | 1 script | the built blog matches `src/content/blog/`                                                    |
 
 Vitest picks up files matching `tests/**/*.test.ts` (see [`vitest.config.ts`](vitest.config.ts)).
@@ -171,6 +172,24 @@ The tests use a fixed set of published pages: `README.md`, `getting-started.md`,
 | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | drops missing pages and lists unlisted ones under More | Sidebar entries for pages that don't exist are dropped, along with sections left empty. Synced pages missing from the sidebar list are added under **More**, so a new docs page is never unreachable. |
 | highlights Projects in the header on docsbot pages     | `/docsbot/` and its subpages highlight **Projects** in the header. `/projects` still does, and a lookalike path such as `/docsbotx` does not.                                                         |
+
+## Image tests
+
+File: [`tests/images.test.ts`](tests/images.test.ts)
+
+Code under test: [`src/lib/image-attributes.ts`](src/lib/image-attributes.ts), the Markdown
+plugin that adds attributes to images, and the sizes file that
+[`scripts/optimize-images.ts`](scripts/optimize-images.ts) writes.
+
+| Test                                                                    | Verifies                                                                                                                                                                         |
+| ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| loads the first image straight away and the rest lazily                 | The first image on a page has no `loading` attribute, because it may be the largest thing on screen. Later images get `loading="lazy"`, and every image gets `decoding="async"`. |
+| adds width and height from the sizes file                               | Images listed in `src/data/image-sizes.json` get their width and height, so the page doesn't jump as they load.                                                                  |
+| offers the 740px copy to phones when there is one                       | A wide WebP image with a 740px copy gets a `srcset` and `sizes`, so phones download the smaller file.                                                                            |
+| adds no srcset without a copy, for narrow images, or for non-WebP files | No `srcset` points at a file that doesn't exist.                                                                                                                                 |
+| only lazy-loads images it has no size for, such as remote ones          | Images missing from the sizes file still render, with lazy loading and no invented size.                                                                                         |
+| names the phone copy after the image                                    | `name.webp` → `name-740.webp`, matching what the optimiser writes.                                                                                                               |
+| has a size for every blog image referenced in a post                    | Every local image in `src/content/blog/` (SVGs aside) is in the sizes file. If this fails, run `npm run optimize:images`.                                                        |
 
 ## Build checks
 

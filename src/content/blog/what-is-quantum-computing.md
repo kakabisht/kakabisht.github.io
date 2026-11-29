@@ -5,7 +5,7 @@ date: "2021-04-14T09:36:43.000Z"
 updated: "2021-04-14T09:36:48.000Z"
 categories: ["General"]
 tags: ["Applications of quantum computers","Quantum mechanis for quantum computers","Qubit Circuits","Qubit gates","Qubits","Qubits vs bits","basics of quantum computering"]
-image: "/blogs/what-is-quantum-computing/r0vbyhbbfh451.png"
+image: "/blogs/what-is-quantum-computing/r0vbyhbbfh451.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2021/04/14/what-is-quantum-computing/"
 ---
@@ -41,9 +41,9 @@ _Credits: [https://qt.eu/app/uploads/2018/11/entanglement.png](https://qt.eu/app
 
 **Thanks to superposition and entanglement, a quantum computer can process a vast number of calculations simultaneously.** A classical computer works with ones and zeros, a quantum computer will have the advantage of using ones, zeros and “super-positions” of ones and zeros. Certain difficult tasks that have long been thought impossible for classical computers will be achieved quickly and efficiently by a quantum computer.
 
-![](/blogs/what-is-quantum-computing/bit-vs-qubit-states-2.jpg)
+![](/blogs/what-is-quantum-computing/bit-vs-qubit-states-2.webp)
 
-_Credits: [https://q-edu-lab.com/wp-content/uploads/2019/09/Bit-vs-qubit-states-2.jpg](/blogs/what-is-quantum-computing/bit-vs-qubit-states-2.jpg)_
+_Credits: [https://q-edu-lab.com/wp-content/uploads/2019/09/Bit-vs-qubit-states-2.jpg](/blogs/what-is-quantum-computing/bit-vs-qubit-states-2.webp)_
 
 **_A few Quantum terminologies to know,_**
 
@@ -65,9 +65,9 @@ Coherence also lies at the heart of quantum computing, in which a qubit is in a 
 
 But despite their efforts, noise still causes lots of errors to creep into calculations. Smart quantum algorithms can compensate for some of these, and adding more qubits also helps.
 
-![](/blogs/what-is-quantum-computing/drawing-50-1.png)
+![](/blogs/what-is-quantum-computing/drawing-50-1.webp)
 
-_Credits: [https://hastyreader.com/wp-content/uploads/2017/02/drawing-50.1.png](/blogs/what-is-quantum-computing/drawing-50-1.png)_
+_Credits: [https://hastyreader.com/wp-content/uploads/2017/02/drawing-50.1.png](/blogs/what-is-quantum-computing/drawing-50-1.webp)_
 
 #### Q.How does a Quantum Computer work?
 
@@ -75,7 +75,7 @@ Quantum computers perform calculations based on the probability of an object’s
 
 Rather than having a clear position, unmeasured quantum states occur in a mixed ‘superposition’, not unlike a coin spinning through the air before it lands in your hand.
 
-![](/blogs/what-is-quantum-computing/16459-quantumcoinflipping.jpg)
+![](/blogs/what-is-quantum-computing/16459-quantumcoinflipping.webp)
 
 _Credits: [http://programmerprodigycode.wordpress.com/wp-content/uploads/2021/04/16459-quantumcoinflipping.jpg](http://programmerprodigycode.wordpress.com/wp-content/uploads/2021/04/16459-quantumcoinflipping.jpg)_
 
@@ -99,9 +99,9 @@ We need qubits that behave the way we want them to. These qubits could be made o
 
 **One method to create a qubit uses superconductivity to create and maintain a quantum state. To work with these superconducting qubits for extended periods of time, they must be kept very cold**. Any heat in the system can introduce error, which is why quantum computers operate at temperatures close to absolute zero, colder than the vacuum of space.
 
-![](/blogs/what-is-quantum-computing/9gpgj.jpg)
+![](/blogs/what-is-quantum-computing/9gpgj.webp)
 
-_Credits: [https://i.stack.imgur.com/9GPgj.jpg](/blogs/what-is-quantum-computing/9gpgj.jpg)_
+_Credits: [https://i.stack.imgur.com/9GPgj.jpg](/blogs/what-is-quantum-computing/9gpgj.webp)_
 
 #### Q. What do you mean by Qubit Gates?
 
@@ -121,13 +121,13 @@ The X, Y,and Z operators get their names from the fact that they reflect state v
 
 Its first argument is called the control and its second is called the target, controlled, or data qubit. It is a simple example of conditional quantum computation. If the gate requires the control qubit to be in the |1〉 state, this is denoted by a filled-in circle on the control qubit’s wire. If the condition is set on the control qubit being in the |0> state instead.
 
-![](/blogs/what-is-quantum-computing/image-2.png)
+![](/blogs/what-is-quantum-computing/image-2.webp)
 
 _Credits: [https://techcommunity.microsoft.com/t5/educator-developer-blog/quantum-gates-and-circuits-the-crash-course/ba-p/380463](https://techcommunity.microsoft.com/t5/educator-developer-blog/quantum-gates-and-circuits-the-crash-course/ba-p/380463)_
 
 Another useful gate is the three-input/output Tofoli gate or controlled-controlled-NOT. It negates the third qubit if and only if the first two qubits are both 1
 
-![](/blogs/what-is-quantum-computing/image-3.png)
+![](/blogs/what-is-quantum-computing/image-3.webp)
 
 _Credits: [https://techcommunity.microsoft.com/t5/educator-developer-blog/quantum-gates-and-circuits-the-crash-course/ba-p/380463](https://techcommunity.microsoft.com/t5/educator-developer-blog/quantum-gates-and-circuits-the-crash-course/ba-p/380463)_
 

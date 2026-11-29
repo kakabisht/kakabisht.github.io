@@ -5,12 +5,12 @@ date: "2020-04-04T08:20:04.000Z"
 updated: "2020-05-26T12:35:09.000Z"
 categories: ["blockchain","c++"]
 tags: ["block chain","blockchain concepts","blockchaininc++","c++"]
-image: "/blogs/blockchain-in-c/1ccm-v2lmlwmhibkqu705qg.png"
+image: "/blogs/blockchain-in-c/1ccm-v2lmlwmhibkqu705qg.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2020/04/04/blockchain-in-c/"
 ---
 
-![What is Blockchain technology and future world of web 3.0](/blogs/blockchain-in-c/aedca-144ydlpo-izkus-9w1qf-oq.gif)
+![What is Blockchain technology and future world of web 3.0](/blogs/blockchain-in-c/aedca-144ydlpo-izkus-9w1qf-oq.webp)
 
 I recommend you to read the previous blog regarding the basics of Blockchain to understand this blog completely .
 
@@ -314,8 +314,8 @@ void Blockchain::Correctblock(Blockchain l1, Blockchain l2)
 
 This is all i have been able to Understand from this topic , hopefully it was useful.
 
-![](/blogs/blockchain-in-c/image.png)
+![](/blogs/blockchain-in-c/image.webp)
 
-![](/blogs/blockchain-in-c/image-1.png)
+![](/blogs/blockchain-in-c/image-1.webp)
 
 GitHub : [https://github.com/kakabisht/Blockchain-implementation-without-networkingpart](https://github.com/kakabisht/Blockchain-implementation-without-networkingpart)

@@ -5,7 +5,7 @@ date: "2022-01-08T07:46:49.000Z"
 updated: "2022-01-10T10:56:28.000Z"
 categories: ["database"]
 tags: ["Architecture of Hive","Features of Hive","Indexes in Hive","Introduction to Apache Hive","Introduction to Hive","Joins in Hive","Limitations of Hive","Map joins in hive","Views in hive"]
-image: "/blogs/hive-sql-layer-above-hadoop/hive.png"
+image: "/blogs/hive-sql-layer-above-hadoop/hive.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2022/01/08/hive-sql-layer-above-hadoop/"
 ---
@@ -43,9 +43,9 @@ C. Buckets: data in each partition divided into buckets based on a hash function
 
 1.  H(column) mod numBuckets = bucket number
 
-![](/blogs/hive-sql-layer-above-hadoop/hive-introduction-sllides-page-018-min.jpg)
+![](/blogs/hive-sql-layer-above-hadoop/hive-introduction-sllides-page-018-min.webp)
 
-_Credits: [https://s3.amazonaws.com/files.dezyre.com/hadoop\_page1.0/slides/hive/hive\_intro/Hive\_Introduction\_Sllides-page-018-min.jpg](/blogs/hive-sql-layer-above-hadoop/hive-introduction-sllides-page-018-min.jpg)_
+_Credits: [https://s3.amazonaws.com/files.dezyre.com/hadoop\_page1.0/slides/hive/hive\_intro/Hive\_Introduction\_Sllides-page-018-min.jpg](/blogs/hive-sql-layer-above-hadoop/hive-introduction-sllides-page-018-min.webp)_
 
 ### _Major Hive Architecture Components:_
 
@@ -64,9 +64,9 @@ E. Executor: The main task of the executor is to interact with Hadoop job tracke
 1.  Thrift server is used by other clients to interact with the Hive engine.
 2.  The user interface and the command-line interface helps to submit the queries as well as process monitoring and instructions so that external users can interact with the hive.
 
-![](/blogs/hive-sql-layer-above-hadoop/hivearchitecture.jpg)
+![](/blogs/hive-sql-layer-above-hadoop/hivearchitecture.webp)
 
-_Credits: [https://techieshouts.com/wp-content/uploads/2019/08/HiveArchitecture.jpg](/blogs/hive-sql-layer-above-hadoop/hivearchitecture.jpg)_
+_Credits: [https://techieshouts.com/wp-content/uploads/2019/08/HiveArchitecture.jpg](/blogs/hive-sql-layer-above-hadoop/hivearchitecture.webp)_
 
 ### Different Modes of Hive
 
@@ -86,9 +86,9 @@ B. Map reduce mode: If Hadoop is having multiple data nodes and data is distribu
 2.  This next goes through the shuffle stage where they are sorted and combined.
 3.  The reducer takes this sorted value and completes the join job. The reducer’s job during reduce stage is to take this sorted result as input and complete the task of join.
 
-![](/blogs/hive-sql-layer-above-hadoop/fmt-dacsgbcan-seaobgiwjupqkaaae.jpg)
+![](/blogs/hive-sql-layer-above-hadoop/fmt-dacsgbcan-seaobgiwjupqkaaae.webp)
 
-_Credits: [https://engineering.fb.com/wp-content/uploads/2010/12/FmT\_DACSGBCan-sEAObgiwJuPQkAAAE.jpg](/blogs/hive-sql-layer-above-hadoop/fmt-dacsgbcan-seaobgiwjupqkaaae.jpg)_
+_Credits: [https://engineering.fb.com/wp-content/uploads/2010/12/FmT\_DACSGBCan-sEAObgiwJuPQkAAAE.jpg](/blogs/hive-sql-layer-above-hadoop/fmt-dacsgbcan-seaobgiwjupqkaaae.webp)_
 
 ### Map Join Hive
 
@@ -124,9 +124,9 @@ One of the major reasons for using it is to reduce the complexity of a query. Th
 
 Views are also widely used to filter or restrict data from a table based on the value of one or more columns. The use case of restricted data is when we don’t want the end-user to see all the base table information.
 
-![](/blogs/hive-sql-layer-above-hadoop/hive-view.png)
+![](/blogs/hive-sql-layer-above-hadoop/hive-view.webp)
 
-_Credits: [https://www.wikitechy.com/tutorials/hive/img/hive-images/hive-view.png](/blogs/hive-sql-layer-above-hadoop/hive-view.png)_
+_Credits: [https://www.wikitechy.com/tutorials/hive/img/hive-images/hive-view.png](/blogs/hive-sql-layer-above-hadoop/hive-view.webp)_
 
 ### Hive Indexes:
 
@@ -141,9 +141,9 @@ First, the index of the column is checked and then the operation is performed on
 1.  Bitmap Indexing: This is used with columns having a few distinct values. It is known to store both the indexed column’s value and the list of rows as a bitmap.
 2.  Compact Indexing: This type of indexing is known to store the column value and storage blockid.
 
-![](/blogs/hive-sql-layer-above-hadoop/images.jpg)
+![](/blogs/hive-sql-layer-above-hadoop/images.webp)
 
-_Credits: [https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKjD\_Ira4s1HwdoTb4XGysquEoAk\_CaUdNmDQX8mlP6Wq3YVkA3RyNiQNI37Fi3XXWYHg&usqp=CAU](/blogs/hive-sql-layer-above-hadoop/images.jpg)_
+_Credits: [https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKjD\_Ira4s1HwdoTb4XGysquEoAk\_CaUdNmDQX8mlP6Wq3YVkA3RyNiQNI37Fi3XXWYHg&usqp=CAU](/blogs/hive-sql-layer-above-hadoop/images.webp)_
 
 For more information about Hadoop and HDFS,
 

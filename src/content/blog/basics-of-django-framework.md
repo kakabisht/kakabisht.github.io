@@ -5,7 +5,7 @@ date: "2020-07-09T04:43:40.000Z"
 updated: "2020-07-09T04:43:45.000Z"
 categories: ["Django","python"]
 tags: ["CRUD in django","CSS","Django","Djnago mtv","HTML","admin interface","class based views","data base","django forms","forms","functions based views","mixins","python","python3","url mappings","user authentication","user interface","virtual environment"]
-image: "/blogs/basics-of-django-framework/django.jpg"
+image: "/blogs/basics-of-django-framework/django.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2020/07/09/basics-of-django-framework/"
 ---
@@ -16,7 +16,7 @@ originalUrl: "https://programmerprodigy.code.blog/2020/07/09/basics-of-django-fr
 
 **The original documentation done for Django by Django and Mozilla community is so useful, that i have mostly always taken help from them.**
 
-![](/blogs/basics-of-django-framework/image-538298c4.png)
+![](/blogs/basics-of-django-framework/image-538298c4.webp)
 
 ### Q.How do we have a steady version of any packages or software?
 
@@ -86,7 +86,7 @@ django-admin startproject project_name
 
 Now when you have done this, it should look something like this,
 
-![](/blogs/basics-of-django-framework/image-9.png)
+![](/blogs/basics-of-django-framework/image-9.webp)
 
 1.  **\_\_init\_\_.py: This is a blank Python script that due to its special name lets Python know that this directory can be treated as a package**
 2.  **settings.py: This is where you will store all your project settings**
@@ -102,7 +102,7 @@ Run the server and check, it can be done with
 python manage.py runserver
 ```
 
-![](/blogs/basics-of-django-framework/image-10.png)
+![](/blogs/basics-of-django-framework/image-10.webp)
 
 #### Q. What do the red warnings mean ?
 
@@ -118,7 +118,7 @@ You can create a Django app, by writing
 python manage.py startapp first_app
 ```
 
-![](/blogs/basics-of-django-framework/image-11.png)
+![](/blogs/basics-of-django-framework/image-11.webp)
 
 1.  **\_\_init\_\_.py: This is a blank Python script that due to its special name lets Python know that this directory can be treated as a package**
 2.  **admin.py: You can register your models here which Django will then use them with Django’s admin interface.**
@@ -130,7 +130,7 @@ python manage.py startapp first_app
 
 **When ever you make an app, always specify it in the Project settings folder,**
 
-![](/blogs/basics-of-django-framework/image-12.png)
+![](/blogs/basics-of-django-framework/image-12.webp)
 
 ### The flow of data is transferred in Django is
 
@@ -192,7 +192,7 @@ urlpatterns = [
 
 **The end result will be a hello world app,**
 
-![](/blogs/basics-of-django-framework/image-13.png)
+![](/blogs/basics-of-django-framework/image-13.webp)
 
 ## URL mappings :
 
@@ -238,7 +238,7 @@ To get started with templates you first need to create a templates directory and
 first_project/first_app/templates/first_app
 ```
 
-![](/blogs/basics-of-django-framework/image-44.png)
+![](/blogs/basics-of-django-framework/image-44.webp)
 
 If instead of following this convention, you want to create a global templates folder and then create app folders inside it and then store inside it.
 
@@ -246,7 +246,7 @@ If instead of following this convention, you want to create a global templates f
 first_project/templates/first_app
 ```
 
-![](/blogs/basics-of-django-framework/image-45.png)
+![](/blogs/basics-of-django-framework/image-45.webp)
 
 **In this case, we want our Django Project to be easily transferable from one computer to another, but the DIR key will require a “hard-coded” path**
 
@@ -254,13 +254,13 @@ first_project/templates/first_app
 
 Well to solve this issue, you have to go to project settings.py and modify the Template part of it
 
-![](/blogs/basics-of-django-framework/image-14.png)
+![](/blogs/basics-of-django-framework/image-14.webp)
 
 **Once we’ve done that we can create an Html file called index.html. Inside this HTML file, we will insert template tags (a.k.a Django Template Variable). This will make Django able to inject content into the HTML.**
 
 Your file directory should look something to this ,
 
-![](/blogs/basics-of-django-framework/image-46.png)
+![](/blogs/basics-of-django-framework/image-46.webp)
 
 1.  **static folder: contains your static content such as CSS, JS or your pictures.**
 2.  **templates/app\_name folder: contains the HTML files for a particular app**
@@ -298,13 +298,13 @@ def index(request):
     return render(request,'first_app/index.html',context=my_dict)
 ```
 
-![](/blogs/basics-of-django-framework/image-18.png)
+![](/blogs/basics-of-django-framework/image-18.webp)
 
 _If you notice, my header is red. As i have used a CSS file_
 
 Now if you notice, we can also insert static files, such as CSS files or JS files, even pictures. It has the same procedure as templates, now I recommend it to a static folder inside a particular app, otherwise, we will have to link it to static files in project settings.py,
 
-![](/blogs/basics-of-django-framework/image-19.png)
+![](/blogs/basics-of-django-framework/image-19.webp)
 
 **An essential part of any website is the ability to accept information from a user and input it into a database and retrieve information from a database and use it to generate content for the user.**
 
@@ -386,13 +386,13 @@ python manage.py createsuperuser
 
 _It even suggests that password is either weak or strong_
 
-![](/blogs/basics-of-django-framework/image-22.png)
+![](/blogs/basics-of-django-framework/image-22.webp)
 
 ### A simple model based app:
 
 1.We will have to follow all the previous steps, until we have a similar directory tree to
 
-![](/blogs/basics-of-django-framework/image-23.png)
+![](/blogs/basics-of-django-framework/image-23.webp)
 
 2.Now we will work on models.py file in the app,
 
@@ -415,7 +415,7 @@ python manage.py migrate
 
 4.We can Also interact with data base via command line
 
-![](/blogs/basics-of-django-framework/image-24.png)
+![](/blogs/basics-of-django-framework/image-24.webp)
 
 5.register my model in admin .py file
 
@@ -438,11 +438,11 @@ python manage.py createsuperuser
 python manage.py runserver
 ```
 
-![](/blogs/basics-of-django-framework/image-25.png)
+![](/blogs/basics-of-django-framework/image-25.webp)
 
 _Under my application name, i see the db fields i set_
 
-![](/blogs/basics-of-django-framework/image-26.png)
+![](/blogs/basics-of-django-framework/image-26.webp)
 
 _It has the fields we set_
 
@@ -549,7 +549,7 @@ users.html page looks like,
 
 If all this woks properly then , it should be something like this
 
-![](/blogs/basics-of-django-framework/image-27.png)
+![](/blogs/basics-of-django-framework/image-27.webp)
 
 ## Django forms:
 
@@ -561,7 +561,7 @@ If all this woks properly then , it should be something like this
 
 The first thing we need to do is create a forms.py file inside the application! 
 
-![](/blogs/basics-of-django-framework/image-28.png)
+![](/blogs/basics-of-django-framework/image-28.webp)
 
 Then inside forms.py give fields we want inside our form
 
@@ -712,7 +712,7 @@ path('formpage/',views.form_name_view,name='form_name'),
 </html>
 ```
 
-![](/blogs/basics-of-django-framework/image-30.png)
+![](/blogs/basics-of-django-framework/image-30.webp)
 
 **Django has built-in validators you can conveniently use to validate your forms or to check for bots trying to disrupt your web project**
 
@@ -764,11 +764,11 @@ def users(request):
     return render(request,'appTwo/users.html',{'form':form})
 ```
 
-![](/blogs/basics-of-django-framework/image-31.png)
+![](/blogs/basics-of-django-framework/image-31.webp)
 
 Then check if it is visible in admin interface
 
-![](/blogs/basics-of-django-framework/image-32.png)
+![](/blogs/basics-of-django-framework/image-32.webp)
 
 ## Templates :
 
@@ -793,7 +793,7 @@ Now an simple example would be to just fix some HTML files with views and link i
 
 1.make html files
 
-![](/blogs/basics-of-django-framework/image-33.png)
+![](/blogs/basics-of-django-framework/image-33.webp)
 
 2.make views for them in views.py
 
@@ -886,7 +886,7 @@ def index(request):
     return render(request,'basic_app/index.html', context)
 ```
 
-![](/blogs/basics-of-django-framework/image-35.png)
+![](/blogs/basics-of-django-framework/image-35.webp)
 
 ### Inheriting HTML file :
 
@@ -956,7 +956,7 @@ def other(request):
     return render(request,'basic_app/other.html')
 ```
 
-![](/blogs/basics-of-django-framework/image-34.png)
+![](/blogs/basics-of-django-framework/image-34.webp)
 
 ### Template Filter:
 
@@ -986,7 +986,7 @@ Filter HTML file
     {% endblock %}
 ```
 
-![](/blogs/basics-of-django-framework/image-36.png)
+![](/blogs/basics-of-django-framework/image-36.webp)
 
 ## User Authentication :  
 
@@ -1015,7 +1015,7 @@ The next thing we need to do is make sure we store our passwords safely.
 
 We can also add in validator options to prevent a user from doing that.
 
-![](/blogs/basics-of-django-framework/image-37.png)
+![](/blogs/basics-of-django-framework/image-37.webp)
 
 **After all these changes please migrate, make migrations and migrate again.**
 
@@ -1205,13 +1205,13 @@ The general flow should during user authentication should be:
 2.  **User then logins in to the website**
 3.  **Then we is able to see specific content for the user**
 
-![](/blogs/basics-of-django-framework/image-49.png)
+![](/blogs/basics-of-django-framework/image-49.webp)
 
-![](/blogs/basics-of-django-framework/image-50.png)
+![](/blogs/basics-of-django-framework/image-50.webp)
 
-![](/blogs/basics-of-django-framework/image-47.png)
+![](/blogs/basics-of-django-framework/image-47.webp)
 
-![](/blogs/basics-of-django-framework/image-48.png)
+![](/blogs/basics-of-django-framework/image-48.webp)
 
 ## Class-based views:
 
@@ -1257,7 +1257,7 @@ path(' 'views.index)
 path(' ',views.IndexView.as_view())
 ```
 
-![](/blogs/basics-of-django-framework/image-13.png)
+![](/blogs/basics-of-django-framework/image-13.webp)
 
 ### Class based methods to help you :
 
@@ -1359,7 +1359,7 @@ Now we can also set up primary keys in the fields and access information based o
 
 ## CRUD functionality :
 
-![](/blogs/basics-of-django-framework/90d73-iu.png)
+![](/blogs/basics-of-django-framework/90d73-iu.webp)
 
  Django has class based views to simplify this entire process for you!
 
@@ -1463,17 +1463,17 @@ urlpatterns = [
 
 It should look similar to this,
 
-![](/blogs/basics-of-django-framework/image-51.png)
+![](/blogs/basics-of-django-framework/image-51.webp)
 
 Using primary keys to access values of particular instance or object of the class
 
-![](/blogs/basics-of-django-framework/image-52.png)
+![](/blogs/basics-of-django-framework/image-52.webp)
 
 ## Debug toolbar :
 
 Firstly install django-debug -toolbar, then add it into project settings.py file
 
-![](/blogs/basics-of-django-framework/image-38.png)
+![](/blogs/basics-of-django-framework/image-38.webp)
 
 Then we will got into urls.py, add settings .Debug into url paterns
 
@@ -1499,15 +1499,15 @@ After this we will go back into settings.py file in project folder
 
 Then finally we hace to declare internal\_ips
 
-![](/blogs/basics-of-django-framework/image-40.png)
+![](/blogs/basics-of-django-framework/image-40.webp)
 
-![](/blogs/basics-of-django-framework/image-41.png)
+![](/blogs/basics-of-django-framework/image-41.webp)
 
 ## Customizing Admin interface :
 
 We have created simple app for videos , the admin interface will look like
 
-![](/blogs/basics-of-django-framework/image-42.png)
+![](/blogs/basics-of-django-framework/image-42.webp)
 
 Now instead of showing object numbers it’s showing different data if we modify the models.py in the app
 
@@ -1521,7 +1521,7 @@ class Customer(models.Model):
         return self.first_name+' '+ self.last_name
 ```
 
-![](/blogs/basics-of-django-framework/image-43.png)
+![](/blogs/basics-of-django-framework/image-43.webp)
 
 We can modify
 
@@ -1552,7 +1552,7 @@ admin.site.register(models.Customer)
 admin.site.register(models.Movie,MovieAdmin)
 ```
 
-![](/blogs/basics-of-django-framework/image-53.png)
+![](/blogs/basics-of-django-framework/image-53.webp)
 
 For more information,
 

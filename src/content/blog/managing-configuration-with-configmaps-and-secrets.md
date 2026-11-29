@@ -4,7 +4,7 @@ description: "Learn how to manage configuration and sensitive data in Kubernetes
 date: "2025-05-06T07:20:00.000Z"
 categories: ["containers"]
 tags: ["Docker","Kubernetes","azure","cloud","containers","devops","k8s"]
-image: "/blogs/managing-configuration-with-configmaps-and-secrets/0-qveszghkuqu0ilq6-1.jpg"
+image: "/blogs/managing-configuration-with-configmaps-and-secrets/0-qveszghkuqu0ilq6-1.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2025/05/06/managing-configuration-with-configmaps-and-secrets/"
 ---
@@ -50,7 +50,7 @@ A PersistentVolume is a cluster-managed storage resource. It abstracts storage b
 -   Cloud block/file storage (e.g., GCEPersistentDisk, AWSElasticBlockStore)
 -   Distributed storage (e.g., CephFS)
 
-![PersistentVolume](/blogs/managing-configuration-with-configmaps-and-secrets/image-e0baab56.png)
+![PersistentVolume](/blogs/managing-configuration-with-configmaps-and-secrets/image-e0baab56.webp)
 
 _Image credits : [https://trainingportal.linuxfoundation.org](https://trainingportal.linuxfoundation.or)_
 
@@ -77,7 +77,7 @@ A PersistentVolumeClaim is a developer request for storage. You specify:
 
 Kubernetes binds the claim to a suitable PersistentVolume automatically.
 
-![](/blogs/managing-configuration-with-configmaps-and-secrets/image-c805a93d.png)
+![](/blogs/managing-configuration-with-configmaps-and-secrets/image-c805a93d.webp)
 
 _Image credits : [https://trainingportal.linuxfoundation.org](https://trainingportal.linuxfoundation.or)_
 
@@ -95,7 +95,7 @@ In this example, two containers run in the same Pod:
 -   A **Debian** container writes a welcome message to a shared directory.
 -   An **NGINX** container serves that file as a web page.
 
-![](/blogs/managing-configuration-with-configmaps-and-secrets/volume-btw-containers-pod.png)
+![](/blogs/managing-configuration-with-configmaps-and-secrets/volume-btw-containers-pod.webp)
 
 ### YAML Configuration
 

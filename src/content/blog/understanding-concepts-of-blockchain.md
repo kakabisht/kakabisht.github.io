@@ -8,7 +8,7 @@ tags: ["blockchain","blockchain concepts"]
 originalUrl: "https://programmerprodigy.code.blog/2020/04/04/understanding-concepts-of-blockchain/"
 ---
 
-![](/blogs/understanding-concepts-of-blockchain/image-b45919ae.jpg)
+![](/blogs/understanding-concepts-of-blockchain/image-b45919ae.webp)
 
 The original Paper Highlights are followed :->
 
@@ -24,7 +24,7 @@ Transactions that are computationally impractical to reverse would protect selle
 
 We define an electronic coin as a chain of digital signature , now the value of electronic coin remains constant through out globe , unlike our local currency like dollars,euros or rupees
 
-![Bitcoin's 10th Birthday: Was the Nakamoto White Paper Right?](/blogs/understanding-concepts-of-blockchain/56-am-5bfd713746e0fb0051b6a701.png)
+![Bitcoin's 10th Birthday: Was the Nakamoto White Paper Right?](/blogs/understanding-concepts-of-blockchain/56-am-5bfd713746e0fb0051b6a701.webp)
 
 A way for insuring the authenticating all transactions without using external sources like bank , would be making the transaction details abstract and using nodes ,nodes are like various center’s at various locations which verify each transaction , and add it to the transaction chain.
 
@@ -83,7 +83,7 @@ outputs: one for the payment, and one returning the change, if any, back to the 
 
 This part is just know as abstraction of data , of displaying just important information
 
-[![The Impact of Digital Identity - Blockchain at Berkeley - Medium](/blogs/understanding-concepts-of-blockchain/90212-1wfkry7x9tbxmdq4tplxx6a.png)](https://www.google.com/url?sa=i&url=https%3A%2F%2Fmedium.com%2Fblockchain-at-berkeley%2Fthe-impact-of-digital-identity-9eed5b0c3016&psig=AOvVaw25ECF_3qK4O4IoQODmwGDz&ust=1585591705135000&source=images&cd=vfe&ved=0CAIQjRxqFwoTCIj66MWjwOgCFQAAAAAdAAAAABAK)
+[![The Impact of Digital Identity - Blockchain at Berkeley - Medium](/blogs/understanding-concepts-of-blockchain/90212-1wfkry7x9tbxmdq4tplxx6a.webp)](https://www.google.com/url?sa=i&url=https%3A%2F%2Fmedium.com%2Fblockchain-at-berkeley%2Fthe-impact-of-digital-identity-9eed5b0c3016&psig=AOvVaw25ECF_3qK4O4IoQODmwGDz&ust=1585591705135000&source=images&cd=vfe&ved=0CAIQjRxqFwoTCIj66MWjwOgCFQAAAAAdAAAAABAK)
 
 11.Calculations
 

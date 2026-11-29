@@ -5,7 +5,7 @@ date: "2021-06-28T16:03:14.000Z"
 updated: "2021-06-28T16:10:02.000Z"
 categories: ["database"]
 tags: ["Introduction to key value data store","Introduction to key value database","Virtual nodes in dynamo db","Why use NoSQL database","Yahoo PNUTS","Yahoo PNUTS architecture","advantages and disadvantages of Key value stores","amazon dynamo Db","consistent hashing in dynamo db"]
-image: "/blogs/introduction-to-key-value-data-store-along-with-use-cases/key-value-store.png"
+image: "/blogs/introduction-to-key-value-data-store-along-with-use-cases/key-value-store.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2021/06/28/introduction-to-key-value-data-store-along-with-use-cases/"
 ---
@@ -29,7 +29,7 @@ While relational databases are highly-structured repositories of information, no
 
 Since it doesn’t use a predefined schema that is enforced by a database engine, a non-relational database can use structured, semi-structured, and unstructured data without difficulty.
 
-![](/blogs/introduction-to-key-value-data-store-along-with-use-cases/schemaless.png)
+![](/blogs/introduction-to-key-value-data-store-along-with-use-cases/schemaless.webp)
 
 _Credits: [https://www.flyingmachinestudios.com/assets/images/posts/datomic/schCredits](https://www.flyingmachinestudios.com/assets/images/posts/datomic/schCredits): [https://www.flyingmachinestudios.com/assets/images/posts/datomic/schemaless.pngemaless.png](https://www.flyingmachinestudios.com/assets/images/posts/datomic/schemaless.pngemaless.png)_
 
@@ -49,9 +49,9 @@ _Credits: [https://cloud.google.com/datastore/docs/articles/images/balancing-str
 
 Saves data as a group of key value pairs, which are made up of two data items that are linked. The link between the items is a “key” which acts as an identifier for an item within the data and the “value”that is the data that has been identified.
 
-![](/blogs/introduction-to-key-value-data-store-along-with-use-cases/cosmos-db-key-value-schema.png)
+![](/blogs/introduction-to-key-value-data-store-along-with-use-cases/cosmos-db-key-value-schema.webp)
 
-_Credit: [https://www.michalbialecki.com/wp-content/uploads/2018/03/cosmos-db-key-value-schema.png](/blogs/introduction-to-key-value-data-store-along-with-use-cases/cosmos-db-key-value-schema.png)_
+_Credit: [https://www.michalbialecki.com/wp-content/uploads/2018/03/cosmos-db-key-value-schema.png](/blogs/introduction-to-key-value-data-store-along-with-use-cases/cosmos-db-key-value-schema.webp)_
 
 **Key value systems treat the data as a single opaque collection** which may have different fields for every record. Hence, they generally **use much less memory** while saving and storing the same amount of data, which in turn, increases the performance for certain workloads. In each key value pair,
 
@@ -66,9 +66,9 @@ Key-value stores scale out by implementing partitioning, replication, and auto-r
 
 Replication can be done by the store itself or by the client.
 
-![](/blogs/introduction-to-key-value-data-store-along-with-use-cases/db-image-4-cropped.png)
+![](/blogs/introduction-to-key-value-data-store-along-with-use-cases/db-image-4-cropped.webp)
 
-_Credits: [https://assets.digitalocean.com/articles/understanding\_sharding/DB\_image\_4\_cropped.png](/blogs/introduction-to-key-value-data-store-along-with-use-cases/db-image-4-cropped.png)_
+_Credits: [https://assets.digitalocean.com/articles/understanding\_sharding/DB\_image\_4\_cropped.png](/blogs/introduction-to-key-value-data-store-along-with-use-cases/db-image-4-cropped.webp)_
 
 #### _When to use key value stores ?_
 
@@ -130,9 +130,9 @@ Dynamo adds **virtual nodes in the hash ring where 1 physical node can actually 
 
 **A virtual node looks like a single node in the system, but each node can be responsible for more than one virtual node.** Effectively, when a new node is added to the system, it is assigned multiple positions in the ring.
 
-![](/blogs/introduction-to-key-value-data-store-along-with-use-cases/1634b-1ukqlg8averhkhuipcke5zq.png)
+![](/blogs/introduction-to-key-value-data-store-along-with-use-cases/1634b-1ukqlg8averhkhuipcke5zq.webp)
 
-_Credits: [https://programmerprodigycode.wordpress.com/wp-content/uploads/2021/06/1634b-1ukqlg8averhkhuipcke5zq.png](/blogs/introduction-to-key-value-data-store-along-with-use-cases/1634b-1ukqlg8averhkhuipcke5zq.png)_
+_Credits: [https://programmerprodigycode.wordpress.com/wp-content/uploads/2021/06/1634b-1ukqlg8averhkhuipcke5zq.png](/blogs/introduction-to-key-value-data-store-along-with-use-cases/1634b-1ukqlg8averhkhuipcke5zq.webp)_
 
 **_Virtual Nodes advantages:_**
 
@@ -168,9 +168,9 @@ The default option provides no secondary index. However, you can add them here i
 
 When you create a table in DynamoDB, you need to tell AWS how much capacity you want to reserve for the table. You don’t need to do this for disk space as DynamoDB will automatically allocate more space for your table as it grows. However, **you do need to reserve capacity for input and output for reads and writes. Amazon charges you based on the number of read capacity units and write capacity units that you allocate.**
 
-![](/blogs/introduction-to-key-value-data-store-along-with-use-cases/partitionkey.png)
+![](/blogs/introduction-to-key-value-data-store-along-with-use-cases/partitionkey.webp)
 
-_Credits: [https://d2908q01vomqb2.cloudfront.net/887309d048beef83ad3eabf2a79a64a389ab1c9f/2017/02/15/PartitionKey.png](/blogs/introduction-to-key-value-data-store-along-with-use-cases/partitionkey.png)_
+_Credits: [https://d2908q01vomqb2.cloudfront.net/887309d048beef83ad3eabf2a79a64a389ab1c9f/2017/02/15/PartitionKey.png](/blogs/introduction-to-key-value-data-store-along-with-use-cases/partitionkey.webp)_
 
 Through the use of the key management service, KMS, you are able to select either a customer managed or AWS managed CMK to use for the encryption of your table instead of the default keys used by DynamoDB.
 
@@ -197,9 +197,9 @@ Through the use of the key management service, KMS, you are able to select eithe
 
 PNUTS’s data model is flexible. Each record consists of a key, simple metadata, and the record body. PNUTS tables are horizontally partitioned into tablets.
 
-![](/blogs/introduction-to-key-value-data-store-along-with-use-cases/pnuts-architecture.png)
+![](/blogs/introduction-to-key-value-data-store-along-with-use-cases/pnuts-architecture.webp)
 
-_Credits: [https://zhu45.org/images/pnuts-architecture.png](/blogs/introduction-to-key-value-data-store-along-with-use-cases/pnuts-architecture.png)_
+_Credits: [https://zhu45.org/images/pnuts-architecture.png](/blogs/introduction-to-key-value-data-store-along-with-use-cases/pnuts-architecture.webp)_
 
 Each tablet contains some number of records in their entirety. PNUTS supports a simple set of operations against its tables: insert, update, read, and delete of single records, as well as range scans against multiple records.
 
@@ -207,7 +207,7 @@ It supports ordered tables that organize records physically by key to enable ran
 
 #### PNUTS Architecture?
 
-![](/blogs/introduction-to-key-value-data-store-along-with-use-cases/image.png)
+![](/blogs/introduction-to-key-value-data-store-along-with-use-cases/image.webp)
 
 -   Each Storage unit has many tablets.
     -   Tablets may grow over time
@@ -225,9 +225,9 @@ It supports ordered tables that organize records physically by key to enable ran
 
 **PNUTS need not synchronously maintain a record and its replicas, but all follow the same timeline of states.** It doesn’t allow records to go backward in time, nor states to appear that other concurrent writes will discard. PNUTS must preserve some degree of consiste­ncy and availability during partition failure cases. **Asynchronous geographic replication gives us latency reads and writes.**
 
-![](/blogs/introduction-to-key-value-data-store-along-with-use-cases/image-5440f805.jpg)
+![](/blogs/introduction-to-key-value-data-store-along-with-use-cases/image-5440f805.webp)
 
-_Credits: [https://image.slidesharecdn.com/pnuts-yahooshosteddataservingplatform-170502131247/95/pnuts-yahoos-hosted-data-serving-platform-4-638.jpg?cb=1493730904](/blogs/introduction-to-key-value-data-store-along-with-use-cases/image-5440f805.jpg)_
+_Credits: [https://image.slidesharecdn.com/pnuts-yahooshosteddataservingplatform-170502131247/95/pnuts-yahoos-hosted-data-serving-platform-4-638.jpg?cb=1493730904](/blogs/introduction-to-key-value-data-store-along-with-use-cases/image-5440f805.webp)_
 
 **PNUTS implements its default timeline consis­tency using record mastery.** No matter where they originate, PNUTS forwards all writes to a record to a single region where that record is mastered.
 

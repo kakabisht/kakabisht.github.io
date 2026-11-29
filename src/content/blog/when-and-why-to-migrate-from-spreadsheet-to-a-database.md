@@ -5,7 +5,7 @@ date: "2022-03-04T15:38:28.000Z"
 updated: "2022-03-05T03:39:42.000Z"
 categories: ["database"]
 tags: ["Introduction to database","When to migrate from spreadsheet to a Database","Why to migrate from spreadsheet to a Database","introduction to data","introduction to spreadsheet"]
-image: "/blogs/when-and-why-to-migrate-from-spreadsheet-to-a-database/csv-db.jpg"
+image: "/blogs/when-and-why-to-migrate-from-spreadsheet-to-a-database/csv-db.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2022/03/04/when-and-why-to-migrate-from-spreadsheet-to-a-database/"
 ---
@@ -24,7 +24,7 @@ This blog will help you answer these questions.
 1.  Types of coffee beans or coffee flavour
 2.  How much sugar do you put into the coffee
 
-![](/blogs/when-and-why-to-migrate-from-spreadsheet-to-a-database/cisco-blog-canada-coffee.png)
+![](/blogs/when-and-why-to-migrate-from-spreadsheet-to-a-database/cisco-blog-canada-coffee.webp)
 
 _Image credits: [https://ciscocanada.files.wordpress.com](https://ciscocanada.files.wordpress.com)  
 /2013/09/cisco\_blog\_canada\_coffee.png_
@@ -33,7 +33,7 @@ Now that we have differentiated between information and data.
 
 **There are many formats to store and transfer data, these formats depend on the type of data.** For example, one might write coffee ingredients directly on a piece of paper i.e unstructured or write it in a .csv file i.e structured or a combination of both i.e semi-structured.
 
-![](/blogs/when-and-why-to-migrate-from-spreadsheet-to-a-database/ecd9e-1sbcb7tf8jjwzchdtt-sodw.png)
+![](/blogs/when-and-why-to-migrate-from-spreadsheet-to-a-database/ecd9e-1sbcb7tf8jjwzchdtt-sodw.webp)
 
 _Image credits: [http://programmerprodigycode.wordpress.com/wp-content/uploads/2022/03/ecd9e-1sbcb7tf8jjwzchdtt\_sodw.png](http://programmerprodigycode.wordpress.com/wp-content/uploads/2022/03/ecd9e-1sbcb7tf8jjwzchdtt_sodw.png)_
 
@@ -64,9 +64,9 @@ When multiple people in multiple systems are accessing and editing the same data
 
 **Whereas a spreadsheet is fantastic at simple one-off reports or maybe manually updated, databases are when you need data that is updated nightly, hourly, secondly, or maybe it is updated by multiple processes owned by many people**.
 
-![](/blogs/when-and-why-to-migrate-from-spreadsheet-to-a-database/47689283.jpg)
+![](/blogs/when-and-why-to-migrate-from-spreadsheet-to-a-database/47689283.webp)
 
-_Image Credits: [https://memegenerator.net/img/instances/47689283.jpg](/blogs/when-and-why-to-migrate-from-spreadsheet-to-a-database/47689283.jpg)_
+_Image Credits: [https://memegenerator.net/img/instances/47689283.jpg](/blogs/when-and-why-to-migrate-from-spreadsheet-to-a-database/47689283.webp)_
 
 But just so you know, and to reiterate, the rule of thumb is if you need more complex reporting, go with the database over a spreadsheet. To learn more about Databases and storage, refer to one of my previous blogs:
 

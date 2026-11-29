@@ -5,6 +5,7 @@ tests/*
 !tests/wordpress.test.ts
 !tests/docsbot.test.ts
 !tests/wordpress-import.test.ts
+!tests/images.test.ts
 
 # Dependencies
 node_modules/

@@ -5,7 +5,7 @@ date: "2020-11-10T04:41:44.000Z"
 updated: "2020-11-10T04:43:48.000Z"
 categories: ["General","Google Cloud","Tech trends"]
 tags: ["Canary deployments","Continuous Delivery","Continuous Deployment","Docker","Docker Image","Google Kubernetes Engine","Jenkins","Jenkins with google cloud services","Kubernetes","PODS","Spinnaker","Spinnaker with google cloud services","cluster","google cloud services","manage deployments"]
-image: "/blogs/google-kubernetes-engine-basics/30-days-of-cloud-back.png"
+image: "/blogs/google-kubernetes-engine-basics/30-days-of-cloud-back.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2020/11/10/google-kubernetes-engine-basics/"
 ---
@@ -20,7 +20,7 @@ Docker does this by combining kernel containerization features with workflows an
 
 ##### Hello World:
 
-![](/blogs/google-kubernetes-engine-basics/image-c62df2db.jpg)
+![](/blogs/google-kubernetes-engine-basics/image-c62df2db.webp)
 
 **Open up Cloud Shell and enter the following command to run a hello world container to get started:**
 
@@ -46,7 +46,7 @@ docker ps -a
 
 **The container `Names` are also randomly generated but can be specified with `docker run --name [container-name] hello-world`.**
 
-![](/blogs/google-kubernetes-engine-basics/image-d365b2a0.jpg)
+![](/blogs/google-kubernetes-engine-basics/image-d365b2a0.webp)
 
 #### How to build a Docker Image
 
@@ -183,7 +183,7 @@ Google Kubernetes Engine provides a managed environment for deploying, managing,
 
 **The Kubernetes Engine environment consists of multiple machines (specifically Compute Engine instances) grouped to form a container cluster.**
 
-![](/blogs/google-kubernetes-engine-basics/59bac-iu.png)
+![](/blogs/google-kubernetes-engine-basics/59bac-iu.webp)
 
 **For more information**,
 
@@ -305,7 +305,7 @@ _[Image no longer available]_
 
 At the core of Kubernetes is the Pod. Pods represent and hold a collection of one or more containers. Generally, if you have multiple containers with a hard dependency on each other, you package the containers inside a single pod.
 
-![fb02d86798243fcb.png](/blogs/google-kubernetes-engine-basics/image-b1f6cfa1.jpg)
+![fb02d86798243fcb.png](/blogs/google-kubernetes-engine-basics/image-b1f6cfa1.webp)
 
 Pods also have [Volumes](http://kubernetes.io/docs/user-guide/volumes/). Volumes are data disks that live as long as the pods live, and can be used by the containers in that pod. Pods provide a shared namespace for their contents which means that the two containers inside of our example pod can communicate with each other, and they also share the attached volumes.
 
@@ -357,7 +357,7 @@ What happens if you want to communicate with a set of Pods? When they get restar
 
 That’s where Services come in. Services provide stable endpoints for Pods.
 
-![](/blogs/google-kubernetes-engine-basics/image-36054dfd.jpg)
+![](/blogs/google-kubernetes-engine-basics/image-36054dfd.webp)
 
 Services use labels to determine what Pods they operate on. If Pods have the correct labels, they are automatically picked up and exposed by our services.
 
@@ -422,11 +422,11 @@ curl -k https://<EXTERNAL_IP>:31000
 
 Deployments are a declarative way to ensure that the number of Pods running is equal to the desired number of Pods, specified by the user.
 
-![](/blogs/google-kubernetes-engine-basics/image-ac9d8a60.jpg)
+![](/blogs/google-kubernetes-engine-basics/image-ac9d8a60.webp)
 
 The main benefit of Deployments is in abstracting away the low-level details of managing Pods. Behind the scenes, Deployments use Replica Sets to manage to start and stopping the Pods.
 
-![b2e31eed284e4cfe.png](/blogs/google-kubernetes-engine-basics/image-11995ce4.jpg)
+![b2e31eed284e4cfe.png](/blogs/google-kubernetes-engine-basics/image-11995ce4.webp)
 
 Pods are tied to the lifetime of the Node they are created on. In the example above, Node3 went down (taking a Pod with it). Instead of manually creating a new Pod and finding a Node for it, your Deployment created a new Pod and started it on Node2.
 
@@ -569,7 +569,7 @@ After the Deployment is updated, Kubernetes will automatically update the associ
 
 Deployments support updating images to a new version through a rolling update mechanism.
 
-![](/blogs/google-kubernetes-engine-basics/image-1170ded8.png)
+![](/blogs/google-kubernetes-engine-basics/image-1170ded8.webp)
 
 **Trigger a rolling update**,
 
@@ -635,7 +635,7 @@ kubectl rollout history deployment/hello
 
 When you want to test a new deployment in production with a subset of your users, use a canary deployment. Canary deployments allow you to release a change to a small subset of your users to mitigate risk associated with new releases.
 
-![](/blogs/google-kubernetes-engine-basics/image-3249c655.png)
+![](/blogs/google-kubernetes-engine-basics/image-3249c655.webp)
 
 **1.Create a new canary deployment for the new version:**
 
@@ -667,7 +667,7 @@ Rolling updates are ideal because they allow you to deploy an application slowly
 
 Kubernetes achieves this by creating two separate deployments; one for the old “blue” version and one for the new “green” version. Use your existing `hello` deployment for the “blue” version. The deployments will be accessed via a Service which will act as the router. Once the new “green” version is up and running, you’ll switch over to using that version by updating the Service.
 
-![9e624196fdaf4534.png](/blogs/google-kubernetes-engine-basics/image-338b0b4d.png)
+![9e624196fdaf4534.png](/blogs/google-kubernetes-engine-basics/image-338b0b4d.webp)
 
 **A major downside of blue-green deployments is that you will need to have at least 2x the resources in your cluster necessary to host your application.**
 
@@ -727,7 +727,7 @@ _[Image no longer available]_
 
 Jenkins is an open-source automation server that lets you flexibly orchestrate your build, test, and deployment pipelines. Jenkins allows developers to iterate quickly on projects without worrying about overhead issues that can stem from continuous delivery.
 
-![](/blogs/google-kubernetes-engine-basics/image-f95af725.png)
+![](/blogs/google-kubernetes-engine-basics/image-f95af725.webp)
 
 For more information,
 
@@ -830,7 +830,7 @@ printf $(kubectl get secret cd-jenkins -o jsonpath="{.data.jenkins-admin-passwor
 
 2.  To get to the Jenkins user interface, click on the **Web Preview** button in cloud shell, then click **Preview on port 8080**:
 
-![web_prev.png](/blogs/google-kubernetes-engine-basics/image-9ed086ed.png)
+![web_prev.png](/blogs/google-kubernetes-engine-basics/image-9ed086ed.webp)
 
 3.  You should now be able to log in with username `admin` and your auto-generated password.
 
@@ -841,7 +841,7 @@ The application mimics a microservice by supporting two operation modes.
 1.  In **backend mode**: gceme listens on port 8080 and returns Compute Engine instance metadata in JSON format.
 2.  In **frontend mode**: gceme queries the backend gceme service and renders the resulting JSON in the user interface.
 
-![fc22b68ab20dfe0e.png](/blogs/google-kubernetes-engine-basics/image-8dd4b205.png)
+![fc22b68ab20dfe0e.png](/blogs/google-kubernetes-engine-basics/image-8dd4b205.webp)
 
 #### Deploying the Application
 
@@ -942,7 +942,7 @@ Configure your credentials to allow Jenkins to access the code repository. Jenki
 
 1\. In the Jenkins user interface, click Manage Jenkins in the left navigation then click Manage Credentials.
 
-**2.**Click Jenkins ![stored_scoped_cred.png](/blogs/google-kubernetes-engine-basics/image-145944f8.png)
+**2.**Click Jenkins ![stored_scoped_cred.png](/blogs/google-kubernetes-engine-basics/image-145944f8.webp)
 
 3.Click Global credentials (unrestricted).
 
@@ -950,7 +950,7 @@ Configure your credentials to allow Jenkins to access the code repository. Jenki
 
 5.Select Google Service Account from metadata from the Kind drop-down and click OK.
 
-![global_cred.png](/blogs/google-kubernetes-engine-basics/image-8524ea03.png)
+![global_cred.png](/blogs/google-kubernetes-engine-basics/image-8524ea03.webp)
 
 #### Creating the Jenkins job
 
@@ -958,7 +958,7 @@ Navigate to your Jenkins user interface and follow these steps to configure a Pi
 
 1.Click Jenkins > New Item in the left navigation:
 
-![86e92964a4599231.png](/blogs/google-kubernetes-engine-basics/image-d831a6b6.png)
+![86e92964a4599231.png](/blogs/google-kubernetes-engine-basics/image-d831a6b6.webp)
 
 2.Name the project sample-app, then choose the Multibranch Pipeline option and click OK.
 
@@ -976,11 +976,11 @@ https://source.developers.google.com/p/[PROJECT_ID]/r/default
 
 7.Your job configuration should look like this:
 
-![general_tab_jenkins.png](/blogs/google-kubernetes-engine-basics/image-88b66791.png)
+![general_tab_jenkins.png](/blogs/google-kubernetes-engine-basics/image-88b66791.webp)
 
-![branch_source_jenkins.png](/blogs/google-kubernetes-engine-basics/image-c6c7220f.png)
+![branch_source_jenkins.png](/blogs/google-kubernetes-engine-basics/image-c6c7220f.webp)
 
-![build_conf_jenkins.png](/blogs/google-kubernetes-engine-basics/image-2a1d391a.png)
+![build_conf_jenkins.png](/blogs/google-kubernetes-engine-basics/image-2a1d391a.webp)
 
 8.Click Save leaving all other options with their defaults
 
@@ -1010,11 +1010,11 @@ This will kick off a build of your development environment.
 
 After the change is pushed to the Git repository, navigate to the Jenkins user interface where you can see that your build started for the `new-feature` branch. It can take up to a minute for the changes to be picked up.
 
-![757c7d394c91b309.png](/blogs/google-kubernetes-engine-basics/image-26ac2354.png)
+![757c7d394c91b309.png](/blogs/google-kubernetes-engine-basics/image-26ac2354.webp)
 
 After the build is running, click the down arrow next to the **build** in the left navigation and select **Console output**:
 
-![6ea3b2ed776e3b29.png](/blogs/google-kubernetes-engine-basics/image-e38bec98.png)
+![6ea3b2ed776e3b29.png](/blogs/google-kubernetes-engine-basics/image-e38bec98.webp)
 
 To help secure your application, you can use [kubectl proxy](https://kubernetes.io/docs/tasks/extend-kubernetes/http-proxy-access-api/). The proxy authenticates itself with the Kubernetes API and proxies requests from your local machine to the service in the cluster without exposing your service to the Internet.
 
@@ -1068,17 +1068,17 @@ while true; do curl http://$FRONTEND_SERVICE_IP/version; sleep 1; done
 kubectl get service gceme-frontend -n production
 ```
 
-![](/blogs/google-kubernetes-engine-basics/d8e99-iu.png)
+![](/blogs/google-kubernetes-engine-basics/d8e99-iu.webp)
 
 ### Continuous Delivery Pipelines with Spinnaker and Kubernetes Engine
 
 After you create a sample application, you configure these services to automatically build, test, and deploy it. When you modify the application code, the changes trigger the continuous delivery pipeline to automatically rebuild, retest, and redeploy the new version.
 
-![](/blogs/google-kubernetes-engine-basics/image-d43bef5d.png)
+![](/blogs/google-kubernetes-engine-basics/image-d43bef5d.webp)
 
 **With Kubernetes Engine and Spinnaker you can create a robust continuous delivery flow that helps to ensure your software is shipped as quickly as it is developed and validated. When a given change has been vetted through automation, you can also validate the application manually and conduct further pre-release testing.**
 
-![](/blogs/google-kubernetes-engine-basics/image-f1749ded.png)
+![](/blogs/google-kubernetes-engine-basics/image-f1749ded.webp)
 
 **1.Create a Kubernetes Engine using the Spinnaker tutorial sample application:**
 
@@ -1233,11 +1233,11 @@ kubectl port-forward --namespace default $DECK_POD 8080:9000 >> /dev/null &
 
 10.  To open the Spinnaker user interface, click the Web Preview icon at the top of the Cloud Shell window and select Preview on port 8080.
 
-![bde9fe42e27656fb.png](/blogs/google-kubernetes-engine-basics/image-7b095083.png)
+![bde9fe42e27656fb.png](/blogs/google-kubernetes-engine-basics/image-7b095083.webp)
 
 The welcome screen opens, followed by the Spinnaker user interface:
 
-![8c03705c17bf3b7f.png](/blogs/google-kubernetes-engine-basics/image-f4904373.png)
+![8c03705c17bf3b7f.png](/blogs/google-kubernetes-engine-basics/image-f4904373.webp)
 
 ### Building the Docker image
 
@@ -1295,24 +1295,24 @@ git push origin master
 
 9.Click View All Repositories and select sample-app.
 
-![source-repo.png](/blogs/google-kubernetes-engine-basics/image-9c481bec.png)
+![source-repo.png](/blogs/google-kubernetes-engine-basics/image-9c481bec.webp)
 
 ### Configure your build triggers
 
 Configure Container Builder to build and push your Docker images every time you push Git tags to your source repository.
 
-![bcab2f07975c8776.png](/blogs/google-kubernetes-engine-basics/image-5d4d65ac.png)
+![bcab2f07975c8776.png](/blogs/google-kubernetes-engine-basics/image-5d4d65ac.webp)
 
 11.  In the Cloud Platform Console, click **Navigation menu** > **Cloud Build** > **Triggers**.
 12.  Click **Create trigger**.
 
-![CloudBuild_BuildTriggers.png](/blogs/google-kubernetes-engine-basics/image-87f0fd2f.png)
+![CloudBuild_BuildTriggers.png](/blogs/google-kubernetes-engine-basics/image-87f0fd2f.webp)
 
 13.  Set the trigger settings
 
 14.  Click CREATE.
 
-![create_trigger_console.png](/blogs/google-kubernetes-engine-basics/image-c424b5c2.png)
+![create_trigger_console.png](/blogs/google-kubernetes-engine-basics/image-c424b5c2.webp)
 
 ### Prepare your Kubernetes Manifests for use in Spinnaker
 
@@ -1362,7 +1362,7 @@ git push --tags
 
 21.  Go to the Cloud Console. Still in Cloud Build, click **History** in the left pane to check that the build has been triggered. If not, verify that the trigger was configured properly in the previous section.
 
-![CloudBuild_BuildHistory.png](/blogs/google-kubernetes-engine-basics/image-7fd8ffc5.png)
+![CloudBuild_BuildHistory.png](/blogs/google-kubernetes-engine-basics/image-7fd8ffc5.webp)
 
 ### Configuring your deployment pipelines
 
@@ -1409,22 +1409,22 @@ The configuration you just created uses notifications of newly tagged images bei
 
 5.  In the Spinnaker UI and click **Applications** at the top of the screen to see your list of managed applications. **sample** is your application. If you don’t see **sample**, try refreshing the Spinnaker Applications tab.
 
-![app-sample.png](/blogs/google-kubernetes-engine-basics/image-1b2d6d6b.png)
+![app-sample.png](/blogs/google-kubernetes-engine-basics/image-1b2d6d6b.webp)
 
 6.  Click **sample** to view your application deployment.
 7.  Click **Pipelines** at the top to view your applications pipeline status.
 8.  Click **Start Manual Execution** to trigger the pipeline this first time.
 
-![start-man-ex.png](/blogs/google-kubernetes-engine-basics/image-fdb0c9b8.png)
+![start-man-ex.png](/blogs/google-kubernetes-engine-basics/image-fdb0c9b8.webp)
 
 9.  Click **Run**.
 10.  Click **Execution Details** to see more information about the pipeline’s progress.
 
-![man-start-detail.png](/blogs/google-kubernetes-engine-basics/image-af1a0c2a.png)
+![man-start-detail.png](/blogs/google-kubernetes-engine-basics/image-af1a0c2a.webp)
 
 The progress bar shows the status of the deployment pipeline and its steps.
 
-![progress-bar.png](/blogs/google-kubernetes-engine-basics/image-9f833b5f.png)
+![progress-bar.png](/blogs/google-kubernetes-engine-basics/image-9f833b5f.webp)
 
 Steps in blue are currently running, green ones have completed successfully, and red ones have failed.
 
@@ -1432,16 +1432,16 @@ Steps in blue are currently running, green ones have completed successfully, and
 
 12.  Hover over the yellow “person” icon and click **Continue**.
 
-![continue-to-deploy.png](/blogs/google-kubernetes-engine-basics/image-820f74c5.png)
+![continue-to-deploy.png](/blogs/google-kubernetes-engine-basics/image-820f74c5.webp)
 
 13.  To view the app, select **Infrastructure** > **Load Balancers** in the top of the Spinnaker UI.
 
-![infrasturcture-lb.png](/blogs/google-kubernetes-engine-basics/image-1e8ccbba.png)
+![infrasturcture-lb.png](/blogs/google-kubernetes-engine-basics/image-1e8ccbba.webp)
 
 14.  Scroll down the list of load balancers and click Default, under `service sample-frontend-production`.
 15.  Scroll down the details pane on the right and copy your app’s IP address by clicking the clipboard button on the **Ingress** IP. The ingress IP link from the Spinnaker UI may use HTTPS by default, while the application is configured to use HTTP.
 
-![ingress.png](/blogs/google-kubernetes-engine-basics/image-6c00a0d8.png)
+![ingress.png](/blogs/google-kubernetes-engine-basics/image-6c00a0d8.webp)
 
 16.  Paste the address into a new browser tab to view the application. You might see the canary version displayed, but if you refresh you will also see the production version.
 
@@ -1470,7 +1470,7 @@ git push --tags
 3.  In the Console, in **Cloud Build** > **History**, wait a couple of minutes for the new build to appear. You may need to refresh your page. Wait for the new build to complete, before going to the next step.
 4.  Return to the Spinnaker UI and click **Pipelines** to watch the pipeline start to deploy the image. The automatically triggered pipeline will take a few minutes to appear. You may need to refresh your page.
 
-![d006977feef1a15d.png](/blogs/google-kubernetes-engine-basics/image-6a1e1a22.png)
+![d006977feef1a15d.png](/blogs/google-kubernetes-engine-basics/image-6a1e1a22.webp)
 
 #### Observe the canary deployments
 

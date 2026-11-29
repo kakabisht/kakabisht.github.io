@@ -5,7 +5,7 @@ date: "2020-06-24T09:07:56.000Z"
 updated: "2020-10-13T04:52:31.000Z"
 categories: ["Django","General","java"]
 tags: ["CSS","HTML","Java script","Web Development","basics","basics of UI","front end","frontend framework","js","webdevelopment"]
-image: "/blogs/javascript-basics-for-web-development/image-910411c7.jpg"
+image: "/blogs/javascript-basics-for-web-development/image-910411c7.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2020/06/24/javascript-basics-for-web-development/"
 ---
@@ -18,11 +18,11 @@ originalUrl: "https://programmerprodigy.code.blog/2020/06/24/javascript-basics-f
 
 You can try most of these commands in console part of the browser, click the left mouse button, then click on the inspect element option. You should be able to see something similar to this,
 
-![](/blogs/javascript-basics-for-web-development/image-16.png)
+![](/blogs/javascript-basics-for-web-development/image-16.webp)
 
 **1.alert(” Information to display “)** : This function is used to display information on the web browser.
 
-![](/blogs/javascript-basics-for-web-development/image-17.png)
+![](/blogs/javascript-basics-for-web-development/image-17.webp)
 
 ##### 2.Basic data types:
 
@@ -47,7 +47,7 @@ var greet="Yo soy";
 alert(greet+myName);
 ```
 
-![](/blogs/javascript-basics-for-web-development/image-18.png)
+![](/blogs/javascript-basics-for-web-development/image-18.webp)
 
 **_Undefined : variable was created but never defined, NULL: means you are setting nothing on the variable._**
 
@@ -62,9 +62,9 @@ alert("Weight in: "+kg+" kilograms");
 console.log("Conversion Completed");
 ```
 
-![](/blogs/javascript-basics-for-web-development/image-21.png)
+![](/blogs/javascript-basics-for-web-development/image-21.webp)
 
-![](/blogs/javascript-basics-for-web-development/image-20.png)
+![](/blogs/javascript-basics-for-web-development/image-20.webp)
 
 ### Q. How to link js file to HTML file?
 
@@ -81,7 +81,7 @@ http://Your_JS_file_for_html_file.js
 "2"==2 => true
 ```
 
-![](/blogs/javascript-basics-for-web-development/image-22.png)
+![](/blogs/javascript-basics-for-web-development/image-22.webp)
 
 Now we generally don’t want to a string type variable to be equal to number type variable, well to prevent this we use **“===”**
 
@@ -90,7 +90,7 @@ Now we generally don’t want to a string type variable to be equal to number ty
 "2"===2 => false
 ```
 
-![](/blogs/javascript-basics-for-web-development/image-23.png)
+![](/blogs/javascript-basics-for-web-development/image-23.webp)
 
 Also sometimes true and false are represented by 1 and 0 . Which can also be solved using “===” .
 
@@ -123,7 +123,7 @@ if (temp > 80){
 
 **9.Loops in js :** They are used to iterate through a condition or repeat block of code.
 
-![](/blogs/javascript-basics-for-web-development/image-3171ac54.png)
+![](/blogs/javascript-basics-for-web-development/image-3171ac54.webp)
 
 1.While loop :
 
@@ -149,7 +149,7 @@ With all this basic js knowledge we could make some basic interaction with the u
 
 1.  You could go and check out the GitHub and search for, first assignment in js file [https://github.com/kakabisht/Web-Dev-Blog-UI](https://github.com/kakabisht/Web-Dev-Blog-UI)
 
-![](/blogs/javascript-basics-for-web-development/image-35.png)
+![](/blogs/javascript-basics-for-web-development/image-35.webp)
 
 ## 2.Intermediates of JavaScript :
 
@@ -165,30 +165,30 @@ Now there are multiple cases in functions, such as :
 
 1.  calling a function without the brackets. It just returns the entire function
 
-![](/blogs/javascript-basics-for-web-development/image-25.png)
+![](/blogs/javascript-basics-for-web-development/image-25.webp)
 
 2.calling a function and not passing the arguments. It returns undefined
 
-![](/blogs/javascript-basics-for-web-development/image-26.png)
+![](/blogs/javascript-basics-for-web-development/image-26.webp)
 
 3.calling a function and not passing in a the correct argument
 
-![](/blogs/javascript-basics-for-web-development/image-27.png)
+![](/blogs/javascript-basics-for-web-development/image-27.webp)
 
 4.Using a function correctly
 
-![](/blogs/javascript-basics-for-web-development/image-28.png)
+![](/blogs/javascript-basics-for-web-development/image-28.webp)
 
 **Do check the type of parameter, as due to parameter conversion we can face issues.**
 
-![](/blogs/javascript-basics-for-web-development/image-29.png)
+![](/blogs/javascript-basics-for-web-development/image-29.webp)
 
 **_Also I recommend instead of printing, you can perhaps try the return keyword as it should have better flexibility. Also do learn more about scope of variables, local and global variables._**
 
 1.  [https://www.w3schools.com/js/js\_scope.asp](https://www.w3schools.com/js/js_scope.asp)
 2.  [https://developer.mozilla.org/en-US/docs/Glossary/Scope](https://developer.mozilla.org/en-US/docs/Glossary/Scope)
 
-![](/blogs/javascript-basics-for-web-development/image-30.png)
+![](/blogs/javascript-basics-for-web-development/image-30.webp)
 
 **2.Arrays** : They are used to store elements in continuous memory locations, under a single name but each element as an individual index representing its memory location inside the array.
 
@@ -196,7 +196,7 @@ To know more basic information on arrays, just refer my data structure blog [htt
 
 **Index of array starts from zero, Index is used to access the information at a particular location.**
 
-![](/blogs/javascript-basics-for-web-development/image-23361bbc.png)
+![](/blogs/javascript-basics-for-web-development/image-23361bbc.webp)
 
 1.Mixed array : It can take different types of data types in an array.
 
@@ -205,7 +205,7 @@ var mixed = [true,20,"string"];
 mixed.length
 ```
 
-![](/blogs/javascript-basics-for-web-development/image-31.png)
+![](/blogs/javascript-basics-for-web-development/image-31.webp)
 
 2.Nested array : It can store array inside an array
 
@@ -214,7 +214,7 @@ var matrix = [[1,2,3],[4,5,6],[7,8,9]]
 matrix
 ```
 
-![](/blogs/javascript-basics-for-web-development/image-32.png)
+![](/blogs/javascript-basics-for-web-development/image-32.webp)
 
 ### Q. How to access array elements?
 
@@ -269,7 +269,7 @@ car //access the entire object or use console.dir(car);
 car["type"] //access the particular key value pair
 ```
 
-![](/blogs/javascript-basics-for-web-development/image-33.png)
+![](/blogs/javascript-basics-for-web-development/image-33.webp)
 
 **You can also nest objects inside objects,**
 
@@ -280,7 +280,7 @@ var mess = { a: "hello", b: ['x','y','z'] , c: {'inside': [ 4 ,5, ["weird"]]}};
 mess['c']['inside'][1];
 ```
 
-![](/blogs/javascript-basics-for-web-development/image-34.png)
+![](/blogs/javascript-basics-for-web-development/image-34.webp)
 
 **We have to define the method inside the object, then we need this keyword which just points towards the current instance of the object.**
 
@@ -303,11 +303,11 @@ For more information on objects,
 
 To summaries the importance of HTML+CSS+JS,
 
-![](/blogs/javascript-basics-for-web-development/image-179d0587.gif)
+<video src="/blogs/javascript-basics-for-web-development/image-179d0587.mp4" width="718" height="306" autoplay loop muted playsinline aria-label="Three LEGO figures: HTML is the structure (a skeleton), CSS is the presentation (a dressed figure), and JavaScript is the action (the figure moving)."></video>
 
 Now that we have understood at least basics of HTML + CSS +JS, here is a short summary on them.
 
-![](/blogs/javascript-basics-for-web-development/73e7b-iu.png)
+![](/blogs/javascript-basics-for-web-development/73e7b-iu.webp)
 
 **_Previous blog containing HTML+CSS+Bootstrap :_** [https://programmerprodigy.code.blog/2020/06/18/web-developmenthtmlcss-basics/](/blogs/web-developmenthtmlcss-basics/)
 

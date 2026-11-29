@@ -5,14 +5,14 @@ date: "2020-11-10T04:32:30.000Z"
 updated: "2020-11-10T04:43:15.000Z"
 categories: ["General","Google Cloud","Tech trends"]
 tags: ["30 days of google cloud","Cloud armor","Firewall","GCS","Google Cloud","IAM","IAP","Pub/Sub","apache bench","cloud","cloud functions","cloud monitoring","cloud storage","google cloud services","load balencing","virtual machine","virutal private cloud"]
-image: "/blogs/google-cloud-services-basics/30-days-of-cloud-back.png"
+image: "/blogs/google-cloud-services-basics/30-days-of-cloud-back.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2020/11/10/google-cloud-services-basics/"
 ---
 
 **Hi, so I was one of the Google cloud Facilitators for this year. This blog contains a list of all the cloud services offered by google which were covered in the Cloud Engineering Track.**
 
-![](/blogs/google-cloud-services-basics/screenshot-from-2020-11-09-14-29-28.png)
+![](/blogs/google-cloud-services-basics/screenshot-from-2020-11-09-14-29-28.webp)
 
 ### Virtual Machine:
 
@@ -49,7 +49,7 @@ Multiple network interfaces enable you to create configurations in which an inst
 
 **You can create the VM instance with multiple network interfaces, and explore network interface details and connectivity.**
 
-![](/blogs/google-cloud-services-basics/image-0b91f64e.png)
+![](/blogs/google-cloud-services-basics/image-0b91f64e.webp)
 
 You can configure custom firewall rule and explore the network and security admin roles.
 
@@ -108,7 +108,7 @@ Requests are always routed to the instance group that is closest to the user, if
 
 **A forwarding rule sends traffic to a specific target HTTP or HTTPS proxy depending on the IP address, IP protocol, and port specified. The global forwarding rule does not support multiple ports.**
 
-![](/blogs/google-cloud-services-basics/image-ec0904a0.png)
+![](/blogs/google-cloud-services-basics/image-ec0904a0.webp)
 
 **For more information,**
 
@@ -121,7 +121,7 @@ Cloud Storage allows world-wide storage and retrieval of any amount of data at a
 
 You can create/delete folder, upload items into these folders. You can also share the object publicly.
 
-![](/blogs/google-cloud-services-basics/image-6c00e2d7.jpg)
+![](/blogs/google-cloud-services-basics/image-6c00e2d7.webp)
 
 ### Cloud IAM:
 
@@ -211,7 +211,7 @@ Your Cloud Function is triggered when an event being watched is fired. Your code
 
 Cloud Functions provides a connective layer of logic that lets you write code to connect and extend cloud services.
 
-![](/blogs/google-cloud-services-basics/46668-iu.png)
+![](/blogs/google-cloud-services-basics/46668-iu.webp)
 
 **1.Events and Triggers:**
 
@@ -235,7 +235,7 @@ Cloud Functions removes the work of managing servers, configuring software, upda
 
 The fine-grained, on-demand nature of Cloud Functions also makes it a perfect candidate for lightweight APIs and web-hooks.
 
-![](/blogs/google-cloud-services-basics/image.png)
+![](/blogs/google-cloud-services-basics/image.webp)
 
 ### Pub/ Sub :
 
@@ -264,7 +264,7 @@ The **default-allow-internal** firewall rule allows traffic on all protocols/por
 
 Make sure to include the **/0** in the **Source IP ranges** to specify all networks.
 
-![](/blogs/google-cloud-services-basics/image-5baf3cde.png)
+![](/blogs/google-cloud-services-basics/image-5baf3cde.webp)
 
 ### Deployment Manager:
 
@@ -276,7 +276,7 @@ For example,
 git clone https://github.com/GoogleCloudPlatform/deploymentmanager-samples.git
 ```
 
-![](/blogs/google-cloud-services-basics/image-a9739e82.jpg)
+![](/blogs/google-cloud-services-basics/image-a9739e82.webp)
 
 You can explore the sample files
 
@@ -398,13 +398,13 @@ You can further add members or examine the application files.
 
 If there is a risk of IAP being turned off or bypassed, your app can check to make sure the identity information it receives is valid. This uses a third web request header added by IAP, called `X-Goog-IAP-JWT-Assertion`. The value of the header is a cryptographically signed object that also contains the user identity data.
 
-![](/blogs/google-cloud-services-basics/6eb1c-iu.png)
+![](/blogs/google-cloud-services-basics/6eb1c-iu.webp)
 
 ### Cloud Armor:
 
 Cloud Armor IP allow list/deny list enable you to restrict or allow access to your HTTP(S) load balancer at the edge of the Google Cloud, as close as possible to the user and to malicious traffic. This prevents malicious users or traffic from consuming resources or entering your virtual private cloud (VPC) networks.
 
-![](/blogs/google-cloud-services-basics/image-966e5fda.png)
+![](/blogs/google-cloud-services-basics/image-966e5fda.webp)
 
 **Steps to use cloud armor,**
 
@@ -428,7 +428,7 @@ siege -c 250 http://$LB_IP
 
 Google Cloud offers Internal Load Balancing for your TCP/UDP-based traffic. Internal Load Balancing enables you to run and scale your services behind a private load balancing IP address that is accessible only to your internal virtual machine instances.
 
-![](/blogs/google-cloud-services-basics/image-5989df9f.png)
+![](/blogs/google-cloud-services-basics/image-5989df9f.webp)
 
 **An Internal Load Balancer is a regional service. The managed instance groups will be in different zones, making your service immune to zonal failures.**
 

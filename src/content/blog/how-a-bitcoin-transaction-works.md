@@ -5,7 +5,7 @@ date: "2019-12-13T12:11:16.000Z"
 updated: "2019-12-15T06:59:34.000Z"
 categories: ["Tech trends"]
 tags: ["Bitcoin","block chain","blockchain concepts","concept of bitcoin transfer","transaction"]
-image: "/blogs/how-a-bitcoin-transaction-works/wordcover.jpg"
+image: "/blogs/how-a-bitcoin-transaction-works/wordcover.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2019/12/13/how-a-bitcoin-transaction-works/"
 ---

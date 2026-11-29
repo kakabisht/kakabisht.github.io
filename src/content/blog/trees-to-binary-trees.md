@@ -5,7 +5,7 @@ date: "2020-05-02T11:12:44.000Z"
 updated: "2020-10-22T18:08:09.000Z"
 categories: ["c++","data structures"]
 tags: ["BST","Cpp","binarytree","data structures","tree"]
-image: "/blogs/trees-to-binary-trees/bst.png"
+image: "/blogs/trees-to-binary-trees/bst.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2020/05/02/trees-to-binary-trees/"
 ---
@@ -18,7 +18,7 @@ picture credits :[http://turnoff.us/image/en/binary-tree.png](http://turnoff.us/
 
 A tree is a finite set of nodes with one specially designated node called the root and the remaining notes are partitioned into n>=0 disjoint sets T1 and Tn where each of those sets is a tree.T1 to Tn are called the sub trees of the root
 
-![structure of tree](/blogs/trees-to-binary-trees/structure-of-tree.jpg)
+![structure of tree](/blogs/trees-to-binary-trees/structure-of-tree.webp)
 
 Here a is the root and other characters are each of the sets or nodes or sub trees of the root.
 
@@ -30,7 +30,7 @@ An Edge is an connection between two nodes , similar to \*next in link list .
 
 Now a example of This kind of Data Structure would be ,the directory / file structure of a computer .
 
-![](/blogs/trees-to-binary-trees/image-c8b83f30.png)
+![](/blogs/trees-to-binary-trees/image-c8b83f30.webp)
 
 Now the various terminologies is explained by ,[https://www.tutorialride.com/data-structures/trees-in-data-structure.htm](https://www.tutorialride.com/data-structures/trees-in-data-structure.htm) very simply.
 
@@ -42,7 +42,7 @@ Now the various terminologies is explained by ,[https://www.tutorialride.com/dat
 
 Depth of a tree is maximum degree of nodes in tree the root’s depth is zero, for example
 
-![](/blogs/trees-to-binary-trees/image-fc208031.png)
+![](/blogs/trees-to-binary-trees/image-fc208031.webp)
 
 _Here the depth is4_
 
@@ -50,33 +50,33 @@ _Here the depth is4_
 
 Now a Forest can be defined as a set of n>=0 disjoint trees i.e if we remove the root , we get a forest of trees .
 
-![](/blogs/trees-to-binary-trees/image-61b48288.png)
+![](/blogs/trees-to-binary-trees/image-61b48288.webp)
 
 Now let us consider this tree then , we get forests of trees
 
-![](/blogs/trees-to-binary-trees/screenshot-from-2020-04-26-11-32-19.png)
+![](/blogs/trees-to-binary-trees/screenshot-from-2020-04-26-11-32-19.webp)
 
 1.Binary Trees:
 
 A tree which has a max 2 child nodes ,along with a root node . Ex -> A is root node, also every node has a max of 2 child nodes .
 
-![](/blogs/trees-to-binary-trees/image-0179a1c3.png)
+![](/blogs/trees-to-binary-trees/image-0179a1c3.webp)
 
 Now there are various types of Binary tree:
 
 1.Strict Binary tree : all non-leaf nodes have two nodes .
 
-![](/blogs/trees-to-binary-trees/image-ee3953a6.png)
+![](/blogs/trees-to-binary-trees/image-ee3953a6.webp)
 
 2.Full Binary tree : it has the maximum number of nodes a binary tree of depth k can have. Can also be formulated as , a tree of depth k should have 2^(k) – 1 nodes.
 
-![](/blogs/trees-to-binary-trees/image-59a0f13a.png)
+![](/blogs/trees-to-binary-trees/image-59a0f13a.webp)
 
 _Here k =2 and nodes are 2^(3) -1 =7_
 
 3.Complete Binary tree : A complete binary tree is a binary tree in which every level, except possibly the last, is completely filled, and all nodes are as far left as possible.
 
-![](/blogs/trees-to-binary-trees/image-c44e3eb2.png)
+![](/blogs/trees-to-binary-trees/image-c44e3eb2.webp)
 
 _As you can see all the nodes are towards left_
 
@@ -84,11 +84,11 @@ _As you can see all the nodes are towards left_
 
 5.Skewed Binary tree : it only has diagonal branches either left or right diagonal
 
-![](/blogs/trees-to-binary-trees/screenshot-from-2020-04-26-12-09-05.png)
+![](/blogs/trees-to-binary-trees/screenshot-from-2020-04-26-12-09-05.webp)
 
 6.Binary Search Tree : the nodes are arranged according to value , general notation is Left-> small , parent\_node->middle and right node ->big.
 
-![](/blogs/trees-to-binary-trees/image-a59a5b41.png)
+![](/blogs/trees-to-binary-trees/image-a59a5b41.webp)
 
 Application of this Trees can be seen in solving expression using expression tree ,
 
@@ -96,15 +96,15 @@ Application of this Trees can be seen in solving expression using expression tre
 
 A general representation of binary tree
 
-![](/blogs/trees-to-binary-trees/image-8.png)
+![](/blogs/trees-to-binary-trees/image-8.webp)
 
 We convert a general tree into binary tree , as implementation of fixed sized nodes is easy .For example ,
 
-![](/blogs/trees-to-binary-trees/image-9.png)
+![](/blogs/trees-to-binary-trees/image-9.webp)
 
 Now let’s try programming binary tree using array’s , point for access will be
 
-![](/blogs/trees-to-binary-trees/image-1.png)
+![](/blogs/trees-to-binary-trees/image-1.webp)
 
 Conditions for accessing particular nodes will be ,
 
@@ -126,7 +126,7 @@ int Tree::getParent(int index){
 
 This is a simple code to represent items in array as if they were in Binary tree, like this
 
-![](/blogs/trees-to-binary-trees/image-11.png)
+![](/blogs/trees-to-binary-trees/image-11.webp)
 
 **Now why is the array approach not scalable , same reasons as linked list .Which are,**
 
@@ -137,7 +137,7 @@ Now due to it’s limitations with array , we will shift towards binary tree usi
 
 The class node part should look like this :
 
-![](/blogs/trees-to-binary-trees/image.png)
+![](/blogs/trees-to-binary-trees/image.webp)
 
 It has 3 variables ,
 
@@ -147,7 +147,7 @@ It has 3 variables ,
 
 Our class is going to look like ,
 
-![](/blogs/trees-to-binary-trees/image-2.png)
+![](/blogs/trees-to-binary-trees/image-2.webp)
 
 1.Create ():
 
@@ -209,7 +209,7 @@ There are various ways of traversing a tree
 
 ![](/blogs/trees-to-binary-trees/image-12.png)
 
-![](/blogs/trees-to-binary-trees/image-3.png)
+![](/blogs/trees-to-binary-trees/image-3.webp)
 
 1.Recursive :
 
@@ -251,7 +251,7 @@ void BinaryTree ::recursivepostorder(Node *currentnode)
 
 2.Non-Recursive:
 
-![](/blogs/trees-to-binary-trees/image-15.png)
+![](/blogs/trees-to-binary-trees/image-15.webp)
 
 The algorithm we are going to use is ,
 

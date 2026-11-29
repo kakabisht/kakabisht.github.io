@@ -5,7 +5,7 @@ date: "2021-07-07T18:41:52.000Z"
 updated: "2021-07-07T19:04:12.000Z"
 categories: ["Distributed"]
 tags: ["centralized resolution algorithms for deadlock","decentralized resolution algorithms for deadlock","hierarchical resolution algorithms for deadlock","how to detect a deadlock","how to prevent a deadlock"]
-image: "/blogs/how-to-detect-a-deadlock-and-resolve-it-in-distributed-systems/dead-lock.jpg"
+image: "/blogs/how-to-detect-a-deadlock-and-resolve-it-in-distributed-systems/dead-lock.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2021/07/07/how-to-detect-a-deadlock-and-resolve-it-in-distributed-systems/"
 ---
@@ -36,7 +36,7 @@ Deadlock can arise if four conditions hold simultaneously,
 
 **B.Wait For Graphs(WFG)** : It represents system state (Same Graph without Resources). If cycle or knot present in WFG system is in deadlock.
 
-![](/blogs/how-to-detect-a-deadlock-and-resolve-it-in-distributed-systems/image-5.png)
+![](/blogs/how-to-detect-a-deadlock-and-resolve-it-in-distributed-systems/image-5.webp)
 
 **Two types of Deadlocks**,
 
@@ -185,7 +185,7 @@ A probe(i, j, k) is used by a deadlock detection process Pi. This probe is sent 
 
 **Each process maintains an array _dependent_: dependent_(j)_ is true if Pi knows that Pj is dependent on it. (initially set to false for all i & j).**
 
-![](/blogs/how-to-detect-a-deadlock-and-resolve-it-in-distributed-systems/image-6.png)
+![](/blogs/how-to-detect-a-deadlock-and-resolve-it-in-distributed-systems/image-6.webp)
 
 3.**Diffusion computation**: queries on status sent to process in WFG. For Example,
 
@@ -207,7 +207,7 @@ Deadlock detection computations are  diffused through the WFG of the system
 -   Computation cannot echo a reply to its requestor until it has  received replies from its entire dependent set, at which time its  sends a reply marked with the originator ID, its own ID and the  most distant dependent ID
 -   When (and if) the original requestor receives echo replies from  all members of its dependent set, it can declare a deadlock when  an echo reply’s originator ID and most distant ID are its own
 
-![](/blogs/how-to-detect-a-deadlock-and-resolve-it-in-distributed-systems/image-7.png)
+![](/blogs/how-to-detect-a-deadlock-and-resolve-it-in-distributed-systems/image-7.webp)
 
 #### C.Hierarchical Deadlock Detection Algo:
 
@@ -223,7 +223,7 @@ It is somewhat similar to Ho-Ramamoorthy Algo :
 8.  Control sites detect deadlock in clusters.
 9.  Central control site detects deadlock between clusters.
 
-![](/blogs/how-to-detect-a-deadlock-and-resolve-it-in-distributed-systems/image-8.png)
+![](/blogs/how-to-detect-a-deadlock-and-resolve-it-in-distributed-systems/image-8.webp)
 
 Follows Ho-Ramamoorthy’s 1-phase algorithm. More than 1 control site  organized in hierarchical manner. 
 

@@ -4,7 +4,7 @@ description: "This blog aims to help you understand how to store and analyze log
 date: "2023-03-22T14:54:59.000Z"
 categories: ["Uncategorized"]
 tags: ["AWS CloudFront logs","AWS CloudTrail","AWS Cloudwatch","AWS Config","AWS VPC Flow logs","How to effectively store and analyze logs in AWS Cloud","Logs in AWS cloud","Recommended practices for storing and analyzing logs in AWS:"]
-image: "/blogs/how-to-effectively-store-and-analyze-logs-in-aws-cloud/70je7r0zug121.jpg"
+image: "/blogs/how-to-effectively-store-and-analyze-logs-in-aws-cloud/70je7r0zug121.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2023/03/22/how-to-effectively-store-and-analyze-logs-in-aws-cloud/"
 ---
@@ -47,9 +47,9 @@ There are three different states for any alarm associated with a metric,
 2.  ALARM – The metric has exceeded the thresholds set.
 3.  INSUFFICIENT\_DATA – There is insufficient data for the metric to determine the alarm state.
 
-![](/blogs/how-to-effectively-store-and-analyze-logs-in-aws-cloud/cw-overview.png)
+![](/blogs/how-to-effectively-store-and-analyze-logs-in-aws-cloud/cw-overview.webp)
 
-_Image credits: [https://docs.aws.amazon.com/images/AmazonCloudWatch/latest/monitoring/images/CW-Overview.png](/blogs/how-to-effectively-store-and-analyze-logs-in-aws-cloud/cw-overview.png)_
+_Image credits: [https://docs.aws.amazon.com/images/AmazonCloudWatch/latest/monitoring/images/CW-Overview.png](/blogs/how-to-effectively-store-and-analyze-logs-in-aws-cloud/cw-overview.webp)_
 
 4\. **CloudWatch EventBridge:** You connect applications to various targets, allowing you to implement real-time monitoring and respond to events in your application.  
 

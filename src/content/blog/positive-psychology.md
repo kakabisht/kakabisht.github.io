@@ -5,12 +5,12 @@ date: "2020-05-28T07:40:41.000Z"
 updated: "2020-05-28T07:40:47.000Z"
 categories: ["General","Psychology"]
 tags: ["Psychology","Yale course","laurie santos","positive","positive psychology","positivity"]
-image: "/blogs/positive-psychology/positive-psychology.jpg"
+image: "/blogs/positive-psychology/positive-psychology.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2020/05/28/positive-psychology/"
 ---
 
-![](/blogs/positive-psychology/image-75f416ed.jpg)
+![](/blogs/positive-psychology/image-75f416ed.webp)
 
 Learned by [Yale University course](https://www.coursera.org/learn/the-science-of-well-being) , this course was just phenomenal. Professor Laurie has explained this course so beautifully, [_The Happiness Lab_](http://podcasts.pushkin.fm/happiness-lab?sid=coursera-intro) is a podcast done by her.
 
@@ -40,11 +40,11 @@ Two real life examples are
 
 1.[Muller-Lyer Illusion](https://www.verywellmind.com/how-the-muller-lyer-illusion-works-4111110)
 
-![](/blogs/positive-psychology/image-5c41cbab.jpg)
+![](/blogs/positive-psychology/image-5c41cbab.webp)
 
 [2.Shepard’s Tables Illusion](http://www.psychologyconcepts.com/shepards-tables-illusion/)
 
-![](/blogs/positive-psychology/image-dc14552b.jpg)
+![](/blogs/positive-psychology/image-dc14552b.webp)
 
 _**Both the tables are of equal length and breadth**_
 
@@ -62,21 +62,21 @@ A research done by **Kahneman & Deaton (2010)** displayed that after $75000/year
 
 3.1.True love: Well research shows, that we adapt to marriage after a few years and our gradual increase in happiness returns to baseline. Lucas et al. (2003), [Reexamining Adaptation and the Set Point Model of Happiness: Reactions to Changes in Marital Status.](http://programmerprodigycode.wordpress.com/wp-content/uploads/2020/05/94d17-reactionstochangeinmaritalstatus2002.pdf)
 
-![](/blogs/positive-psychology/image-56.png)
+![](/blogs/positive-psychology/image-56.webp)
 
 3.2. Perfect Body:  weight loss may not make you feel any happier, Jackson et al. (2014), [Psychological changes following weight loss in overweight and obese adults: A prospective cohort study.](http://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0104552&type=printable)
 
-![](/blogs/positive-psychology/image-57.png)
+![](/blogs/positive-psychology/image-57.webp)
 
 3.3. Good grades :perfect grades will make you happier, not as much as we think.
 
-![](/blogs/positive-psychology/image-58.png)
+![](/blogs/positive-psychology/image-58.webp)
 
 #### Why aren’t these making people happy ?
 
 Research done by **Lyubomirsky (2007)** [in (The How of Happiness: A New Approach to Getting the Life You Want](https://www.amazon.com/dp/B0010O927W/ref=dp-kindle-redirect?_encoding=UTF8&btkr=1))
 
-![](/blogs/positive-psychology/image-59.png)
+![](/blogs/positive-psychology/image-59.webp)
 
 But most of the goals we think are going to make us happy, don’t actually make us happy. So we have to kind of pick the right goals,
 
@@ -96,7 +96,7 @@ Gilbert & Wilson (2000). ”[Miswanting: Some problems in the forecasting of fut
 
 We just don’t think in terms of the true thing that’s out there. Instead, we think in these very relative terms. And we’re constantly judging relative to what I’m going to call a reference point.
 
-![](/blogs/positive-psychology/image-fa1ca3e7.jpg)
+![](/blogs/positive-psychology/image-fa1ca3e7.webp)
 
 _Ebbinghaus illusion_
 
@@ -118,7 +118,7 @@ That’s the fact that our minds are built to get used to stuff. We just have th
 
 _This phenomena of Hedonic Adaptation. This is this process of becoming accustomed to both positive stuff and negative stuff, such that the effects you get from that emotionally don’t work as well over time. This is the thing that makes a lot of the awesome stuff we see not as awesome._
 
-![](/blogs/positive-psychology/image-e2e0cdad.jpg)
+![](/blogs/positive-psychology/image-e2e0cdad.webp)
 
 Psychologist, Dan Gilbert, with his fantastic book called Stumbling Into Happiness, where he notes that wonderful things are especially wonderful the first time they happen. But they’re wonderful and this wanes with repetition. But the subsequent moments, you just get used to them.
 
@@ -134,7 +134,7 @@ Levine et al. (2012). [Accuracy and artifact: Reexamining the intensity bias in 
 
 Maybe if we had more experience with horrible things happening to us, we would be like, “You know, horrible things happen to me. They ain’t so bad.” Blooper, We don’t get better at impact bias as we get more experience with it.
 
-![](/blogs/positive-psychology/image-0c441c42.png)
+![](/blogs/positive-psychology/image-0c441c42.webp)
 
 Dan Gilbert and colleagues who came up with these like fantastic psychological biases that he talks about and these are pretty profound and they’re ones that you can actually work on to get rid of these biases.
 
@@ -173,7 +173,7 @@ Thwart Hedonic Adaptation: I’m talking about savoring, this act of stepping ou
 
 Thinking about the future is bad. Reminding yourself it would be over soon, thinking that it wasn’t as good as you hoped. So finding some other reference point and be like it wasn’t as good as I thought, that can really mess you up, and remind yourself that nothing lasts forever. It’s never going to be this good again. I thought it always could be better. Or here’s another thing, that’s kind of the opposite of gratitude, like I told myself I didn’t deserve this good thing.
 
-![](/blogs/positive-psychology/image-b44f15fe.jpg)
+![](/blogs/positive-psychology/image-b44f15fe.webp)
 
 But if you’re using the camera as just another lens through which to see things, you’re kind of doing the savoring. I’m so lucky to be here. Look even more beautiful, it’s just in my eyes I’m seeing it in a savoring way, that all of a sudden it can actually boost happiness.
 
@@ -197,7 +197,7 @@ Gratitude :Well, we’re going to define it here as a quality of being thankful,
 
 Is that it’s affecting all kinds of things that it shouldn’t affect. Writing down five things that you’re grateful for, probably you don’t have the intuition that it’s going to affect how much you want to exercise in the morning, but the data suggest it’s going to pop you into wanting to exercise a whole extra hour every week.
 
-![](/blogs/positive-psychology/image-da7a7f9f.jpg)
+![](/blogs/positive-psychology/image-da7a7f9f.webp)
 
 In addition to just writing these five things down, if some of the things you’re grateful for are other people, what if you actually told them? What if you actually shared like, look here, I’m really thankful for you, this means something to me, with other people.
 
@@ -262,7 +262,7 @@ For most folks who are having interesting jobs is that when they’re at work, t
 
 **_When we have free time, we often do these boring, low skill, low challenge kinds of things that doesn’t actually make us very happy_.**
 
-![](/blogs/positive-psychology/image-7a088e10.jpg)
+![](/blogs/positive-psychology/image-7a088e10.webp)
 
 ##### 2.Good grades:
 
@@ -280,7 +280,7 @@ Well the idea of a growth mindset comes from a fantastic researcher at Stanford,
 
 Growth mindsets show no decrease in intrinsic motivation when grades are bad fixed mindset folks drop a lot. Overall growth mindset had higher grades whereas and higher performance increases. So, both the final grade and the kind of slope of increase. Fixed mindsets you only achieve good grades at the end if you’re achieving good performance in the beginning and at any point where your grade drops, any signal that things are going bad, grades get even worse over time, you see a performance drop over time, and as you might guess there’s some emotions that go with this fixed mindset.
 
-![](/blogs/positive-psychology/image-98c28653.jpg)
+![](/blogs/positive-psychology/image-98c28653.webp)
 
 ERP caps to kind of measure people’s attention over time and where they were devoting their attention. And this was the task they gave folks. They had students answering these hard questions on a computer and the way it works is I’d ask you a hard question you have to do it, give your answer and then you’d get two things. First you’d get feedback, I would just say right or wrong you learn whether you got it right or wrong. And then, second after that you’re going to get the correct answer if you got it wrong. And then, what they did at the end of this you do all these hard questions, you think it’s just like doing these questions and then I say surprise, we’re going to see how much you really learn. We give you all the correct answers, do you actually remember them? And we’re going to see how this varies depending on different mindsets. And so, here’s what these folks find, what they find is that there’s a difference in when attention signals in the brain are on depending on your mindset. So, if you have a fixed mindset, all the kind of ERP signals that are associated with attention come on when I tell you whether you’re right or wrong, that’s when you’re like was I right or wrong and you find that information out. If you have a growth mindset in contrast those brainwaves kick on more when I show you the correct answer. You don’t care as much if you’re right or wrong. You’re sitting there waiting to soak in like oh hey what was the correct answer so I can learn something.
 
@@ -292,7 +292,7 @@ We should be seeking out opportunities to do acts of kindness. Sounds less like 
 
 Well, what you find is that consistently, happier people are thinking about doing more kind things and are more motivated to do them. They’re having more recognition of kind acts so they remember them more. And if you actually look at kind behaviors, they are doing more than people who are unhappy. The big kind of bang for our happiness buck is making you do a bunch of acts of kindness in a single day. Why? Probably just forces you to see them all and think about it all at once.
 
-![](/blogs/positive-psychology/image-52f3d0b3.jpg)
+![](/blogs/positive-psychology/image-52f3d0b3.webp)
 
 People predict I am totally going to be happier if I spend that on myself than if I spend that on somebody else like duh, right? They also make a prediction about the money. They say I’m going to be way happier if I spend the 20 bucks than if I spend the 5 bucks. because obviously 20 bucks is 4 times better than the 5 bucks, right? But it turns out that what really happens is different. What really happens is you get a super strong significant effect that the money you spend on other people makes you happier than the money you spend on yourself, which is pretty cool. The other thing you find is that it doesn’t matter how much money you spend. So the folks that spend $20 on somebody else are just as happy as the folks that spend $5. It doesn’t matter the amount. And again, this tells us two things. One is it is the case that doing kind things with our money for other people is good, but we also don’t realize that. This is another spot where we are miswanting in a bad way.
 
@@ -308,7 +308,7 @@ Just how much do you hang out with people that you’re close with? And so, Myer
 
 What you find as you look at their number of close friends, very happy people have more. If you look at the number of strong family ties, very happy people have more. And even if you look at the number of romantic ties, things like marriages and stuff, very happy people have more and have better ones.
 
-![](/blogs/positive-psychology/image-4f2b0d39.jpg)
+![](/blogs/positive-psychology/image-4f2b0d39.webp)
 
 What people predict is probably what some of you might predict which is that the solitude condition is the best of positivity followed by the control, and then, the connection when you have to actually talk to somebody on the train, it’s going to make you feel weird. It’s going to be awkward, looking and have to talk to that person it’s like going to suck. But what actually happens is, in fact, just the opposite. The solitude condition is the lowest one. People actually reduce their positivity from when they go on the train. People don’t like that. And they get a big boost in positivity when they do the connection. That’s on the train and you might say like, well, the train, you know.
 
@@ -342,7 +342,7 @@ All this goes to see that what this default network seems to be doing is all the
 > 
 > Some wise person
 
-![](/blogs/positive-psychology/image-958eedaa.jpg)
+![](/blogs/positive-psychology/image-958eedaa.webp)
 
 **Mason et al. (2007).** [Wandering minds: The default network and stimulus-independent thought.](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1821121/) _This paper tells us our brains are wired to wander – mind-wandering is associated with activity in the brain’s default network which is the cortical region active when the brain is at rest_
 
@@ -377,7 +377,7 @@ In addition to happiness, after one night of bad sleep, here is what we know hap
 
 After chronic sleep deprivation, which again is defined as five hours a night and it’s sleep deprivation. So, chronic times having less than five hours or less of sleep, you are increasing your risk of death, decreasing your sperm count, increasing your risk of heart disease, increasing your risk for diabetes, increasing your risk for some cancers, increasing your risk of obesity, and quadrupling your stroke risk.
 
-![](/blogs/positive-psychology/sleepdeprivation-0.png)
+![](/blogs/positive-psychology/sleepdeprivation-0.webp)
 
 #### Strategies for better habits:
 
@@ -465,4 +465,4 @@ One of the reasons we’re so unhappy in our modern lives is that we’re consis
 
 Meditation is a practice of intentionally turning your attention away from distracting thoughts toward a single point of reference (e.g., the breath, bodily sensations, compassion, a specific thought, etc.). Research shows that meditation can have a number of positive benefits, including more positive moods, increased concentration, and more feelings of social connection.
 
-![](/blogs/positive-psychology/image-b2f0f773.jpg)
+![](/blogs/positive-psychology/image-b2f0f773.webp)

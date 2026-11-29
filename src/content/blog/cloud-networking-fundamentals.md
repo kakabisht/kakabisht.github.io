@@ -5,7 +5,7 @@ date: "2021-03-08T06:58:46.000Z"
 updated: "2021-03-08T14:41:20.000Z"
 categories: ["AWS"]
 tags: ["AWS Cloud Front","AWS Cloud Networking Fundamentals","AWS Direct Connect","AWS Route 53","AWS Transit Gateway","Bastion hosts","Cloud Networking Fundamentals","Internet Gateway","NACLs","NAT Gateway","Network access control lists","Public and Private Subnets","Route tables","Securtiy Groups","Subnets","VPC","VPC Peering","VPN connections"]
-image: "/blogs/cloud-networking-fundamentals/ac-cn-blog.jpg"
+image: "/blogs/cloud-networking-fundamentals/ac-cn-blog.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2021/03/08/cloud-networking-fundamentals/"
 ---
@@ -23,9 +23,9 @@ It’s very simple to create a VPC,
 1.  Give it a name, when you create your VPC
 2.  Define an IP address range that the VPC can use and this is done in the form of a Classless Inter-Domain Routing(CIDR) block.
 
-![](/blogs/cloud-networking-fundamentals/internet-gateway-diagram.png)
+![](/blogs/cloud-networking-fundamentals/internet-gateway-diagram.webp)
 
-_Credits: [https://docs.aws.amazon.com/vpc/latest/userguide/images/internet-gateway-diagram.png](/blogs/cloud-networking-fundamentals/internet-gateway-diagram.png)_
+_Credits: [https://docs.aws.amazon.com/vpc/latest/userguide/images/internet-gateway-diagram.png](/blogs/cloud-networking-fundamentals/internet-gateway-diagram.webp)_
 
 The CIDR block address is a range of IP addresses and this CIDR block range can have a subnet mask between a range of IP addresses from a  /16 all the way through to a /28.
 
@@ -75,9 +75,9 @@ _Credits: [https://docs.aws.amazon.com/vpc/latest/peering/images/update-route-ta
 
 We can allow VPC peering to allow VPCs to communicate with each other. Now the peering connection that links the two VPCs is actually run and hosted on the AWS infrastructure.  
 
-![](/blogs/cloud-networking-fundamentals/one-to-two-vpcs-instances-diagram.png)
+![](/blogs/cloud-networking-fundamentals/one-to-two-vpcs-instances-diagram.webp)
 
-_Credits: [https://docs.aws.amazon.com/vpc/latest/peering/images/one-to-two-vpcs-instances-diagram.png](/blogs/cloud-networking-fundamentals/one-to-two-vpcs-instances-diagram.png)_
+_Credits: [https://docs.aws.amazon.com/vpc/latest/peering/images/one-to-two-vpcs-instances-diagram.png](/blogs/cloud-networking-fundamentals/one-to-two-vpcs-instances-diagram.webp)_
 
 **Now it’s important to mention that this peering connection is a one-to-one connection only.**  
 
@@ -91,9 +91,9 @@ All the routing is managed centrally within that hub and when any new remote loc
 
 Now because the Transit Gateway goes through this central hub, it allows you to centralize all your monitoring as well for your network traffic and connectivity all through the one dashboard which is great.
 
-![](/blogs/cloud-networking-fundamentals/single-tunnel.png)
+![](/blogs/cloud-networking-fundamentals/single-tunnel.webp)
 
-_Credits: [https://d2908q01vomqb2.cloudfront.net/5b384ce32d8cdef02bc3a139d4cac0a22bb029e8/2020/02/02/Single-Tunnel.png](/blogs/cloud-networking-fundamentals/single-tunnel.png)_
+_Credits: [https://d2908q01vomqb2.cloudfront.net/5b384ce32d8cdef02bc3a139d4cac0a22bb029e8/2020/02/02/Single-Tunnel.png](/blogs/cloud-networking-fundamentals/single-tunnel.webp)_
 
 **For more information about VPC peering and AWS Transit Gateway,**
 
@@ -110,9 +110,9 @@ Whenever you create a new subnet, it will also associate a network access contro
 
 The rule numbers allow you to specify what order the rules will appear inside the NACL, and as soon as traffic hits one of these rule where it matches all of the type, protocol, port range, … it will carry out the action at the end, whether that is allow or deny. 
 
-![](/blogs/cloud-networking-fundamentals/nacl-example-diagram.png)
+![](/blogs/cloud-networking-fundamentals/nacl-example-diagram.webp)
 
-_Credits: [https://docs.aws.amazon.com/zh\_cn/AmazonVPC/latest/UserGuide/images/nacl-example-diagram.png](/blogs/cloud-networking-fundamentals/nacl-example-diagram.png)_
+_Credits: [https://docs.aws.amazon.com/zh\_cn/AmazonVPC/latest/UserGuide/images/nacl-example-diagram.png](/blogs/cloud-networking-fundamentals/nacl-example-diagram.webp)_
 
 **NACLs are stateless** this means that any response traffic generated from a request will have to be explicitly allowed and configured in either the inbound or the outbound ruleset, depending on where the response is coming from.
 
@@ -133,7 +133,7 @@ They are similar to NACLs where they filter traffic both inbound and outbound bu
 1.  The NACLs are used for the subnet and network layer.
 2.  The security groups are used at the instance layer.
 
-![](/blogs/cloud-networking-fundamentals/e557b-awssgandnacls.jpg)
+![](/blogs/cloud-networking-fundamentals/e557b-awssgandnacls.webp)
 
 _Credits: [http://programmerprodigycode.wordpress.com/wp-content/uploads/2021/03/e557b-awssgandnacls.jpg](http://programmerprodigycode.wordpress.com/wp-content/uploads/2021/03/e557b-awssgandnacls.jpg)_
 
@@ -160,9 +160,9 @@ This NAT gateway will then take the request, go via the Internet gateway, and do
 
 The NAT gateway itself is managed by AWS. It’s very easy to do, you simply create the NAT gateway, specify what subnet it should reside in, and associate an Elastic IP address, and AWS will manage all other configuration. **So if you have multiple public subnets in different Availability Zones, you will need to set up another NAT gateway within that subnet as well. AWS will not automatically deploy a NAT gateway within each of your public subnets.** 
 
-![](/blogs/cloud-networking-fundamentals/ghost-3-x-nat-gateway.png)
+![](/blogs/cloud-networking-fundamentals/ghost-3-x-nat-gateway.webp)
 
-_Credits: [https://packetswitch.co.uk/content/images/2020/06/Ghost-3-x-NAT-Gateway.png](/blogs/cloud-networking-fundamentals/ghost-3-x-nat-gateway.png)_
+_Credits: [https://packetswitch.co.uk/content/images/2020/06/Ghost-3-x-NAT-Gateway.png](/blogs/cloud-networking-fundamentals/ghost-3-x-nat-gateway.webp)_
 
 **For more information about NAT Gateway,**
 
@@ -216,9 +216,9 @@ Now once your virtual private gateway is attached to your VPC and configured and
 
 We have our VPN tunnel up and running created between our virtual private gateway and our customer gateway, we need to change the route table associated to this private subnet. You can also enable route propagation within your route table as well.
 
-![](/blogs/cloud-networking-fundamentals/case-4.png)
+![](/blogs/cloud-networking-fundamentals/case-4.webp)
 
-_Credits: [https://docs.amazonaws.cn/en\_us/vpc/latest/userguide/images/case-4.png](/blogs/cloud-networking-fundamentals/case-4.png)_
+_Credits: [https://docs.amazonaws.cn/en\_us/vpc/latest/userguide/images/case-4.png](/blogs/cloud-networking-fundamentals/case-4.webp)_
 
 **For more information on AWS VPN,**
 
@@ -234,9 +234,9 @@ Now whereas your VPN connection used the internet to get to your VPC, a Direct C
 2.  Now with a Direct Connect location, there’s a middle entity before you get to AWS infrastructure, now this is usually an AWS partner or an AWS customer that holds Direct Connect infrastructure and there’s two parts to this. 
 3.  There will also be a router in the AWS side as well.
 
-![](/blogs/cloud-networking-fundamentals/image-46ab4da1.png)
+![](/blogs/cloud-networking-fundamentals/image-46ab4da1.webp)
 
-_Credits: [https://d1.awsstatic.com/aws-answers/answers-images/active-dc-multiple-config.76bf559f32eb4ad69a32ce0fa43401390865c372.png](/blogs/cloud-networking-fundamentals/image-46ab4da1.png)_
+_Credits: [https://d1.awsstatic.com/aws-answers/answers-images/active-dc-multiple-config.76bf559f32eb4ad69a32ce0fa43401390865c372.png](/blogs/cloud-networking-fundamentals/image-46ab4da1.webp)_
 
 AWS Direct Connect, it enables you to create a connection between your data center and an AWS region, not just a VPC, it’s actually connected to a defined region. **The reason it’s connected to a region and not a VPC is that a Direct Connect connection allows you to access public as as private resources.**
 
@@ -248,9 +248,9 @@ AWS Direct Connect, it enables you to create a connection between your data cent
 
 ### Other AWS services you should know about
 
-![](/blogs/cloud-networking-fundamentals/smarck-finaldiagram1.png)
+![](/blogs/cloud-networking-fundamentals/smarck-finaldiagram1.webp)
 
-_Credits: [https://d2908q01vomqb2.cloudfront.net/22d200f8670dbdb3e253a90eee5098477c95c23d/2017/11/15/SMarck-finaldiagram1.png](/blogs/cloud-networking-fundamentals/smarck-finaldiagram1.png)_
+_Credits: [https://d2908q01vomqb2.cloudfront.net/22d200f8670dbdb3e253a90eee5098477c95c23d/2017/11/15/SMarck-finaldiagram1.png](/blogs/cloud-networking-fundamentals/smarck-finaldiagram1.webp)_
 
 **_A.Route 53:_**
 
@@ -258,9 +258,9 @@ Route 53 is Amazon’s highly available and scalable domain name system that pro
 
 Route 53 is able to provide this service through its global network of authoritative DNS servers that reduce latency and can be managed via the management console or API.
 
-![](/blogs/cloud-networking-fundamentals/how-route-53-routes-traffic.png)
+![](/blogs/cloud-networking-fundamentals/how-route-53-routes-traffic.webp)
 
-_Credits: [https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/images/how-route-53-routes-traffic.png](/blogs/cloud-networking-fundamentals/how-route-53-routes-traffic.png)_
+_Credits: [https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/images/how-route-53-routes-traffic.png](/blogs/cloud-networking-fundamentals/how-route-53-routes-traffic.webp)_
 
 **To understand Route 53, let me explain some of the components and elements used within the service,**
 
@@ -291,9 +291,9 @@ AWS edge locations are sites deployed in major cities and highly populated areas
 3.  If the content is not there, or the cache has expired for that content at the edge location, then CloudFront will request the content from the source origin again.
 4.  This content will then be used to maintain a fresh cache for any future request until it again expires.
 
-![](/blogs/cloud-networking-fundamentals/cloudfront-cdn-diagram-v2.png)
+![](/blogs/cloud-networking-fundamentals/cloudfront-cdn-diagram-v2.webp)
 
-_Credits:[https://d0.awsstatic.com/product-marketing/Cloudfront-cdn-diagram-v2.PNG](/blogs/cloud-networking-fundamentals/cloudfront-cdn-diagram-v2.png)_
+_Credits:[https://d0.awsstatic.com/product-marketing/Cloudfront-cdn-diagram-v2.PNG](/blogs/cloud-networking-fundamentals/cloudfront-cdn-diagram-v2.webp)_
 
 _**For more information on basics of computer networking,**_ [**https://programmerprodigy.code.blog/2021/01/19/how-does-modern-computer-networking-work/**](/blogs/how-does-modern-computer-networking-work/)
 

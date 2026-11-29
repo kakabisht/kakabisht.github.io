@@ -5,7 +5,7 @@ date: "2021-07-14T07:38:27.000Z"
 updated: "2021-07-14T15:05:34.000Z"
 categories: ["OS"]
 tags: ["OS evolution","OS structures","operating system evolution","operating system process management","operating system process scheduling algorithms","operating system process synchronization","operating system structures","process synchronization with monitors","process synchronization with semaphores"]
-image: "/blogs/information-to-know-about-operating-system/os-linux.jpg"
+image: "/blogs/information-to-know-about-operating-system/os-linux.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2021/07/14/information-to-know-about-operating-system/"
 ---
@@ -73,9 +73,9 @@ In this method, the CPU time is shared by different processes. So, it is said to
 5.  **I/O Buffer**: I/O devices are very important in computer systems. They provide users with the means of interacting with the system. This layer handles the buffers for the I/O devices and makes sure that they work correctly.
 6.  **User Programs**: This is the highest layer in the layered operating system. This layer deals with the many user programs and applications that run in an operating system such as word processors, games, browsers, etc.
 
-![](/blogs/information-to-know-about-operating-system/layered-structure-of-the-the-os-l.jpg)
+![](/blogs/information-to-know-about-operating-system/layered-structure-of-the-the-os-l.webp)
 
-_Credits: [https://image2.slideserve.com/3841150/layered-structure-of-the-the-os-l.jpg](/blogs/information-to-know-about-operating-system/layered-structure-of-the-the-os-l.jpg)_
+_Credits: [https://image2.slideserve.com/3841150/layered-structure-of-the-the-os-l.jpg](/blogs/information-to-know-about-operating-system/layered-structure-of-the-the-os-l.webp)_
 
 **Advantages of layered architecture:**
 
@@ -171,9 +171,9 @@ Process execution consists of a _cycle_ of a **CPU time burst** or CPU execution
 3.  **Device queues** – set of processes waiting for an I/O device
 4.  Processes migrate among the various queues
 
-![](/blogs/information-to-know-about-operating-system/3-05-queues.jpg)
+![](/blogs/information-to-know-about-operating-system/3-05-queues.webp)
 
-_Credits: [https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/images/Chapter3/3\_05\_Queues.jpg](/blogs/information-to-know-about-operating-system/3-05-queues.jpg)_
+_Credits: [https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/images/Chapter3/3\_05\_Queues.jpg](/blogs/information-to-know-about-operating-system/3-05-queues.webp)_
 
 ### _SINGLE PROCESSOR SCHEDULING ALGORITHMS_:
 
@@ -215,9 +215,9 @@ SJF is a priority scheduling algorithm where priority is the predicted next CPU 
 
 The main problem with priority scheduling is **starvation**, that is, low priority processes may never execute. A solution is **aging**; as time progresses, the priority of a process in the ready queue is increased.
 
-![](/blogs/information-to-know-about-operating-system/scheduling-l.jpg)
+![](/blogs/information-to-know-about-operating-system/scheduling-l.webp)
 
-_Credits: [https://image1.slideserve.com/1720222/scheduling-l.jpg](/blogs/information-to-know-about-operating-system/scheduling-l.jpg)_
+_Credits: [https://image1.slideserve.com/1720222/scheduling-l.jpg](/blogs/information-to-know-about-operating-system/scheduling-l.webp)_
 
   
 **4.ROUND ROBIN (RR) SCHEDULING**:
@@ -308,9 +308,9 @@ Must guarantee that no two processes can execute wait () and signal () on the sa
         -   Can lead to deadlock!
     -    Omitting  of wait (mutex) or signal (mutex)
 
-![](/blogs/information-to-know-about-operating-system/image-00d4d7b3.jpg)
+![](/blogs/information-to-know-about-operating-system/image-00d4d7b3.webp)
 
-_Credits: [https://pediaa.com/wp-content/uploads/2019/06/Difference-Between-Semaphore-and-Monitor-Comparison-Summary.jpg](/blogs/information-to-know-about-operating-system/image-00d4d7b3.jpg)_
+_Credits: [https://pediaa.com/wp-content/uploads/2019/06/Difference-Between-Semaphore-and-Monitor-Comparison-Summary.jpg](/blogs/information-to-know-about-operating-system/image-00d4d7b3.webp)_
 
 #### _Monitor_:
 

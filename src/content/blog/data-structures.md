@@ -5,7 +5,7 @@ date: "2020-04-01T06:40:14.000Z"
 updated: "2020-05-26T12:35:04.000Z"
 categories: ["General","c++","data structures","java","python"]
 tags: ["#DS","#basics","#data","#datastrucutres"]
-image: "/blogs/data-structures/1wqry7bt9cmfvivkoaimfvq.png"
+image: "/blogs/data-structures/1wqry7bt9cmfvivkoaimfvq.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2020/04/01/data-structures/"
 ---
@@ -16,7 +16,7 @@ For example
 1.You can either Store data in tuple or list , depending on operations you want to perform.  
 2\. You can either use yield function use in python or declare data type to store temporary data.As you can see below ,
 
-![](/blogs/data-structures/image-3.png)
+![](/blogs/data-structures/image-3.webp)
 
 A real life example of data structure might be , your grocery list ,there are various ways you might write stuff on your list:
 
@@ -39,7 +39,7 @@ There are two mechanism for storing data on your computer:
 
 memory is like a temporary storage option , as it is faster and efficient to access data from memory.
 
-![](/blogs/data-structures/image-5.png)
+![](/blogs/data-structures/image-5.webp)
 
 _You can see how much memory used._
 
@@ -50,7 +50,7 @@ It works on LIFO principle .
 
 2\. Heap : Used to allocate big data of memory ,this is what we call Dynamic Memory .This memory is managed by programmer .
 
-![Image result for stack memory](/blogs/data-structures/3c996-1eruy02ysmso4tbjm7mrhjg.png)
+![Image result for stack memory](/blogs/data-structures/3c996-1eruy02ysmso4tbjm7mrhjg.webp)
 
 _[https://www.google.com/url?sa=i&url=https%3A%2F%2Fheartbeat.fritz.ai%2Fmemory-management-in-swift-heaps-stacks-baa755abe16a&psig=AOvVaw09z84jBhCkG022US9YaSHx&ust=1585236147374000&source=images&cd=vfe&ved=0CAIQjRxqFwoTCOjProb3tegCFQAAAAAdAAAAABAD](https://www.google.com/url?sa=i&url=https%3A%2F%2Fheartbeat.fritz.ai%2Fmemory-management-in-swift-heaps-stacks-baa755abe16a&psig=AOvVaw09z84jBhCkG022US9YaSHx&ust=1585236147374000&source=images&cd=vfe&ved=0CAIQjRxqFwoTCOjProb3tegCFQAAAAAdAAAAABAD)_
 
@@ -71,9 +71,9 @@ It is a collection of same data types ,it is stored continuously in memory.
 for example : int a\[10\]  //declares an array of size 10 .  
 a\[postion\_you\_want\_to\_access\] can be used to access a particular location of an array ,
 
-![Image result for array](/blogs/data-structures/65228-0tdrt1runaaf2jrd8.jpg)
+![Image result for array](/blogs/data-structures/65228-0tdrt1runaaf2jrd8.webp)
 
-_[https://programmerprodigycode.wordpress.com/wp-content/uploads/2020/04/65228-0tdrt1runaaf2jrd8.jpg](/blogs/data-structures/65228-0tdrt1runaaf2jrd8.jpg)_
+_[https://programmerprodigycode.wordpress.com/wp-content/uploads/2020/04/65228-0tdrt1runaaf2jrd8.jpg](/blogs/data-structures/65228-0tdrt1runaaf2jrd8.webp)_
 
 [_[Image no longer available: Image result for array contiguous memory]_](https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.slideshare.net%2FAdilAslam4%2Farrays-in-c-75597670&psig=AOvVaw0AfWTQp8J3kIG6zH2UZI1L&ust=1585236828203000&source=images&cd=vfe&ved=0CAIQjRxqFwoTCIiLksz5tegCFQAAAAAdAAAAABAL)
 

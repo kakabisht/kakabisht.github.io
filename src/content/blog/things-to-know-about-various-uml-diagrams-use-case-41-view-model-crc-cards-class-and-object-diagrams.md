@@ -5,7 +5,7 @@ date: "2021-12-21T08:05:20.000Z"
 updated: "2021-12-21T08:05:25.000Z"
 categories: ["General"]
 tags: ["Introduction to 4+1 view model","Introduction to Class diagrams","Introduction to Class responsibility collaborator cards","Introduction to Object diagrams","Introduction to UML","Introduction to Use case diagrams"]
-image: "/blogs/things-to-know-about-various-uml-diagrams-use-case-41-view-model-crc-cards-class-and-object-diagrams/uml.jpg"
+image: "/blogs/things-to-know-about-various-uml-diagrams-use-case-41-view-model-crc-cards-class-and-object-diagrams/uml.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2021/12/21/things-to-know-about-various-uml-diagrams-use-case-41-view-model-crc-cards-class-and-object-diagrams/"
 ---
@@ -38,7 +38,7 @@ A general UML diagram classification would be based on the type of UML diagrams,
 3.  Structure diagrams: A type of diagram that depicts the element of a specification that are irrespective of time.
     1.  class, object, component, and deployment.
 
-![](/blogs/things-to-know-about-various-uml-diagrams-use-case-41-view-model-crc-cards-class-and-object-diagrams/4189c-0wzkvkvh4fwjv5vfx.png)
+![](/blogs/things-to-know-about-various-uml-diagrams-use-case-41-view-model-crc-cards-class-and-object-diagrams/4189c-0wzkvkvh4fwjv5vfx.webp)
 
 _Credits:[http://programmerprodigycode.wordpress.com/wp-content/uploads/2021/12/4189c-0wzkvkvh4fwjv5vfx.png](http://programmerprodigycode.wordpress.com/wp-content/uploads/2021/12/4189c-0wzkvkvh4fwjv5vfx.png)_
 
@@ -46,16 +46,16 @@ _Credits:[http://programmerprodigycode.wordpress.com/wp-content/uploads/2021/12/
 
 1.**Dependencies**: a semantic relationship between two or more elements. It is denoted using a dashed line pointing from dependent class to independent class.
 
-![](/blogs/things-to-know-about-various-uml-diagrams-use-case-41-view-model-crc-cards-class-and-object-diagrams/385cc7d51d73f7373d10159c005ae9b5.jpg)
+![](/blogs/things-to-know-about-various-uml-diagrams-use-case-41-view-model-crc-cards-class-and-object-diagrams/385cc7d51d73f7373d10159c005ae9b5.webp)
 
-_Credits: [https://i.pinimg.com/474x/38/5c/c7/385cc7d51d73f7373d10159c005ae9b5.jpg](/blogs/things-to-know-about-various-uml-diagrams-use-case-41-view-model-crc-cards-class-and-object-diagrams/385cc7d51d73f7373d10159c005ae9b5.jpg)_
+_Credits: [https://i.pinimg.com/474x/38/5c/c7/385cc7d51d73f7373d10159c005ae9b5.jpg](/blogs/things-to-know-about-various-uml-diagrams-use-case-41-view-model-crc-cards-class-and-object-diagrams/385cc7d51d73f7373d10159c005ae9b5.webp)_
 
 2\. **Generalisation**: it denotes an inheritance of attributes and behaviour from the super class to subclass. It is denoted using an hollow triangle pointing from subclass to parent class.
 
 1.  it represents ” is a” relationships among classes and objects.
 2.  Represented by a line with an hollow arrow head pointing to the super class at the super class end
 
-![](/blogs/things-to-know-about-various-uml-diagrams-use-case-41-view-model-crc-cards-class-and-object-diagrams/image006.jpg)
+![](/blogs/things-to-know-about-various-uml-diagrams-use-case-41-view-model-crc-cards-class-and-object-diagrams/image006.webp)
 
 _Credits:[http://www.cs.sjsu.edu/~pearce/modules/lectures/uml/class/Generalization.htm](http://www.cs.sjsu.edu/~pearce/modules/lectures/uml/class/Generalization.htm)_
 
@@ -70,7 +70,7 @@ _Credits:[http://www.cs.sjsu.edu/~pearce/modules/lectures/uml/class/Generalizati
 5.  A class can also have self association.
 6.  Indicated by a line, the end of the line contains cardinality of the relationship.
 
-![](/blogs/things-to-know-about-various-uml-diagrams-use-case-41-view-model-crc-cards-class-and-object-diagrams/5856e-1nzmshzq7nenjzaal96ibpg.png)
+![](/blogs/things-to-know-about-various-uml-diagrams-use-case-41-view-model-crc-cards-class-and-object-diagrams/5856e-1nzmshzq7nenjzaal96ibpg.webp)
 
 _Credits: [https://medium.com/@smagid\_allThings/uml-class-diagrams-tutorial-step-by-step-520fd83b300b](https://medium.com/@smagid_allThings/uml-class-diagrams-tutorial-step-by-step-520fd83b300b)_
 
@@ -160,9 +160,9 @@ A view model in systems engineering is a framework. It defines a set of views to
 
 Viewpoint modelling has become an effective approach for dealing with the inherent complexity of large distributed systems. As different stakeholders always have different interest in a software system. The four logical views of the model are
 
-![](/blogs/things-to-know-about-various-uml-diagrams-use-case-41-view-model-crc-cards-class-and-object-diagrams/41-view-model-2.png)
+![](/blogs/things-to-know-about-various-uml-diagrams-use-case-41-view-model-crc-cards-class-and-object-diagrams/41-view-model-2.webp)
 
-_Credits:[https://herbertograca.files.wordpress.com/2019/07/41\_view\_model-2.png](/blogs/things-to-know-about-various-uml-diagrams-use-case-41-view-model-crc-cards-class-and-object-diagrams/41-view-model-2.png)_
+_Credits:[https://herbertograca.files.wordpress.com/2019/07/41\_view\_model-2.png](/blogs/things-to-know-about-various-uml-diagrams-use-case-41-view-model-crc-cards-class-and-object-diagrams/41-view-model-2.webp)_
 
 **Relationship among the views:**
 
@@ -183,9 +183,9 @@ Advantages of 4+ view model:
 
 CRC cards can be used to visualise and test different class based models during the design phase. A class diagram describes the static view of a system in terms of classes and relationships among the classes.
 
-![](/blogs/things-to-know-about-various-uml-diagrams-use-case-41-view-model-crc-cards-class-and-object-diagrams/470826-1-en-23-figa-html.jpg)
+![](/blogs/things-to-know-about-various-uml-diagrams-use-case-41-view-model-crc-cards-class-and-object-diagrams/470826-1-en-23-figa-html.webp)
 
-_credits:[https://media.springernature.com/original/springer-static/image/chp%3A10.1007%2F978-1-4842-4206-3\_23/MediaObjects/470826\_1\_En\_23\_Figa\_HTML.jpg](/blogs/things-to-know-about-various-uml-diagrams-use-case-41-view-model-crc-cards-class-and-object-diagrams/470826-1-en-23-figa-html.jpg)_
+_credits:[https://media.springernature.com/original/springer-static/image/chp%3A10.1007%2F978-1-4842-4206-3\_23/MediaObjects/470826\_1\_En\_23\_Figa\_HTML.jpg](/blogs/things-to-know-about-various-uml-diagrams-use-case-41-view-model-crc-cards-class-and-object-diagrams/470826-1-en-23-figa-html.webp)_
 
 **Q.How to find classes?**
 
@@ -220,9 +220,9 @@ To answer these questions, we use following relationships
 2.  is analogous to/ depends on: similar responsibilities, should maybe have a common super class with it
 3.  is part of: to clarify responsibility between parts of an aggregate class
 
-![](/blogs/things-to-know-about-various-uml-diagrams-use-case-41-view-model-crc-cards-class-and-object-diagrams/transaction-crc.png)
+![](/blogs/things-to-know-about-various-uml-diagrams-use-case-41-view-model-crc-cards-class-and-object-diagrams/transaction-crc.webp)
 
-_Credits: [https://www.inf.ed.ac.uk/teaching/courses/inf1/op/Tutorials/2008/transaction-crc.png](/blogs/things-to-know-about-various-uml-diagrams-use-case-41-view-model-crc-cards-class-and-object-diagrams/transaction-crc.png)_
+_Credits: [https://www.inf.ed.ac.uk/teaching/courses/inf1/op/Tutorials/2008/transaction-crc.png](/blogs/things-to-know-about-various-uml-diagrams-use-case-41-view-model-crc-cards-class-and-object-diagrams/transaction-crc.webp)_
 
 ### _4.**Class diagram:**_
 
@@ -249,7 +249,7 @@ An Interface is a set of operations that specifies the behaviour of objects with
 
 A realisation relationships connects a class with an interface that supplies its behavioural specification. It is rendered by a dashed line with a hollow triangle towards the specifier.
 
-![](/blogs/things-to-know-about-various-uml-diagrams-use-case-41-view-model-crc-cards-class-and-object-diagrams/image002.jpg)
+![](/blogs/things-to-know-about-various-uml-diagrams-use-case-41-view-model-crc-cards-class-and-object-diagrams/image002.webp)
 
 _Credits: [http://www.cs.sjsu.edu/~pearce/modules/lectures/oop/basics/interfaces\_files/image002.jpg](http://www.cs.sjsu.edu/~pearce/modules/lectures/oop/basics/interfaces_files/image002.jpg)_
 
@@ -273,9 +273,9 @@ Objects diagrams represent an instance of a class diagram. The basic concepts ar
 
 To capture a particular system, numbers of class diagrams are limited but if we consider object diagrams then we can have unlimited number of instances which are unique in nature.
 
-![](/blogs/things-to-know-about-various-uml-diagrams-use-case-41-view-model-crc-cards-class-and-object-diagrams/03-class-diagram-to-object-diagram.png)
+![](/blogs/things-to-know-about-various-uml-diagrams-use-case-41-view-model-crc-cards-class-and-object-diagrams/03-class-diagram-to-object-diagram.webp)
 
-_Credits: [https://cdn-images.visual-paradigm.com/guide/uml/what-is-object-diagram/03-class-diagram-to-object-diagram.png](/blogs/things-to-know-about-various-uml-diagrams-use-case-41-view-model-crc-cards-class-and-object-diagrams/03-class-diagram-to-object-diagram.png)_
+_Credits: [https://cdn-images.visual-paradigm.com/guide/uml/what-is-object-diagram/03-class-diagram-to-object-diagram.png](/blogs/things-to-know-about-various-uml-diagrams-use-case-41-view-model-crc-cards-class-and-object-diagrams/03-class-diagram-to-object-diagram.webp)_
 
 **A single object diagram cannot capture all the necessary instances or rather cannot specify all objects of a system. So the solution is,**
 

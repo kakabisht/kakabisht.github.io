@@ -5,7 +5,7 @@ date: "2020-12-27T08:47:19.000Z"
 updated: "2020-12-27T08:49:32.000Z"
 categories: ["General","Uncategorized"]
 tags: ["Cocomo model","DFD","Project size estimation","SDLC","Software design concepts","Software design process","Software development paradigms","Software requirement","Software requirement specification","Software risk management","Software testing","data flow diagrams","design process","software","software analysis","software development life cycle","software engineering"]
-image: "/blogs/basics-of-software-engineering/image-51d30b02.png"
+image: "/blogs/basics-of-software-engineering/image-51d30b02.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2020/12/27/basics-of-software-engineering/"
 ---
@@ -56,7 +56,7 @@ _[Image no longer available]_
 1.  In time
 2.  In resource
 
-![](/blogs/basics-of-software-engineering/image-9a537156.png)
+![](/blogs/basics-of-software-engineering/image-9a537156.webp)
 
 **_Software Engineering provides a standard procedure to design and develop a software._**
 
@@ -69,7 +69,7 @@ _[Image no longer available]_
 
 ### _Software Development Life Cycle:_
 
-![](/blogs/basics-of-software-engineering/image-26a28b96.jpg)
+![](/blogs/basics-of-software-engineering/image-26a28b96.webp)
 
 **1.Problem Definition:**
 
@@ -97,7 +97,7 @@ Two types of designs are made, logical and physical design, along with Data flow
 
 Select a strategy to develop the software, A software development paradigm has its own set of tools, methods and procedures which are expressed clearly and defines software development life cycle.
 
-![](/blogs/basics-of-software-engineering/image-de50d9bb.jpg)
+![](/blogs/basics-of-software-engineering/image-de50d9bb.webp)
 
 **1.Waterfall model:**
 
@@ -139,7 +139,7 @@ It is planning, organizing and managing resources for successful completion of s
 
 **There are three constraints for any software project.**
 
-![](/blogs/basics-of-software-engineering/image-92e2453d.jpg)
+![](/blogs/basics-of-software-engineering/image-92e2453d.webp)
 
 #### _software metric :_
 
@@ -173,13 +173,13 @@ Regression model based on LOC, It is a procedural cost estimate model for softwa
 2.  Semi detached: Between organic and Embedded
 3.  Embedded: Difficult Problem statement
 
-![](/blogs/basics-of-software-engineering/image-43a51089.jpg)
+![](/blogs/basics-of-software-engineering/image-43a51089.webp)
 
 ##### Types of models:
 
 1.**_Basic model:_** Can be used for quick and slightly rough calculations of software costs. Not very accurate. It assumes effort is only a function of the number of lines of code and some constraints evaluated according to the different software system.
 
-![](/blogs/basics-of-software-engineering/75c72-iu.jpg)
+![](/blogs/basics-of-software-engineering/75c72-iu.webp)
 
 2.**_Intermediate model:_** Various other factors are taken into account, know as Cost Drivers for evaluating effort in this model
 
@@ -210,7 +210,7 @@ Regression model based on LOC, It is a procedural cost estimate model for softwa
 2.  Application of software engineering methods
 3.  Required development schedule
 
-![](/blogs/basics-of-software-engineering/b05d0-iu.jpg)
+![](/blogs/basics-of-software-engineering/b05d0-iu.webp)
 
 3.**_Detailed/Complete model:_** The detailed model uses different effort multipliers for each cost driver attribute, the whole software is divided into different modules, then we apply CoCoMo in different modules. The Six phases of detailed CoCoMo are:
 
@@ -221,7 +221,7 @@ Regression model based on LOC, It is a procedural cost estimate model for softwa
 5.  Integration and test
 6.  Cost Constructive model
 
-![](/blogs/basics-of-software-engineering/image-9e3da90b.jpg)
+![](/blogs/basics-of-software-engineering/image-9e3da90b.webp)
 
 **_The effort is calculated as a function of program size and a set of cost drivers are given according to each phase of the software life cycle._**
 
@@ -243,7 +243,7 @@ They visually represent systems and process that would be hard to describe in a 
 1.  How things happen in an information flow
 2.  These diagrams specify the software, hardware, files, storage and people involved
 
-![](/blogs/basics-of-software-engineering/image-11111472.png)
+![](/blogs/basics-of-software-engineering/image-11111472.webp)
 
 **_For more information,_**
 
@@ -257,7 +257,7 @@ They visually represent systems and process that would be hard to describe in a 
 
 For level 0 diagram, refer to the requirement analysis document and draw input, main process/ system and output only in the DFD. This of it as an abstract view.
 
-![](/blogs/basics-of-software-engineering/0-level.png)
+![](/blogs/basics-of-software-engineering/0-level.webp)
 
 **1 Level DFD: Showing data stores, first division of main processes**
 
@@ -268,13 +268,13 @@ A level 1 DFD notates each of the main sub processes that together form the comp
 3.  Draw the data flows
 4.  Each process should have an input and an output, each data soted should have an input and an output.
 
-![](/blogs/basics-of-software-engineering/untitled-diagram-210.png)
+![](/blogs/basics-of-software-engineering/untitled-diagram-210.webp)
 
 **2 Level DFD: Decomposition of processes**
 
 It can be used to plan or record the specific/necessary detail about the system’s functioning.
 
-![](/blogs/basics-of-software-engineering/2-level.png)
+![](/blogs/basics-of-software-engineering/2-level.webp)
 
 #### _Key benefits of project scheduling software:_
 
@@ -405,11 +405,11 @@ By separating concerns into smaller, and therefore more manageable pieces, a pro
 1.  **Cohesion**: How strongly each of the functions are related within a program module.
 2.  **Coupling**: How much each of the program modules are dependent on the other program modules.
 
-![](/blogs/basics-of-software-engineering/image-c8155df8.jpg)
+![](/blogs/basics-of-software-engineering/image-c8155df8.webp)
 
 8.**Refinement and improvement:** Refining and improving our Code, in order to reduce ambiguity in the code and optimize it.
 
-![](/blogs/basics-of-software-engineering/39293-iu.jpg)
+![](/blogs/basics-of-software-engineering/39293-iu.webp)
 
 9.**Aspects:** Cross cutting concern that must be accommodated as refinement and modularization occur.
 
@@ -441,7 +441,7 @@ It is fundamental to ensure the software quality and t have a workable functiona
 
 A good test case design technique is crucial to improve the quality of the software testing process. This helps to improve the overall quality and effectiveness of the software.
 
-![](/blogs/basics-of-software-engineering/image-a5080093.jpg)
+![](/blogs/basics-of-software-engineering/image-a5080093.webp)
 
 1.  **White box testing:** It is based on the knowledge about the internal logic of an application’s code. Internal software and code working should be know for performing this type of testing. Also know as Glass box testing.
 2.  **Black Box testing:** Internal system design is not considered in this type of testing. Tests are based on the requirements and functionality.

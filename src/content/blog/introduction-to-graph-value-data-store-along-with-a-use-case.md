@@ -5,7 +5,7 @@ date: "2021-06-28T17:27:50.000Z"
 updated: "2021-06-28T17:27:55.000Z"
 categories: ["database"]
 tags: ["advantages of graph data stores","architecture of Neo 4J","introduction to graph data store","introduction to graph database"]
-image: "/blogs/introduction-to-graph-value-data-store-along-with-a-use-case/graph-db.png"
+image: "/blogs/introduction-to-graph-value-data-store-along-with-a-use-case/graph-db.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2021/06/28/introduction-to-graph-value-data-store-along-with-a-use-case/"
 ---
@@ -29,7 +29,7 @@ While relational databases are highly-structured repositories of information, no
 
 Since it doesn’t use a predefined schema that is enforced by a database engine, a non-relational database can use structured, semi-structured, and unstructured data without difficulty.
 
-![](/blogs/introduction-to-graph-value-data-store-along-with-a-use-case/schemaless.png)
+![](/blogs/introduction-to-graph-value-data-store-along-with-a-use-case/schemaless.webp)
 
 _Credits: [https://www.flyingmachinestudios.com/assets/images/posts/datomic/schCredits](https://www.flyingmachinestudios.com/assets/images/posts/datomic/schCredits): [https://www.flyingmachinestudios.com/assets/images/posts/datomic/schemaless.pngemaless.png](https://www.flyingmachinestudios.com/assets/images/posts/datomic/schemaless.pngemaless.png)_
 
@@ -53,7 +53,7 @@ Accessing nodes and relationships in a native graph database is an efficient, co
 
 Independent of the total size of your dataset, graph databases excel at managing highly-connected data and complex queries. With only a pattern and a set of starting points, graph databases explore the neighboring data around those initial starting points, collecting and aggregating information from millions of nodes and relationships, and leaving any data outside the search perimeter untouched.
 
-![](/blogs/introduction-to-graph-value-data-store-along-with-a-use-case/aa266-07mbrcvccphms-fd.png)
+![](/blogs/introduction-to-graph-value-data-store-along-with-a-use-case/aa266-07mbrcvccphms-fd.webp)
 
 _Credits: [http://programmerprodigycode.wordpress.com/wp-content/uploads/2021/06/aa266-07mbrcvccphms\_fd\_.png](http://programmerprodigycode.wordpress.com/wp-content/uploads/2021/06/aa266-07mbrcvccphms_fd_.png)_
 
@@ -69,9 +69,9 @@ _Credits: [http://programmerprodigycode.wordpress.com/wp-content/uploads/2021/06
 
 **Due to the efficient way relationships are stored, two nodes can share any number or type of relationships without sacrificing performance.** Although they are stored in a specific direction, relationships can always be navigated efficiently in either direction.
 
-![](/blogs/introduction-to-graph-value-data-store-along-with-a-use-case/neo4jpropertygraphmodel.png)
+![](/blogs/introduction-to-graph-value-data-store-along-with-a-use-case/neo4jpropertygraphmodel.webp)
 
-_Credits: [https://s3.amazonaws.com/dev.assets.neo4j.com/course/graph-data-modeling/images/Neo4jPropertyGraphModel.png](/blogs/introduction-to-graph-value-data-store-along-with-a-use-case/neo4jpropertygraphmodel.png)_
+_Credits: [https://s3.amazonaws.com/dev.assets.neo4j.com/course/graph-data-modeling/images/Neo4jPropertyGraphModel.png](/blogs/introduction-to-graph-value-data-store-along-with-a-use-case/neo4jpropertygraphmodel.webp)_
 
 **Graph databases are most useful when handling data containing relationships that have important associated context. Some examples are,**
 
@@ -115,9 +115,9 @@ Unless you’re building a desktop app or you’re building a small, lightly tra
   
 We can cluster Neo4j instances for high read throughput and high availability, and this is a feature of the enterprise version of the product. Today, Neo4j employs a traditional master/slave architecture.
 
-![](/blogs/introduction-to-graph-value-data-store-along-with-a-use-case/image-2ecb513f.png)
+![](/blogs/introduction-to-graph-value-data-store-along-with-a-use-case/image-2ecb513f.webp)
 
-_Credits:[https://s3.amazonaws.com/dev.assets.neo4j.com/wp-content/uploads/high-availability-architecture.png](/blogs/introduction-to-graph-value-data-store-along-with-a-use-case/image-2ecb513f.png)_
+_Credits:[https://s3.amazonaws.com/dev.assets.neo4j.com/wp-content/uploads/high-availability-architecture.png](/blogs/introduction-to-graph-value-data-store-along-with-a-use-case/image-2ecb513f.webp)_
 
 **The other instances in the cluster act as slaves, and they’re polling the master at frequent intervals in order to pull transactions across.**
 

@@ -5,7 +5,7 @@ date: "2020-06-10T18:33:01.000Z"
 updated: "2020-06-11T04:35:10.000Z"
 categories: ["AWS","General","Tech trends"]
 tags: ["AWS","AWS ApI gateway","AWS Identity Access Management","AWS Lambda","Amazon web services","Severless website with s3","amazon cloudfront","amazon dynamo Db","amazon lex","amazon s3","chat bot","fundamentals of aws","severless application","severless website"]
-image: "/blogs/aws-fundamentals-building-server-less-applications/aws-severless.png"
+image: "/blogs/aws-fundamentals-building-server-less-applications/aws-severless.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2020/06/10/aws-fundamentals-building-server-less-applications/"
 ---
@@ -25,7 +25,7 @@ So, what are the benefits of serverless? Serverless has four main benefits.
 3.  Three, you pay for value. You pay for a consistent throughput, or execution duration, rather than by the server unit.
 4.  Four, Automated high availability. Serverless provides built-in availability and fault tolerance. You don’t need an architect for these capabilities since the servers running the application provide them by default.
 
-![](/blogs/aws-fundamentals-building-server-less-applications/image-06854ea5.png)
+![](/blogs/aws-fundamentals-building-server-less-applications/image-06854ea5.webp)
 
 ## Amazon Lex :
 
@@ -45,7 +45,7 @@ Amazon Polly is a text to speech service that uses advanced deep learning techno
 
 **_While Lex integrates with Polly automatically, when the user interacts with Lex via speech, it sends this text to synthesize to speech to Polly, which in turn returns an audio file, that is then sent back to the user._**
 
-![](/blogs/aws-fundamentals-building-server-less-applications/image-d0dc630a.png)
+![](/blogs/aws-fundamentals-building-server-less-applications/image-d0dc630a.webp)
 
 #### Q. What is flow of Amazon Lex?
 
@@ -59,7 +59,7 @@ A few basic terminologies used are :
 6.  And then, the bot will need to have the answer to every one of the slots to be able to fulfill this entire intent. Once all of the required slots have been filled, it is now time to ask the user.
 7.  It’s time to fulfill this bot. The fulfillment is the business logic required to fulfill your entire goal, your intent, here.
 
-![](/blogs/aws-fundamentals-building-server-less-applications/image-27b962a1.png)
+![](/blogs/aws-fundamentals-building-server-less-applications/image-27b962a1.webp)
 
 **_You can also find the Error Handling section. In the case where the bot can’t match the ask of a user to an utterance in an intent, it will retry twice, as you see it right here. By sending the clarification prompt, that you can see at the top here. “Sorry, what can I help you with?” You can add more prompts, and it will randomly select one of them, which makes the bot seem a lot more human. In the case where it can’t understand what the user wants to either do by not being able to match it with an utterance in an intent or when a user doesn’t provide a valid answer to a prompt, one of the hang-up phrases will be used. In this case, it’s, “Sorry, I am not able to assist at this time.”_**
 
@@ -91,7 +91,7 @@ Amazon S3 provides easy-to-use management features so you can organize your data
 
 **_You just can’t use server-side processing code, like .NET or PHP. You can use a client-side script, like JavaScript. You can still set up your website to interact with other AWS services, like DynamoDB or API Gateway, and pull dynamic information by passing variables using query strings._**
 
-![](/blogs/aws-fundamentals-building-server-less-applications/143fc-iu.png)
+![](/blogs/aws-fundamentals-building-server-less-applications/143fc-iu.webp)
 
 **_Instead of using the website endpoint for S3, you can also bring your own domain name – such as example.com – to serve your content. Amazon S3, along with Amazon Route 53, supports hosting a website at the root domain._**
 
@@ -119,7 +119,7 @@ Another security feature of Cloud Front is origin access identity, or OAI. Let�
 1.  AWS WAF lets you control access to your content based on conditions that you specify. For example, IP addresses or the query string on a content request. Cloud Front then responds with either the requested content, if the conditions are met, or with an HTTP 403 forbidden error.
 2.  All Cloud Front customers benefit from the automatic protection of AWS Shield standard at no additional charge.
 
-![](/blogs/aws-fundamentals-building-server-less-applications/0ddb0-iu.png)
+![](/blogs/aws-fundamentals-building-server-less-applications/0ddb0-iu.webp)
 
 ## Introduction to Amazon API Gateway:
 
@@ -147,7 +147,7 @@ Amazon API Gateway supports mock integrations for API methods. This feature enab
 
 [Origin Access Identity](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html) provides a method to restrict access to S3 content to only a CloudFront Distribution.
 
-![](/blogs/aws-fundamentals-building-server-less-applications/image-ef0f39b7.png)
+![](/blogs/aws-fundamentals-building-server-less-applications/image-ef0f39b7.webp)
 
 ## AWS Identity Access Management (IAM):
 
@@ -196,7 +196,7 @@ Depending on what your code does, you may require Lambda to access other AWS ser
 
 For example, a Lambda function can be triggered by S3 when a new object gets uploaded. So if you wanted to transform a picture that is uploaded to an S3 bucket and flip it upside down towards another S3 bucket.
 
-![](/blogs/aws-fundamentals-building-server-less-applications/image-3888f7d2.png)
+![](/blogs/aws-fundamentals-building-server-less-applications/image-3888f7d2.webp)
 
 There are a few ways to do the above task,
 
@@ -233,13 +233,13 @@ Now a limitation of Lambda is that a single execution can only run for maximum o
 
 API Gateway sends its data into Lambda via automatically packaging everything up into a JSON payload, the name parameter may not be passed the same way as how I’ve done my test in the first place. In fact, we’re going to need to go and modify our code.
 
-![](/blogs/aws-fundamentals-building-server-less-applications/image-3ecd2ea9.png)
+![](/blogs/aws-fundamentals-building-server-less-applications/image-3ecd2ea9.webp)
 
 ## Amazon Dynamo DB :
 
 It’s important to understand the foundational concepts of DynamoDB, such as partition keys and sort keys, as well as local and global secondary indexes.
 
-![](/blogs/aws-fundamentals-building-server-less-applications/image-f93a2c32.jpg)
+![](/blogs/aws-fundamentals-building-server-less-applications/image-f93a2c32.webp)
 
 In DynamoDB, we call a set of information “tables.” A table is a collection of items, and each item is a collection of attributes.
 
@@ -248,7 +248,7 @@ In DynamoDB, we call a set of information “tables.” A table is a collection 
 3.  When a partition and a sort key exist in a table, it is referred to as a “composite primary key” and is composed of two attributes.
 4.  So, while this table isn’t super useful yet, it will become useful when we add attributes.
 
-![](/blogs/aws-fundamentals-building-server-less-applications/image-282b56bc.gif)
+![](/blogs/aws-fundamentals-building-server-less-applications/image-282b56bc.webp)
 
 But now, we need to figure out how this data will be queried to derive meaningful insights. Let’s talk indexes. A “secondary index” is a data structure that contains a subset of attributes from a table, along with an alternate key to support query operations. A table can have multiple secondary indexes, which give you application access to many different query patterns.
 
@@ -263,7 +263,7 @@ By the way, if it’s a local secondary index, there is only one and only opport
 4.  Auto scaling. Auto scaling is a way for you to run a more forgiving type of DynamoDB environment.
 5.  As far as performance goes, these tools are largely automated, since it’s a managed service, which is really nice for you.
 
-![](/blogs/aws-fundamentals-building-server-less-applications/image-91fdfb3b.jpg)
+![](/blogs/aws-fundamentals-building-server-less-applications/image-91fdfb3b.webp)
 
 ## Extending our application :
 
@@ -271,19 +271,19 @@ By the way, if it’s a local secondary index, there is only one and only opport
 
 When we just had Amazon lex we didn’t have a validation perspective of slots, this is solved by AWS Lambda function, it validates each slot or response sent to Lex by the User.
 
-![](/blogs/aws-fundamentals-building-server-less-applications/image-c0eddb92.png)
+![](/blogs/aws-fundamentals-building-server-less-applications/image-c0eddb92.webp)
 
 **_When the intent in configured to invoke a Lambda function as initialization and validation code hook, Amazon Lex invokes the specified Lambda function on each user input after Amazon Lex understands the intent. If the intent is not clear, Amazon Lex can’t invoke the Lambda function. Why would we want a Lambda function invoked for every single utterance or prompt? Validation, of course! But don’t we already do validations in the case where we select Restrict to Slot values and Synonyms in a slot type? Well, yes, but sometimes we don’t control the slot because it’s a built-in slot. As you can see, the Amazon ones._**
 
 **_To add validation, we first need to create a Lambda function. I will be using a blueprint, as the Lex team was nice enough to give us a template for the Lex sample bot that we all need to use. In the Lex console, I will modify both intents to use this Lambda function for initialization and validation, as well as fulfillment._**
 
-![](/blogs/aws-fundamentals-building-server-less-applications/image-3.png)
+![](/blogs/aws-fundamentals-building-server-less-applications/image-3.webp)
 
 **_Session attributes : They contain application-specific information that is passed between a bot and the client application during a session. Amazon Lex passes session attributes to all Lambda functions configured for a bot. If a Lambda function adds or updates session attributes, Amazon Lex passes the new information back to the client application. Session attributes can also be used to add more information in the prompts to the user,_**
 
 **_You may also be wondering what constitutes a user to Lex. Well, when a request is sent to Lex, a user ID is also passed, and that’s what Lex will use as its key to associate all of the session’s attributes until the timeout is reached._**
 
-![](/blogs/aws-fundamentals-building-server-less-applications/image-cd1587b2.png)
+![](/blogs/aws-fundamentals-building-server-less-applications/image-cd1587b2.webp)
 
 **_We can also integrate various channels into our AWS lex chatbot, On top of easily integrating Lex into web UI,or in your mobile application via the AWS mobile SDK, you can integrate your bot with Facebook Messenger, Kik, Slack, and Twilio SMS._**
 

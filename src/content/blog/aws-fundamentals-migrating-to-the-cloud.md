@@ -5,7 +5,7 @@ date: "2020-06-05T09:05:27.000Z"
 updated: "2020-06-11T04:22:17.000Z"
 categories: ["AWS","General","Tech trends"]
 tags: ["AWS","AWS Storage","Amazon web services","Cloud Endure","Cloud adoption framework","Elastic Beanstalk","Scaling","TSO","cloud","fundamentals of aws","migrating application","migrating db","migration to the cloud"]
-image: "/blogs/aws-fundamentals-migrating-to-the-cloud/aws-migrate1.jpg"
+image: "/blogs/aws-fundamentals-migrating-to-the-cloud/aws-migrate1.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2020/06/05/aws-fundamentals-migrating-to-the-cloud/"
 ---
@@ -136,7 +136,7 @@ It’s building in such a way that allows for increased uptime, or availability.
 2.  Another way to help build towards higher availability is to utilize ways to distribute traffic and requests across multiple endpoints or nodes. Using load balancers is a major way this can be accomplished.
 3.  To monitor your environments. Monitoring can help you identify expected trends, trigger actions for anything outside of normal behavior, and help you to automate recovery of anything that might fail within your environment.
 
-![](/blogs/aws-fundamentals-migrating-to-the-cloud/image-ade9d164.jpg)
+![](/blogs/aws-fundamentals-migrating-to-the-cloud/image-ade9d164.webp)
 
 #### Considerations with Migrating DB vs Applications
 
@@ -184,7 +184,7 @@ Using Migration Hub allows you to choose the AWS and partner migration tools tha
 1.  For servers migrated by AWS Server Migration Service, CloudEndure Migration, and other migration services and partners, Migration Hub provides links to the AMIs created or running Amazon EC2 Instances.
 2.  For databases migrated by AWS Database Migration Service, Migration Hub provides the target endpoint ID which can be used as a search filter on the Database Migration Service Management Console.
 
-![](/blogs/aws-fundamentals-migrating-to-the-cloud/image-e68f62c3.png)
+![](/blogs/aws-fundamentals-migrating-to-the-cloud/image-e68f62c3.webp)
 
 ### AWS Application Discovery :
 
@@ -216,7 +216,7 @@ Unmanaged migration tools are the easy, one-and-done methods to move data at sma
 
 **_AWS-managed migration tools help you manage the data migration tasks more efficiently and can be further classified into two broad categories: tools that optimize or replace the internet, like direct connect, and tools that provide a friendly interface to Amazon S3. If you have large archives of data or data lakes or in a situation where bandwidth and data volumes are simply too large, you might want to lift and shift the data from its current location straight into AWS. You can do this either by using dedicated network connections to accelerate network transfers or by physically transferring the data using AWS Snowball_**
 
-![](/blogs/aws-fundamentals-migrating-to-the-cloud/image-2.png)
+![](/blogs/aws-fundamentals-migrating-to-the-cloud/image-2.webp)
 
 ## Storage options while migrating :
 
@@ -226,7 +226,7 @@ So while you’re planning out your migration, be thinking about what the best s
 
 #### 1.1.Amazon Elastic Block Store or EBS :
 
-![](/blogs/aws-fundamentals-migrating-to-the-cloud/image-efc6cf5d.jpg)
+![](/blogs/aws-fundamentals-migrating-to-the-cloud/image-efc6cf5d.webp)
 
 This provides block level storage volumes for use specifically with EC2 instances. EBS volumes behave like raw, unformatted block devices that you can mount as devices to your instances. And while you can mount multiple volumes on the same instance, each volume can only be attached to one instance at a time. Within EBS there are several configurations open to you and the volume types that you can choose include both SSD and traditional HDD options.
 
@@ -237,7 +237,7 @@ The general purpose volume is the most common type and the default volume used b
     1.  For the throughput optimized volumes, these are for frequently accessed throughput intensive workloads. While it’s not the fastest type of storage in EBS, it is a great balance of cost and functionality.
     2.  cold HDD volume. These are going to be best suited for scenarios where the lowest cost block storage is of utmost importance. The major difference between throughput optimized and cold HDD is unsurprisingly enough, the throughput.
 
-![](/blogs/aws-fundamentals-migrating-to-the-cloud/image-11e20bcc.jpg)
+![](/blogs/aws-fundamentals-migrating-to-the-cloud/image-11e20bcc.webp)
 
 #### 1.2.Amazon Elastic File System.
 
@@ -284,7 +284,7 @@ DataSync is a data transfer service that simplifies, automates, and accelerates 
 
 For more information, [A​WS DataSync](https://docs.aws.amazon.com/datasync/latest/userguide/how-datasync-works.html)
 
-![](/blogs/aws-fundamentals-migrating-to-the-cloud/image-7b64b885.png)
+![](/blogs/aws-fundamentals-migrating-to-the-cloud/image-7b64b885.webp)
 
 ## AWS Database Migration Service :
 
@@ -294,7 +294,7 @@ For more information, [A​WS DataSync](https://docs.aws.amazon.com/datasync/lat
 
 It is a tool that makes it easier to migrate relational databases, data warehouses, NoSQL databases, and other types of data stores. You can use it to migrate your data into the AWS cloud, between on-premises, or between a combination of cloud and on-premises setups. Also, if you need to perform a schema change while migrating there is an accompanying tool with DMS called **_AWS Schema Conversion Tool which supports converting your existing database schema from one database engine to another._**
 
-![](/blogs/aws-fundamentals-migrating-to-the-cloud/image-025acba4.jpg)
+![](/blogs/aws-fundamentals-migrating-to-the-cloud/image-025acba4.webp)
 
 To perform a migration, DMS connects to the source data store, reads the source data, and formats the data for consumption by the target data store where it can then load the data into the target. DMS also provides the ability to monitor the migration so that you can keep an eye on everything happening. The service supports migrations to and from the same database engine, like Oracle to Oracle, and also migrations between different database platforms such as Oracle to MySQL or MySQL to Amazon Aurora. You can also use DMS to migrate your on-premises database to a database running on Amazon EC2 instances. DMS can be configured to perform an on-going replication which can allow you to migrate databases with zero downtime.
 
@@ -303,7 +303,7 @@ To perform a migration, DMS connects to the source data store, reads the source 
 1.  [How AWS Database Migration Service Works](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Introduction.html)
 2.  [AWS Schema Conversion Tool (AWS SCT)](https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html)
 
-![](/blogs/aws-fundamentals-migrating-to-the-cloud/image-cc57b1e9.png)
+![](/blogs/aws-fundamentals-migrating-to-the-cloud/image-cc57b1e9.webp)
 
 #### 2.Aurora :
 
@@ -325,7 +325,7 @@ However, when we want to talk with our own resources running inside of AWS, ther
 2.  If your migration or operational requirements need dedicated bandwidth to talk to AWS, or you have a requirement to not use the open internet for communication, there’s AWS Direct Connect. Direct Connect links your internal network to a Direct Connect location over a standard one gigabit or 10 gigabit ethernet fiber optic cable. With this connection in place, you can create virtual interfaces directly to the AWS cloud, for example, to Amazon EC2 and Amazon S3, and to Amazon VPC, bypassing the need for public internet in your network path.
 3.  You can also establish a VPN tunnel over the Direct Connect link, allowing for a secure tunnel of communication from your on-premises resources to the resources in AWS. These connection options can allow for AWS to act as an extension of your network, which enables smoother data transfers, migration cutovers, and ongoing replications.
 
-![](/blogs/aws-fundamentals-migrating-to-the-cloud/image-d88b26c3.png)
+![](/blogs/aws-fundamentals-migrating-to-the-cloud/image-d88b26c3.webp)
 
 ## Deployment Strategies :
 

@@ -4,7 +4,7 @@ description: "Stream processing services and architectures are becoming increasi
 date: "2022-09-01T19:03:24.000Z"
 categories: ["AWS","Distribute"]
 tags: ["Amazon Kinesis","Amazon Kinesis video streams","Amazon data analytics","Amazon data firehose","Amazon kinesis data streams","Batch data architecture","Components of Stream applications","Importance of stream processing","Streaming data","Streaming data architecture","integrating batch processing with stream processing"]
-image: "/blogs/things-to-know-about-streaming-data/data-stream-1.png"
+image: "/blogs/things-to-know-about-streaming-data/data-stream-1.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2022/09/01/things-to-know-about-streaming-data/"
 ---
@@ -21,9 +21,9 @@ Stream processing involves ingesting a continuous data stream and analysing, fil
 
 Businesses, for example, can continuously analyse social media streams to watch changes in public attitude toward their brands and products and respond promptly.
 
-![](/blogs/things-to-know-about-streaming-data/stream-processing-3-01.jpg)
+![](/blogs/things-to-know-about-streaming-data/stream-processing-3-01.webp)
 
-_Image credits: [https://f.hubspotusercontent10.net/hubfs/4757017/stream\_processing\_3-01.jpg](/blogs/things-to-know-about-streaming-data/stream-processing-3-01.jpg)_
+_Image credits: [https://f.hubspotusercontent10.net/hubfs/4757017/stream\_processing\_3-01.jpg](/blogs/things-to-know-about-streaming-data/stream-processing-3-01.webp)_
 
 **Stream processing services and architectures are becoming increasingly popular because they enable developers to mix data feed from multiple sources, and since not all data is produced equally and its value changes.**
 
@@ -58,7 +58,7 @@ Generally speaking, streaming data frameworks are described as having five layer
 4.  The Stream Processing Layer is managed by Consumers. **Consumers access streams, read data,** then process data contained inside a stream. 
 5.  The Consumers **deliver Data Records to the fifth layer, the destination**. Such as a Data Lake or Data Warehouse, durable storage, such as Amazon S3, or Amazon Redshift.
 
-![](/blogs/things-to-know-about-streaming-data/21-streaming-1-400x281-1.png)
+![](/blogs/things-to-know-about-streaming-data/21-streaming-1-400x281-1.webp)
 
 _Image credits: [https://hazelcast.com/wp-content/uploads/2021/12/21\_Streaming\_1-400×281-1.png](https://hazelcast.com/wp-content/uploads/2021/12/21_Streaming_1-400×281-1.png)_
 
@@ -82,9 +82,9 @@ Kinesis Video Streams, Kinesis Data Streams, Kinesis Data Firehose, and Kinesis 
 2.  Base64 text-encoded data is streamed via Kinesis Data Streams, Kinesis Data Firehose, and Kinesis Data Analytics.
     1.  This text-based data comes from sources such as logs, click-stream data, social media feeds, financial transactions, in-game player activity, geolocation services, and IoT device telemetry.
 
-![](/blogs/things-to-know-about-streaming-data/image-a0ad08f8.png)
+![](/blogs/things-to-know-about-streaming-data/image-a0ad08f8.webp)
 
-_Image credits: [https://d1.awsstatic.com/Products/product-name/diagrams/product-page-diagram\_Amazon-Kinesis\_Evolve-from-batch-to-real-time-Analytics.d7ed76be304a30be5720fd159469f157e7c09ede.png](/blogs/things-to-know-about-streaming-data/image-a0ad08f8.png)_
+_Image credits: [https://d1.awsstatic.com/Products/product-name/diagrams/product-page-diagram\_Amazon-Kinesis\_Evolve-from-batch-to-real-time-Analytics.d7ed76be304a30be5720fd159469f157e7c09ede.png](/blogs/things-to-know-about-streaming-data/image-a0ad08f8.webp)_
 
 #### A. Kinsesis Video Streams:
 
@@ -121,9 +121,9 @@ Data buffers are placed within the stream and will be removed when the buffer is
 
 **Another distinction between Kinesis Data Streams and Kinesis Data Firehose is that Kinesis Data Firehose scales automatically.**
 
-![](/blogs/things-to-know-about-streaming-data/image-64fb3890.png)
+![](/blogs/things-to-know-about-streaming-data/image-64fb3890.webp)
 
-_Image credits: [https://user-images.githubusercontent.com/22568316/43876219-0d4d6d32-9b62-11e8-93a3-22c54a9eaf01.png](/blogs/things-to-know-about-streaming-data/image-64fb3890.png)_
+_Image credits: [https://user-images.githubusercontent.com/22568316/43876219-0d4d6d32-9b62-11e8-93a3-22c54a9eaf01.png](/blogs/things-to-know-about-streaming-data/image-64fb3890.webp)_
 
 **Firehose charges depend on the quantity of data put into a delivery stream, the amount of data converted by Data Firehose, and the amount of data provided, as well as an hourly price per Availability Zone, if we send data to a VPC.**
 

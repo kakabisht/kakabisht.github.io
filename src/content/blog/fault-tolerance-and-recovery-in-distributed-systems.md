@@ -5,7 +5,7 @@ date: "2021-07-07T18:59:31.000Z"
 updated: "2021-07-07T19:04:52.000Z"
 categories: ["Distributed"]
 tags: ["Checkpoints in distributed systems","Recovery in distributed systems","State based approach for recovery in distributed systems","Voting Protocol in distributed system","fault tolerance in distributed systems","two phase commit Protocol in distributed system"]
-image: "/blogs/fault-tolerance-and-recovery-in-distributed-systems/fault-tolerance-recovery.jpg"
+image: "/blogs/fault-tolerance-and-recovery-in-distributed-systems/fault-tolerance-recovery.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2021/07/07/fault-tolerance-and-recovery-in-distributed-systems/"
 ---
@@ -19,9 +19,9 @@ Key approaches to design fault tolerant systems:
 1.  Commit protocols(well defined failure).
 2.  Voting protocols(mask failures).
 
-![](/blogs/fault-tolerance-and-recovery-in-distributed-systems/fault-tolerance-1.png)
+![](/blogs/fault-tolerance-and-recovery-in-distributed-systems/fault-tolerance-1.webp)
 
-_Credits: [https://www.minitool.com/images/uploads/lib/2020/10/fault-tolerance/fault-tolerance-1.png](/blogs/fault-tolerance-and-recovery-in-distributed-systems/fault-tolerance-1.png)_
+_Credits: [https://www.minitool.com/images/uploads/lib/2020/10/fault-tolerance/fault-tolerance-1.png](/blogs/fault-tolerance-and-recovery-in-distributed-systems/fault-tolerance-1.webp)_
 
 **Atomic actions are basic building blocks in constructing fault tolerant operations, they have following characteristics:**
 
@@ -95,9 +95,9 @@ Every replica is assigned a certain number of votes. This information is store o
 4.  Every replica is assigned a certain number of votes.
 5.  Read and write permitted only if a certain number of votes are obtained(read quorum) and (Write quorum) by the requesting process.
 
-![](/blogs/fault-tolerance-and-recovery-in-distributed-systems/11203337-ptwo-phase-commit-protocol-1.png)
+![](/blogs/fault-tolerance-and-recovery-in-distributed-systems/11203337-ptwo-phase-commit-protocol-1.webp)
 
-_Credits: [https://dzone.com/storage/temp/11203337-ptwo-phase-commit-protocol-1.png](/blogs/fault-tolerance-and-recovery-in-distributed-systems/11203337-ptwo-phase-commit-protocol-1.png)_
+_Credits: [https://dzone.com/storage/temp/11203337-ptwo-phase-commit-protocol-1.png](/blogs/fault-tolerance-and-recovery-in-distributed-systems/11203337-ptwo-phase-commit-protocol-1.webp)_
 
 ### _B.**Recovery** of a System:_
 
@@ -123,9 +123,9 @@ An error is that part of the state that differs from its intended value and can 
 
 **The forward- error recovery technique on the other hand, incurs less overhead because only those parts of the state that deviate from the intended value need to be corrected.**
 
-![](/blogs/fault-tolerance-and-recovery-in-distributed-systems/cncpt196.gif)
+![](/blogs/fault-tolerance-and-recovery-in-distributed-systems/cncpt196.webp)
 
-_Credits: [https://docs.oracle.com/cd/B19306\_01/server.102/b14220/img/cncpt196.gif](/blogs/fault-tolerance-and-recovery-in-distributed-systems/cncpt196.gif)_
+_Credits: [https://docs.oracle.com/cd/B19306\_01/server.102/b14220/img/cncpt196.gif](/blogs/fault-tolerance-and-recovery-in-distributed-systems/cncpt196.webp)_
 
 Logs are used to store the records. Typically all _write_ records need to be logged. There are two types,
 
@@ -156,7 +156,7 @@ Logs are used to store the records. Typically all _write_ records need to be log
 
 The complete state of a process is saved when a recovery point is established and recovering a process involves reinstating its saved state and resuming the execution of the process from that state.
 
-![](/blogs/fault-tolerance-and-recovery-in-distributed-systems/image-10.png)
+![](/blogs/fault-tolerance-and-recovery-in-distributed-systems/image-10.webp)
 
 #### Recovery in distributed system
 
@@ -233,7 +233,7 @@ Check pointing scheme for DDBS should have 2 objectives:
     -   which transaction’s updates should be included in the database.
     -   Also how to take local check points in no interfering way.
 
-![](/blogs/fault-tolerance-and-recovery-in-distributed-systems/distributed-database-1024x720.png)
+![](/blogs/fault-tolerance-and-recovery-in-distributed-systems/distributed-database-1024x720.webp)
 
 _Credits: [https://www.provideocoalition.com/wp-content/uploads/distributed\_database-1024×720.png](https://www.provideocoalition.com/wp-content/uploads/distributed_database-1024×720.png)_
 

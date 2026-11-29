@@ -5,14 +5,14 @@ date: "2021-05-22T13:30:01.000Z"
 updated: "2021-05-22T14:58:43.000Z"
 categories: ["AI"]
 tags: ["Bagging","Boosting","Decision Tree","K-Nearest Neighbors(KNN)","Random forest","classification","logistic regression","prerequisites for classification","quality of a classification model"]
-image: "/blogs/introduction-to-classification-along-with-prerequisites/classification-b-2.png"
+image: "/blogs/introduction-to-classification-along-with-prerequisites/classification-b-2.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2021/05/22/introduction-to-classification-along-with-prerequisites/"
 ---
 
 I took Introduction to Artificial Intelligence class at my university given by [Swati Ahirao ma’am.](https://scholar.google.co.in/citations?user=iolSmFYAAAAJ) This blog covers prerequisites for classification, common terminologies used in classification, basics of classification, logistic regression, K-Nearest Neighbors(KNN) algorithm, Decision Tree algorithm, Various Ensemble Methods such as bagging, boosting and random forest and evaluation of the quality of a classification model.
 
-![](/blogs/introduction-to-classification-along-with-prerequisites/classification-b.png)
+![](/blogs/introduction-to-classification-along-with-prerequisites/classification-b.webp)
 
 _Credits: [https://cdn-images-1.medium.com/max/1600/0\*5XOGJ81j9aEJ8pSQ.png](https://cdn-images-1.medium.com/max/1600/0*5XOGJ81j9aEJ8pSQ.png)_
 
@@ -24,7 +24,7 @@ New features can also be extracted from old features using a method known as ‘
 
 **2.Labels:** they are the final output or target Output. It can also be considered as the output classes.  We obtain labels as output when provided with features as input.
 
-![](/blogs/introduction-to-classification-along-with-prerequisites/36d22-l.jpg)
+![](/blogs/introduction-to-classification-along-with-prerequisites/36d22-l.webp)
 
 _Credits: [https://3.bp.blogspot.com/-UhZht-S1fwU/W6D0MazazxI/AAAAAAAABQU/X-LTeXBeYS0eeyPkUMuKBioUrX-BWnYzACLcBGAs/s1600/l.jpg](https://3.bp.blogspot.com/-UhZht-S1fwU/W6D0MazazxI/AAAAAAAABQU/X-LTeXBeYS0eeyPkUMuKBioUrX-BWnYzACLcBGAs/s1600/l.jpg)_
 
@@ -58,9 +58,9 @@ Confidence intervals and significance are standard ways to show the quality of y
 
 The sigmoid function (named because it looks like an s) is also called the logistic function, and gives logistic regression its name.
 
-![](/blogs/introduction-to-classification-along-with-prerequisites/o1dg7.png)
+![](/blogs/introduction-to-classification-along-with-prerequisites/o1dg7.webp)
 
-_Credits: [https://i.stack.imgur.com/o1dG7.png](/blogs/introduction-to-classification-along-with-prerequisites/o1dg7.png)_
+_Credits: [https://i.stack.imgur.com/o1dG7.png](/blogs/introduction-to-classification-along-with-prerequisites/o1dg7.webp)_
 
 **9\. H_ypothesis set_**: A space of possible hypotheses for mapping inputs to outputs that can be searched, often constrained by the choice of the framing of the problem, the choice of model and the choice of model configuration.
 
@@ -72,9 +72,9 @@ The process of recognition, understanding, and grouping of objects and ideas int
 
 Classification algorithms used in machine learning utilize input training data for the purpose of predicting the likelihood or probability that the data that follows will fall into one of the predetermined categories.
 
-![](/blogs/introduction-to-classification-along-with-prerequisites/textclassificationexample.png)
+![](/blogs/introduction-to-classification-along-with-prerequisites/textclassificationexample.webp)
 
-_Credits: [https://developers.google.com/machine-learning/guides/text-classification/images/TextClassificationExample.png](/blogs/introduction-to-classification-along-with-prerequisites/textclassificationexample.png)_
+_Credits: [https://developers.google.com/machine-learning/guides/text-classification/images/TextClassificationExample.png](/blogs/introduction-to-classification-along-with-prerequisites/textclassificationexample.webp)_
 
 For example, we might decide if an email is spam, if it exceeds spam probability of 0.7. That 0.7 is our classification threshold. If an email has a spam probability over 0.7 probability then its spam otherwise not.
 
@@ -120,9 +120,9 @@ We can use Gradient Descent to find the values of w that have the lowest cost
 
 **Logistic regression has some commonalities with linear regression, but you should think of it as classification, not regression.**
 
-![](/blogs/introduction-to-classification-along-with-prerequisites/0a6427992566d119af2062ff368cfc4b.png)
+![](/blogs/introduction-to-classification-along-with-prerequisites/0a6427992566d119af2062ff368cfc4b.webp)
 
-_Credits: [https://i.pinimg.com/originals/0a/64/27/0a6427992566d119af2062ff368cfc4b.png](/blogs/introduction-to-classification-along-with-prerequisites/0a6427992566d119af2062ff368cfc4b.png)_
+_Credits: [https://i.pinimg.com/originals/0a/64/27/0a6427992566d119af2062ff368cfc4b.png](/blogs/introduction-to-classification-along-with-prerequisites/0a6427992566d119af2062ff368cfc4b.webp)_
 
 **Advantages of Logistic regression,**
 
@@ -148,7 +148,7 @@ For example- IRIS flower Classification into Virginica, Versicolor or Setosa.
 
 It is called Lazy algorithm because it does not need any training data points for model generation. As, all training data is used in the testing phase which makes training faster and testing phase slower and costlier.
 
-![](/blogs/introduction-to-classification-along-with-prerequisites/00ee3-18lt4y2obpm-bb-79eduana.png)
+![](/blogs/introduction-to-classification-along-with-prerequisites/00ee3-18lt4y2obpm-bb-79eduana.webp)
 
 _Credits: [http://programmerprodigycode.wordpress.com/wp-content/uploads/2021/05/00ee3-18lt4y2obpm\_bb-79eduana.png](http://programmerprodigycode.wordpress.com/wp-content/uploads/2021/05/00ee3-18lt4y2obpm_bb-79eduana.png)_
 
@@ -166,7 +166,7 @@ The Euclidean distance is the most common distance metric used in low dimensiona
 
 **The drawback of Euclidean distance is that it ignores the similarity between attributes.**
 
-![](/blogs/introduction-to-classification-along-with-prerequisites/4d102-1mfnkqdk8oeoruztd6gnepw.png)
+![](/blogs/introduction-to-classification-along-with-prerequisites/4d102-1mfnkqdk8oeoruztd6gnepw.webp)
 
 _Credits: [http://programmerprodigycode.wordpress.com/wp-content/uploads/2021/05/4d102-1mfnkqdk8oeoruztd6gnepw.png](http://programmerprodigycode.wordpress.com/wp-content/uploads/2021/05/4d102-1mfnkqdk8oeoruztd6gnepw.png)_
 
@@ -189,7 +189,7 @@ A decision tree represents a procedure for classifying categorical data based on
 
 The tree should be compact, so that it generalizes well to non-training data without overfitting and it should predict labels of training data accurately.
 
-![](/blogs/introduction-to-classification-along-with-prerequisites/image-13.png)
+![](/blogs/introduction-to-classification-along-with-prerequisites/image-13.webp)
 
 **A decision tree has 2 kinds of nodes**,
 
@@ -223,9 +223,9 @@ Decision trees will over fit as standard decision trees have no learning bias an
     2.  Fixed number of leaves
 2.  Grow the full tree, then prune the tree bottom-­‐up (collapse some sub trees)
 
-![](/blogs/introduction-to-classification-along-with-prerequisites/dtprune.png)
+![](/blogs/introduction-to-classification-along-with-prerequisites/dtprune.webp)
 
-_Credits: [https://www.cs.cmu.edu/~bhiksha/courses/10-601/decisiontrees/DTprune.png](/blogs/introduction-to-classification-along-with-prerequisites/dtprune.png)_
+_Credits: [https://www.cs.cmu.edu/~bhiksha/courses/10-601/decisiontrees/DTprune.png](/blogs/introduction-to-classification-along-with-prerequisites/dtprune.webp)_
 
 **Advantages of Decision tree,**
 
@@ -248,15 +248,15 @@ Rather than just relying on one Decision Tree and hoping we made the right decis
 1.  **Bagging**: Take repeated samples from the training set to generate many different bootstrapped training sets. Construct a tree for each bootstrapped training set, creating a collection of trees. To make a prediction for a new example, take the majority classification prediction from the bagged collection of trees.
 2.  **Boosting**: Trees are learned sequentially. Consecutive trees are based on the error from the previous tree. When an input is miss classified by a tree, its weight is increased so that the next tree is more likely to classify it correctly. Trees are kept small so that the boosting approach learns slowly. With each subsequent tree, we improve the fit in areas where the previous tree did not perform well.
 
-![](/blogs/introduction-to-classification-along-with-prerequisites/schematic.png)
+![](/blogs/introduction-to-classification-along-with-prerequisites/schematic.webp)
 
-_Credits: [https://tupleblog.github.io/images/post/baggingboosting/schematic.png](/blogs/introduction-to-classification-along-with-prerequisites/schematic.png)_
+_Credits: [https://tupleblog.github.io/images/post/baggingboosting/schematic.png](/blogs/introduction-to-classification-along-with-prerequisites/schematic.webp)_
 
 3.**Random Forest:** As with bagging, a collection of trees is created from bootstrapped training samples. With random forests, however, each time we construct a node in a tree by choosing greedily among the features, we choose among all features but rather among a randomly sampled subset of features.
 
-![](/blogs/introduction-to-classification-along-with-prerequisites/maxresdefault.jpg)
+![](/blogs/introduction-to-classification-along-with-prerequisites/maxresdefault.webp)
 
-_Credits: [https://i.ytimg.com/vi/goPiwckWE9M/maxresdefault.jpg](/blogs/introduction-to-classification-along-with-prerequisites/maxresdefault.jpg)_
+_Credits: [https://i.ytimg.com/vi/goPiwckWE9M/maxresdefault.jpg](/blogs/introduction-to-classification-along-with-prerequisites/maxresdefault.webp)_
 
 ### How are we going to evaluate the quality of that model, after choosing classification method?
 
@@ -301,7 +301,7 @@ F1-score = 2*Precision*Recall / (Precision+Recall)
 
 #### Q.When to use accuracy and when to use other metrics?
 
-![](/blogs/introduction-to-classification-along-with-prerequisites/image-9.png)
+![](/blogs/introduction-to-classification-along-with-prerequisites/image-9.webp)
 
 We usually use Accuracy only for balanced data sets, i.e datasets containing the same number of items from all the classes
 
@@ -314,7 +314,7 @@ Accuracy for model is: (I/P Apples and O/ P Apple + I/P Oranges and O/P Oranges)
 Accuracy for model = 10/20 = 50 %
 ```
 
-![](/blogs/introduction-to-classification-along-with-prerequisites/image-11.png)
+![](/blogs/introduction-to-classification-along-with-prerequisites/image-11.webp)
 
 We usually use F1 Score for Unbalanced data sets i.e datasets not containing the same number of items from all the classes.
 

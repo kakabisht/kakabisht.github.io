@@ -5,7 +5,7 @@ date: "2026-02-08T13:41:37.000Z"
 updated: "2026-09-28T12:52:37.000Z"
 categories: ["Distributed","OpenTelemetry","containers"]
 tags: ["Kubernetes","OpenTelemetry","OpenTelemetry Native","architecture","containers"]
-image: "/blogs/native-opetelemetry/image-42046e0a.jpg"
+image: "/blogs/native-opetelemetry/image-42046e0a.webp"
 imageAlt: "OpenTelemetry cover image/meme"
 originalUrl: "https://programmerprodigy.code.blog/2026/02/08/native-opetelemetry/"
 ---
@@ -18,7 +18,7 @@ Yet many teams discover a frustrating reality after adoption: telemetry exists, 
 -   Distributed microservices
 -   OpenTelemetry instrumentation across service
 
-![A production environment with open telemetry implemented](/blogs/native-opetelemetry/image-1.png)
+![A production environment with open telemetry implemented](/blogs/native-opetelemetry/image-1.webp)
 
 Logs, metrics, and traces flow as expected. Dashboards populate. Alerts fire. Still, incidents remain difficult to diagnose, with questions such as:
 
@@ -58,7 +58,7 @@ For example, consider a Minecraft server running on Kubernetes.This setup includ
 -   A proxy or gateway service
 -   A world persistence service
 
-![A typical flow of data in Minecraft](/blogs/native-opetelemetry/image.png)
+![A typical flow of data in Minecraft](/blogs/native-opetelemetry/image.webp)
 
 This creates telemetry for:
 
@@ -85,7 +85,7 @@ Instead, they encounter:
 -   Metrics without player or world context
 -   Logs that cannot be correlated to a specific request
 
-![An opentelemetry solution implemented for Minecraft](/blogs/native-opetelemetry/image-3.png)
+![An opentelemetry solution implemented for Minecraft](/blogs/native-opetelemetry/image-3.webp)
 
 Telemetry reaches the platform, but the platform then:
 
@@ -116,7 +116,7 @@ Many platforms advertise OpenTelemetry support. The distinction between _compati
 
 If the data model changes, the engineer’s mental model breaks. Abstraction delays failure until a production incident exposes it.
 
-![Difference between opentelemetry and opentelemetry native in Minecraft solution](/blogs/native-opetelemetry/image-2.png)
+![Difference between opentelemetry and opentelemetry native in Minecraft solution](/blogs/native-opetelemetry/image-2.webp)
 
 For example, during a Minecraft lag incident, engineers need fast, unambiguous answers:
 
@@ -149,7 +149,7 @@ This provides several operational advantages:
 -   Signal routing can change without redeploying services
 -   Platform teams retain control over cost and fidelity trade-offs
 
-![OpenTelemetry collector Flow](/blogs/native-opetelemetry/image-5.png)
+![OpenTelemetry collector Flow](/blogs/native-opetelemetry/image-5.webp)
 
 In the Minecraft example, engineers can determine:
 

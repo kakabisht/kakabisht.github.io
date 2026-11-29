@@ -5,12 +5,12 @@ date: "2020-10-22T18:34:02.000Z"
 updated: "2020-12-19T05:26:31.000Z"
 categories: ["General","data structures"]
 tags: ["#data","Adjacency List","Adjacency Matrix","Breadth first search","Depth first search","Dijkstra","Directed graphs","Undirected graphs","applications of graphs","data structures","graph","kruskal algorithm","prim algorithm","representation of graphs","shortest path","spanning tree","types of graphs"]
-image: "/blogs/basics-of-graphs/graph2.jpg"
+image: "/blogs/basics-of-graphs/graph2.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2020/10/22/basics-of-graphs/"
 ---
 
-![](/blogs/basics-of-graphs/graph.jpg)
+![](/blogs/basics-of-graphs/graph.webp)
 
 I took this course, [Algorithms on Graphs](https://www.coursera.org/learn/algorithms-on-graphs/home/welcome) by University of California San Diego & National Research University Higher School of Economics. It had wonderful explanations of basics of graphs.
 
@@ -23,9 +23,9 @@ I took this course, [Algorithms on Graphs](https://www.coursera.org/learn/algori
 1.  A **collection of vertices (V)** or nodes.
 2.  A **collection of edges (E)** or paths.
 
-![](/blogs/basics-of-graphs/image-3.png)
+![](/blogs/basics-of-graphs/image-3.webp)
 
-![](/blogs/basics-of-graphs/image-2.png)
+![](/blogs/basics-of-graphs/image-2.webp)
 
 **_Use cases for Graph data structure:_**
 
@@ -33,7 +33,7 @@ I took this course, [Algorithms on Graphs](https://www.coursera.org/learn/algori
 2.  simulating electrical circuits to find out current flows and voltage drops at various points in the circuit. 
 3.  algorithms used in social media applications
 
-![](/blogs/basics-of-graphs/25d97-iu.jpg)
+![](/blogs/basics-of-graphs/25d97-iu.webp)
 
 _**Graph Terminology** **Used**:_
 
@@ -60,7 +60,7 @@ In a directed graph, each edge is represented by a pair of ordered vertices.
 
 i.e. an edge has a specific direction. In such a case, edge (Vi, Vj) ≠ (Vj, Vi)
 
-![](/blogs/basics-of-graphs/image-984b39a5.jpg)
+![](/blogs/basics-of-graphs/image-984b39a5.webp)
 
 **3.Complete Graph:**
 
@@ -68,7 +68,7 @@ If an undirected graph has n vertices, the maximum number of edges it can have i
 
  If the graph G is directed and has n vertices, G is complete if it has n(n-1) edges. 
 
-![](/blogs/basics-of-graphs/image-74bc74f5.jpg)
+![](/blogs/basics-of-graphs/image-74bc74f5.webp)
 
 **4**.**Multigraph:**
 
@@ -80,11 +80,11 @@ A multigraph is a graph in which the set of edges may have multiple occurrences 
 
 **Cycle:** A cycle is a path whose first and last vertices are the same. For example, nodes abcd are cyclic.
 
-![](/blogs/basics-of-graphs/image-49.png)
+![](/blogs/basics-of-graphs/image-49.webp)
 
 **Acyclic**: A graph with no cycles is called an **acyclic** graph. A directed acyclic graph is called **_dag_**. For example, in second example there is no cycle
 
-![](/blogs/basics-of-graphs/72cb9-iu.jpg)
+![](/blogs/basics-of-graphs/72cb9-iu.webp)
 
 **6.Connected Graph:**
 
@@ -95,13 +95,13 @@ Vj to Vi.
 
 2.**_Weakly Connected Graph_** : A directed graph G is said to be weakly connected there exists at least one set of distinct vertices Vi, Vj, such that there is a directed path from Vi to Vj but no path  from Vj to Vi. 
 
-![](/blogs/basics-of-graphs/image-ad299016.jpg)
+![](/blogs/basics-of-graphs/image-ad299016.webp)
 
 **7.Subgraph:**
 
 A subgraph of G is a graph G ′such that , V(G′) ⊆ V(G) and E(G′) ⊆ E(G)
 
-![](/blogs/basics-of-graphs/image-1b201e4d.jpg)
+![](/blogs/basics-of-graphs/image-1b201e4d.webp)
 
 **8.Weighted Graph or Network:**
 
@@ -113,7 +113,7 @@ _[Image no longer available]_
 
 ## _Ways to Represent graphs:_
 
-![](/blogs/basics-of-graphs/image-48.png)
+![](/blogs/basics-of-graphs/image-48.webp)
 
 #### A.Edge List:
 
@@ -121,7 +121,7 @@ To list an edge, we have an array of two vertex numbers containing the vertex nu
 
 **Consider the following graph example,**
 
-![](/blogs/basics-of-graphs/image-51.png)
+![](/blogs/basics-of-graphs/image-51.webp)
 
 #### _B. Adjacency Matrix:_
 
@@ -132,13 +132,13 @@ The adjacency matrix A of a graph G is a two dimensional array of n × n element
 
 -   **Undirected graph**: The degree of vertex i is the number of 1’s in its row (or the sum of row i )
 
-![](/blogs/basics-of-graphs/18991-iu.jpg)
+![](/blogs/basics-of-graphs/18991-iu.webp)
 
 -   **Directed graph**
     1.  (Indegree)    _:_ Total number of 1’s in column i.
     2.  (Outdegree) : Number of 1’s in row i.
 
-![](/blogs/basics-of-graphs/dd96e-iu.jpg)
+![](/blogs/basics-of-graphs/dd96e-iu.webp)
 
 **Code to implement Adjacency Matrix,**
 
@@ -226,9 +226,9 @@ int main()
 
 **Consider the following graph example,**
 
-![](/blogs/basics-of-graphs/image-50.png)
+![](/blogs/basics-of-graphs/image-50.webp)
 
-![](/blogs/basics-of-graphs/image-52.png)
+![](/blogs/basics-of-graphs/image-52.webp)
 
 **It uses arrays and hence is memory inefficient.** 
 
@@ -238,7 +238,7 @@ An adjacency list represents a graph as an array of linked lists.
 
 The index of the array represents a vertex and each element in its linked list represents the other vertices that form an edge with the vertex.
 
-![](/blogs/basics-of-graphs/58cb6-iu.jpg)
+![](/blogs/basics-of-graphs/58cb6-iu.webp)
 
 1.  From the adjacency list we can calculate the outdegree of any vertex i. The total number of nodes in list ‘i’ is its outdegree. 
 2.  To obtain the indegree, we can construct an inverse adjacency list. The inverse adjacency list. 
@@ -296,7 +296,7 @@ int main()
 
 **Let us consider this example,**
 
-![](/blogs/basics-of-graphs/image-53.png)
+![](/blogs/basics-of-graphs/image-53.webp)
 
 **For more information,**
 
@@ -309,7 +309,7 @@ int main()
 
 Starting from vertex ‘v’, we follow a path in the graph as deeply as we can go marking the vertices in the path as ‘visited’.  When there are no adjacent vertices that are not visited, we proceed backwards (back track) to a vertex in the path which has an ‘unvisited’ adjacent vertex and proceed from this vertex.  The process continues till all vertices have been visited. 
 
-![](/blogs/basics-of-graphs/image-b8e8547d.jpg)
+![](/blogs/basics-of-graphs/image-b8e8547d.webp)
 
 **Algorithm: Depth-first search (Graph G, Souce\_Vertex S)**
 
@@ -351,7 +351,7 @@ void Graph::depth_first_search(int start_vertex){
 }
 ```
 
-![](/blogs/basics-of-graphs/image-5.png)
+![](/blogs/basics-of-graphs/image-5.webp)
 
 _**_DFS of this graph is  V1 V2 V5 V3 V6 V4_**_
 
@@ -373,7 +373,7 @@ _**_DFS of this graph is  V1 V2 V5 V3 V6 V4_**_
 BFS is an algorithm for traversing an unweighted Graph or a Tree. BFS starts with the root node and explores each adjacent node before exploring node(s) at the next level.  
 BFS makes use of the adjacency list data structure to explore the nodes adjacent to the visited (current) node.
 
-![](/blogs/basics-of-graphs/image-811ae80a.jpg)
+![](/blogs/basics-of-graphs/image-811ae80a.webp)
 
 **Algorithm: Breadth-first search (Graph G, Souce\_Vertex S)**
 
@@ -424,7 +424,7 @@ void Graph::breadth_first_search(int start_vertex){
 }
 ```
 
-![](/blogs/basics-of-graphs/image-6.png)
+![](/blogs/basics-of-graphs/image-6.webp)
 
 _**_BFS of this graph is  V1 V2 V3 V4 V5 V6_**_
 
@@ -444,7 +444,7 @@ _**_BFS of this graph is  V1 V2 V3 V4 V5 V6_**_
 
 **Difference between DFS and BFS**
 
-![](/blogs/basics-of-graphs/c56ec-iu.jpg)
+![](/blogs/basics-of-graphs/c56ec-iu.webp)
 
 **For more information,**
 
@@ -459,7 +459,7 @@ If G is a graph containing n vertices, then the minimum number of edges needed t
 
 A **minimum spanning tree** is a spanning tree with the lowest number of edges. 
 
-![](/blogs/basics-of-graphs/image-727eb002.jpg)
+![](/blogs/basics-of-graphs/image-727eb002.webp)
 
 **MINIMUM COST SPANNING TREE:** The spanning tree having the minimum sum of weights of edges is called minimum cost spanning tree. 
 
@@ -467,7 +467,7 @@ These weights may represent the lengths, distances, cost, etc.
 
 Such trees are widely used in practical applications such as network of road lines between cities, etc. 
 
-![](/blogs/basics-of-graphs/image-0a0fcf11.jpg)
+![](/blogs/basics-of-graphs/image-0a0fcf11.webp)
 
 **For example.**
 
@@ -488,15 +488,15 @@ A few key points to remember about Prim algorithm,
 
 **Let’s consider this graph,**
 
-![](/blogs/basics-of-graphs/image-7.png)
+![](/blogs/basics-of-graphs/image-7.webp)
 
 **All the steps to find Minimum spanning tree using prim’s algorithm,**
 
-![](/blogs/basics-of-graphs/image-8.png)
+![](/blogs/basics-of-graphs/image-8.webp)
 
 **The end result of minimum spanning tree should look like,**
 
-![](/blogs/basics-of-graphs/image-9.png)
+![](/blogs/basics-of-graphs/image-9.webp)
 
 ```cpp
 void find_MST(int V)  
@@ -556,15 +556,15 @@ A few key points to remember about Kruskal algorithm,
 
 **Let’s consider this graph,**
 
-![](/blogs/basics-of-graphs/image-11.png)
+![](/blogs/basics-of-graphs/image-11.webp)
 
 **All the steps to find Minimum spanning tree using kruskal’s algorithm,**
 
-![](/blogs/basics-of-graphs/image-10.png)
+![](/blogs/basics-of-graphs/image-10.webp)
 
 **The end result of minimum spanning tree should look like,**
 
-![](/blogs/basics-of-graphs/image-12.png)
+![](/blogs/basics-of-graphs/image-12.webp)
 
 ```
 void kruskalMST(int V) 
@@ -600,7 +600,7 @@ void kruskalMST(int V)
 
 **Difference between Kruskal’s and Prim’s Algorithm**
 
-![](/blogs/basics-of-graphs/image-13.png)
+![](/blogs/basics-of-graphs/image-13.webp)
 
 **_Applications of finding minimum spanning tree:_**
 
@@ -633,11 +633,11 @@ _A person wishing to travel from city A to city B could require the following in
 
 Let’s consider the graph,
 
-![](/blogs/basics-of-graphs/image-14.png)
+![](/blogs/basics-of-graphs/image-14.webp)
 
 Then Dijkstra algorithm using a matrix results,
 
-![](/blogs/basics-of-graphs/image-15.png)
+![](/blogs/basics-of-graphs/image-15.webp)
 
 ```
 void dijkstra(int graph[10][10], int src, int V) 
@@ -664,7 +664,7 @@ void dijkstra(int graph[10][10], int src, int V)
 
 Dijkstra’s algorithm relies on the fact that the shortest path from s to t goes only through vertices that are closer to s. This is no longer the case for graphs with negative edges, One of the use cases of this is currency cycle with a negative cycle.
 
-![](/blogs/basics-of-graphs/image-47.png)
+![](/blogs/basics-of-graphs/image-47.webp)
 
 #### 3.Bellman-Ford Algorithm:
 
@@ -692,15 +692,15 @@ _[Image no longer available]_
 
 **Topological sort:** If we have an AOV network, then we would like to find out whether the project is feasible or not and if it is feasible, then in what order should the activities be performed so that the project can be completed**. The process of converting a set of precedences represented by an AOV network into a linear list in which no later activity precedes an earlier one is called Topological Sorting.** This method identifies the order of the activities. 
 
-![](/blogs/basics-of-graphs/image-a2942d1d.png)
+![](/blogs/basics-of-graphs/image-a2942d1d.webp)
 
 **Let us consider this graph,**
 
-![](/blogs/basics-of-graphs/image-17.png)
+![](/blogs/basics-of-graphs/image-17.webp)
 
 **All the steps to perform for topological sort,**
 
-![](/blogs/basics-of-graphs/image-19.png)
+![](/blogs/basics-of-graphs/image-19.webp)
 
 **The topological order is :V1, V3, V2, V4, V5**
 

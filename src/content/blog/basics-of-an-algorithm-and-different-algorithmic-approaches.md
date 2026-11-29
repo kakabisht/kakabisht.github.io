@@ -5,12 +5,12 @@ date: "2020-12-19T04:07:53.000Z"
 updated: "2021-01-05T05:49:51.000Z"
 categories: ["Algorithms"]
 tags: ["Algorithm of Backtracking","Algorithm of Branch and bound","Algorithm of Divide and Conquer","Algorithm of Dynamic method","Algorithm of Greedy method","Algorithms","Application of BAcktracking","Application of Branch and bound","Application of Dynamic method","Applications of Divide and Conquer","Applications of Greedy method","Asymptotic Notations","Backtracking","Branch and Bound","Divide and Conquer","Dynamic Programming","Greedy method","NP Complete","NP Hard","Non-recursive and recursive algorithms","Nondeterministic Polynomial","Nondeterministic Polynomial Complete","Nondeterministic Polynomial Hard","Orders of Growth","P","Polynomial Algorithms","Principle of Optimality","Space complexity of algorithms","Time complexity of algorithms"]
-image: "/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/algo.gif"
+image: "/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/algo.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2020/12/19/basics-of-an-algorithm-and-different-algorithmic-approaches/"
 ---
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-bdc88b5c.gif)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-bdc88b5c.webp)
 
 The information in this blog contains,
 
@@ -24,11 +24,11 @@ An algorithm is a set of instructions that produces an output or a result.
 
 It tells the system what to do in order to achieve the desired result. It may not know what the result is beforehand, but it knows that it wants one.
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-18.png)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-18.webp)
 
 An example for an algorithm, will be cooking a cake. We have our desired output which is a cake, now we have to follow certain set of instructions to make a cake.
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/e28e4-iu.gif)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/e28e4-iu.webp)
 
 #### There are two kinds of efficiency:
 
@@ -41,7 +41,7 @@ Since we are after a measure of an algorithm’s efficiency, we would like to ha
 
 Algorithm’s time efficiency suggests measuring it by counting the number of times the algorithm’s basic operation is executed on inputs of size n. Running time T (n) of a program implementing this algorithm on that computer by the formula
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-19.png)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-19.webp)
 
 1.  cop be the execution time of an algorithm’s basic operation on a particular computer,
 2.  C(n) be the number of times this operation needs to be executed for this algorithm.
@@ -53,7 +53,7 @@ When comparing two algorithms that solve the same problem, if the input size is 
 1.  It is difficult to distinguish the time complexities
 2.  Not possible to choose efficient algorithm
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-20.png)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-20.webp)
 
 2^n and the factorial function n! Both these functions grow so fast that their values become astronomically large even for rather small values of n.
 
@@ -74,19 +74,19 @@ if i<n return i
 else return -1
 ```
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/29860-iu.jpg)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/29860-iu.webp)
 
 **1.Worst case: No match**
 
 Analyze the algorithm to see what kind of inputs yield the largest value of the basic operation’s count C(n) among all possible inputs of size n and then compute this worst-case value.
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-21.png)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-21.webp)
 
 **2.Best case: Very first match**
 
 For the best-case input of size n, which is an input (or inputs) of size n for which the algorithm runs the fastest among all possible inputs of that size.
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-22.png)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-22.webp)
 
 **Worst-case efficiency is very important than Best-case efficiency**
 
@@ -117,7 +117,7 @@ we are interested in, t(n) will be an algorithm’s running time( usually indica
 
 A function t(n) is said to be in O(g(n)), denoted t(n) ∈O(g(n)), if t(n) is bounded above by some constant multiple of g(n) for all large n, i.e., if there exist some positive constant c and some nonnegative integer n0 such that
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-23.png)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-23.webp)
 
 **_big-O notation for asymptotic upper bounds_**
 
@@ -125,7 +125,7 @@ A function t(n) is said to be in O(g(n)), denoted t(n) ∈O(g(n)), if t(n) is bo
 
 A function t(n) is said to be in Ω(g(n)), denoted t(n) ∈Ω(g(n)), if t(n) is bounded below by some positive constant multiple of g(n) for all large n, i.e., if there exist some positive constant c and some nonnegative integer n0 such that
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-24.png)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-24.webp)
 
 **_big-Ω notation for asymptotic lower bound_**
 
@@ -133,11 +133,11 @@ A function t(n) is said to be in Ω(g(n)), denoted t(n) ∈Ω(g(n)), if t(n) is 
 
 A function t(n) is said to be in θ(g(n)), denoted t(n)∈θ(g(n)), if t(n) is bounded both above and below by some positive constant multiples of g(n) for all large n, i.e.,if there exist some positive constants c1 and c2 and some non negative integer n0 such that,
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-25.png)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-25.webp)
 
 **big-Θ notation, an asymptotically tight bound on the running time**
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-25e92390.png)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-25e92390.webp)
 
 ### Non-recursive and recursive algorithms:
 
@@ -167,7 +167,7 @@ return maxval
 2.  The algorithm makes one comparison on each execution of the loop, which is repeated for each value of the loop’s variable i within the bounds 1 and n -1, inclusive
 3.  Therefore, we get the following sum for C(n)
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-28.png)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-28.webp)
 
 2.**General Plan for Analyzing the Time Efficiency of Recursive Algorithms**
 
@@ -189,13 +189,13 @@ if n=0 return 1
 else return F(n-1) *n
 ```
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-32.png)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-32.webp)
 
 Compute the factorial function F (n) = n! for an arbitrary nonnegative integer n.
 
 Another example of Recursive algorithm would be Towers of Hanoi.
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-30fa851d.jpg)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-30fa851d.webp)
 
 **One should be careful with recursive algorithms because their succinctness may mask their inefficiency.**
 
@@ -207,7 +207,7 @@ Divide-and-conquer algorithms work according to the following general plan:
 2.  The sub problems are solved (typically recursively, though sometimes a different algorithm is employed, especially when sub problems become small enough).
 3.  If necessary, the solutions to the sub problems are combined to get a solution to the original problem.
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/27c1b-iu.png)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/27c1b-iu.webp)
 
 **Recurrence relation for the general divide and conquer recurrence:**
 
@@ -215,11 +215,11 @@ Divide-and-conquer algorithms work according to the following general plan:
 2.  More generally, an instance of size n can be divided into b instances of size n/b, with a of them needing to be solved. (Here, a and b are constants; a ≥ 1 and b > 1.)
 3.  Assuming that size n is a power of b to simplify our analysis, we get the following recurrence for the running time T (n):
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-29.png)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-29.webp)
 
 **The time complexity of recurrence relations is found by master theorem,**
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-31.png)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-31.webp)
 
 _d is power of n in f(n)._
 
@@ -256,7 +256,7 @@ A greedy algorithm is an algorithm that constructs an object X one step at a tim
 
 **For example, If we have to travel from V1 to V7**
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-7.png)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-7.webp)
 
 Then according to Greedy algorithm, we will consider local optimum path which will be.
 
@@ -287,7 +287,7 @@ Given currency denominations: 1, 5, 10, 25, 100, devise a method to pay amount t
 
 Our task is to use these coins to form a sum of money using the minimum (or optimal) number of coins. Also, we can assume that a particular denomination has an infinite number of coins
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-33.png)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-33.webp)
 
 At each iteration, add coin of the largest value that does not take us past the amount to be paid.
 
@@ -309,7 +309,7 @@ S = []
 
 Problem reduces to coin-changing x–ck cents, which, by induction,is optimally solved by cashier’s algorithm.
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-34.png)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-34.webp)
 
 **It may not even lead to a feasible solution every time, as if c1 > 1: 7, 8, 9.**
 
@@ -318,7 +318,7 @@ Problem reduces to coin-changing x–ck cents, which, by induction,is optimally 
 
 ##### An application of of Greedy Algorithm is the knapsack problem
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-538f78f6.jpg)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-538f78f6.webp)
 
 **For solving the Fractional knapsack problem, we calculate the value of an item/ weight of an item ratio. Then we simply pick the best value to weight ratio items.**
 
@@ -326,7 +326,7 @@ Problem reduces to coin-changing x–ck cents, which, by induction,is optimally 
 2.  If the article with the highest value is over, take the next article with the highest value (_vi/wi_)
 3.  Continue until the sack is full
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-37ddbfbb.jpg)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-37ddbfbb.webp)
 
 **Greedy algorithms is applied in the following algorithms,**
 
@@ -453,7 +453,7 @@ The best action minimizes the sum of the cost incurred at the current stage and 
 
 **For example, If we have to travel from V1 to V7**
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-7.png)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-7.webp)
 
 Then according to Principle of optimality, we will consider global optimum path instead of local optimum path,
 
@@ -466,7 +466,7 @@ Then according to Principle of optimality, we will consider global optimum path 
 
 To make change for n cents, we are going to figure out how to make change for every value x < n first. We then buildup the solution out of the solution for smaller values
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-33.png)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-33.webp)
 
 We will only concentrate on computing the number of coins.
 
@@ -474,7 +474,7 @@ We will only concentrate on computing the number of coins.
 2.  Let x be the value of the first coin used in the optimal solution.
 3.  Then C\[p\] = 1 +C\[p−x\]
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-35.png)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-35.webp)
 
 ```
 DP-Change(n)
@@ -500,7 +500,7 @@ Instead of going for local largest coin to return at every iteration, We rather 
 
 ##### An application of Dynamic Algorithm is the knapsack problem
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-538f78f6.jpg)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-538f78f6.webp)
 
 **For solving the 0/1 knapsack problem, we calculate the value of an item/ weight of an item ratio. Then we simply check for the optimum solution from all the combination of itmes.**
 
@@ -508,11 +508,11 @@ Instead of going for local largest coin to return at every iteration, We rather 
 2.  Check the maximum value/weight for all the combination of items.
 3.  Continue until the sack is full
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-36.png)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-36.webp)
 
 #### Difference between Greedy algorithm and Dynamic algorithm
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-9a7f3221.jpg)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-9a7f3221.webp)
 
 **More applications of Dynamic programming are,**
 
@@ -532,7 +532,7 @@ Instead of going for local largest coin to return at every iteration, We rather 
 
 Backtracking consists of doing a DFS of the state space tree, checking whether each node is promising and if the node is non promising backtracking to the node’s parent.
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-b8e8547d.jpg)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-b8e8547d.webp)
 
 **_Suppose you have to make a series of decisions,among various choices, where_**
 
@@ -559,7 +559,7 @@ Back tracking is a methodical way of trying out various sequences of decisions, 
 5.  One or more sequences of choices may (or may not)lead to a solution
 6.  Many types of maze problem can be solved with backtracking
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-37.png)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-37.webp)
 
 Each of the problems above are in the some sense _the same problem_. They all work by calling some initialization function, then for each possible slot, you try each possible value in turn, stopping when a solution is found, or backtracking when we can’t fill the current slot.
 
@@ -602,7 +602,7 @@ Let us consider 4 queens as of now, in a chess board. A queen can move,
 2.  Vertical
 3.  Diagonal
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-38.png)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-38.webp)
 
 **Algorithm for N queens problem:**
 
@@ -611,11 +611,11 @@ Let us consider 4 queens as of now, in a chess board. A queen can move,
 3.  If we get stuck at a point, after which there is no solution. Then we backtrack to one step before and take an another approach.
 4.  We repeat this until we get a solution.
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-d82c2391.jpg)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-d82c2391.webp)
 
 ##### An application of Back tracking Algorithm is the knapsack problem
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-538f78f6.jpg)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-538f78f6.webp)
 
 **The _profit density_ of each item (weight / profit) is first calculated, and the knapsack is filled in order of decreasing profit density. A bounding function is used to determine the upper bound on the profit achievable with the current knapsack so as to reduce the search space.**
 
@@ -624,12 +624,12 @@ Let us consider 4 queens as of now, in a chess board. A queen can move,
 3.  A bounding function is used to determine the upper bound on the profit achievable with the current knapsack so as to reduce the search space.
 4.  Continue until the sack is full
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-39.png)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-39.webp)
 
 Bounding function is needed to help kill some live nodes without actually expanding them.  
 **A good bounding function for this problem is obtained by using an upper bound on the value of the best feasible solution obtainable by expanding the given live node and any of its descendants. If this upper bound is not higher than the value of the best solution determined so far then that live node may be killed.**
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-40.png)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-40.webp)
 
 **More applications of Dynamic programming are,**
 
@@ -649,7 +649,7 @@ Branch and Bound is a state space search method in which all the children of a n
 
 **It is similar to backtracking technique but uses BFS like search.**
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-811ae80a.jpg)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-811ae80a.webp)
 
 The different types (FIFO, LIFO, LC) define different ‘strategies’ to explore the search space and generate branches.
 
@@ -680,7 +680,7 @@ The different types (FIFO, LIFO, LC) define different ‘strategies’ to explor
 
 ##### An application of Back tracking Algorithm is the knapsack problem
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-538f78f6.jpg)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-538f78f6.webp)
 
 1.  Numbers inside a node are profit and weight at that node, based on decisions from root to that node
 2.  Nodes without numbers inside have same values as their parent
@@ -695,7 +695,7 @@ The different types (FIFO, LIFO, LC) define different ‘strategies’ to explor
     1.  Since optimal solution must be integer, we can truncate upper bounds
     2.  By truncating bounds at Nodes we avoid exploring Nodes.
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-506f77c2.png)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-506f77c2.webp)
 
 ##### An application of Back tracking Algorithm is the Traveling salesman
 
@@ -733,7 +733,7 @@ Branching:
 2.  Note that the right subtree only sets the branching edge to infinity.
 3.  Pick the edge that causes the greatest increase in the lower bound of the right subtree, i.e., the lower bound of the root of the right subtree is greater.
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-45.png)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-45.webp)
 
 **For more information,**
 
@@ -742,7 +742,7 @@ Branching:
 
 **Difference between Backtracking and Branch and Bound**
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-0883ae7f.jpg)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/image-0883ae7f.webp)
 
 ## NP – Hard and NP Complete Problems:
 
@@ -786,7 +786,7 @@ As stated already, there are numerous _[Image no longer available: \\mathcal{NP}
 
 Curiously, what they have in common, aside from being in _[Image no longer available: \\mathcal{NP}]_, is that each can be reduced into the other in polynomial time. These facts together place them in _[Image no longer available: \\mathcal{NP}\\text{-}Complete]_.
 
-![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/591a7-iu.png)
+![](/blogs/basics-of-an-algorithm-and-different-algorithmic-approaches/591a7-iu.webp)
 
 **For more information,**
 

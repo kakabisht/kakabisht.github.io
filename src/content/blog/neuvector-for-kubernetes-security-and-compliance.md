@@ -5,7 +5,7 @@ date: "2025-10-28T15:37:27.000Z"
 updated: "2025-10-28T15:50:34.000Z"
 categories: ["Distributed","computer networking","containers"]
 tags: ["Kubernetes","cloud","devops","neuvector","suse","technology"]
-image: "/blogs/neuvector-for-kubernetes-security-and-compliance/image-6.png"
+image: "/blogs/neuvector-for-kubernetes-security-and-compliance/image-6.webp"
 imageAlt: "A diagram displaying NeuVector architecture with Kubernetes"
 originalUrl: "https://programmerprodigy.code.blog/2025/10/28/neuvector-for-kubernetes-security-and-compliance/"
 ---
@@ -47,7 +47,7 @@ NeuVector inspects network traffic up to Layer 7 (application protocol level), m
 
 This enables automatic detection and blocking of sophisticated attacks, including DDoS (Ping Death, SYN flood, HTTP Slowloris), tunneling (DNS, ICMP), SQL injection, and specific Kubernetes threats like the Man-in-the-middle attack
 
-![A diagram displaying NeuVector Enforcer and Controller with pods](/blogs/neuvector-for-kubernetes-security-and-compliance/image-12.png)
+![A diagram displaying NeuVector Enforcer and Controller with pods](/blogs/neuvector-for-kubernetes-security-and-compliance/image-12.webp)
 
 **East–West Traffic Control:**
 
@@ -67,7 +67,7 @@ NeuVector integrates natively with CI/CD pipelines to embed security directly in
 
 For example, consider a Coffee Shop application with three microservices order, payment, and inventory.  
 
-![A diagram displaying coffee shop container with NeuVector](/blogs/neuvector-for-kubernetes-security-and-compliance/image-4.png)
+![A diagram displaying coffee shop container with NeuVector](/blogs/neuvector-for-kubernetes-security-and-compliance/image-4.webp)
 
 NeuVector ensures each service communicates securely and remains compliant. Also, it detects and blocks unauthorized traffic between microservices, protecting against lateral movement and API abuse.
 
@@ -90,7 +90,7 @@ NeuVector simplifies reporting and auditing by providing compliance profiles for
 
 NeuVector’s modular architecture consists of several specialized containers, primarily designed to be deployed using DaemonSets and Deployments across a Kubernetes cluster.
 
-![A diagram displaying NeuVector architecture with Kubernetes cluster](/blogs/neuvector-for-kubernetes-security-and-compliance/image-6.png)
+![A diagram displaying NeuVector architecture with Kubernetes cluster](/blogs/neuvector-for-kubernetes-security-and-compliance/image-6.webp)
 
 **Different components in NeuVector architecture:**
 
@@ -109,7 +109,7 @@ For example, consider a coffee shop microservices application with services such
 -   payments (processes payments)
 -   inventory (manages stock levels)
 
-![A diagram displaying coffee shop container architecture with NeuVector and Kubernetes cluster](/blogs/neuvector-for-kubernetes-security-and-compliance/image-10.png)
+![A diagram displaying coffee shop container architecture with NeuVector and Kubernetes cluster](/blogs/neuvector-for-kubernetes-security-and-compliance/image-10.webp)
 
 Here’s how the components interact to secure your application:
 
@@ -140,7 +140,7 @@ Proper scheduling ensures NeuVector’s stability, performance, and resilience a
 
 In the Coffee Shop application, each node hosting orders, payments, or inventory services gets an Enforcer pod:
 
-![A diagram displaying node placement for coffee shop app with NeuVector](/blogs/neuvector-for-kubernetes-security-and-compliance/image-8.png)
+![A diagram displaying node placement for coffee shop app with NeuVector](/blogs/neuvector-for-kubernetes-security-and-compliance/image-8.webp)
 
 **Note:** Use node labels and taints to ensure Enforcers schedule only where workloads run (nodeSelector, tolerations).
 
@@ -166,7 +166,7 @@ Scaling NeuVector involves balancing security depth (Protect Mode) with cluster 
 
 Below is an example of a federated setup where NeuVector secures multiple clusters of the Coffee Shop app, one for production and one for staging.
 
-![A diagram displaying federated setup where NeuVector secures multiple clusters of the Coffee Shop app](/blogs/neuvector-for-kubernetes-security-and-compliance/image-7.png)
+![A diagram displaying federated setup where NeuVector secures multiple clusters of the Coffee Shop app](/blogs/neuvector-for-kubernetes-security-and-compliance/image-7.webp)
 
 ## Compliance & Vulnerability Management
 
@@ -233,7 +233,7 @@ NeuVector automates compliance verification using built-in and custom benchmark 
 
 This identifies policy violations before workloads are deployed.
 
-![A diagram displaying process of NeuVector Configuration assessment](/blogs/neuvector-for-kubernetes-security-and-compliance/image-13.png)
+![A diagram displaying process of NeuVector Configuration assessment](/blogs/neuvector-for-kubernetes-security-and-compliance/image-13.webp)
 
 #### Monitoring and Managing Vulnerabilities
 
@@ -260,11 +260,11 @@ For **Docker Swarm or Native Docker**, NeuVector can be deployed as an **All-in-
 
 Let’s use the Coffee Shop microservices example to understand how NeuVector enforces security throughout the deployment lifecycle.
 
-![A diagram displaying coffee shop CI/CD pipeline with NeuVector](/blogs/neuvector-for-kubernetes-security-and-compliance/image-5.png)
+![A diagram displaying coffee shop CI/CD pipeline with NeuVector](/blogs/neuvector-for-kubernetes-security-and-compliance/image-5.webp)
 
 Imagine a CI/CD pipeline for the **coffee-order-service** container:
 
-![A diagram displaying coffee order service container](/blogs/neuvector-for-kubernetes-security-and-compliance/image-9.png)
+![A diagram displaying coffee order service container](/blogs/neuvector-for-kubernetes-security-and-compliance/image-9.webp)
 
 #### Step-by-Step Workflow
 
@@ -279,7 +279,7 @@ Imagine a CI/CD pipeline for the **coffee-order-service** container:
 6.  **Run Phase (Runtime Protection):** Once deployed, the NeuVector Enforcer applies runtime behavioral policies, ensuring the coffee-order-service communicates only with allowed services (like payment and order-db) using defined network rules.  
     
 
-![A diagram displaying the complete flow for coffee shop container with NeuVector](/blogs/neuvector-for-kubernetes-security-and-compliance/image-11.png)
+![A diagram displaying the complete flow for coffee shop container with NeuVector](/blogs/neuvector-for-kubernetes-security-and-compliance/image-11.webp)
 
 #### Best Practices
 

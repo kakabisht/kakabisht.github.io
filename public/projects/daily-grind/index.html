@@ -237,6 +237,11 @@
         gap: 8px;
         margin: 10px 0;
       }
+      .actions button[aria-pressed='true'] {
+        background: var(--text);
+        color: var(--bg);
+        border-color: var(--text);
+      }
       .grid button {
         border-radius: 8px;
         text-align: left;
@@ -461,11 +466,11 @@
       </div>
 
       <div class="actions" role="toolbar" aria-label="Coffee shop actions">
-        <button type="button" data-action="order" class="primary">Order a coffee</button>
-        <button type="button" data-action="where">Where is my coffee?</button>
-        <button type="button" data-action="pickup">Get my coffee</button>
-        <button type="button" data-action="repo">GitHub repo</button>
-        <button type="button" data-action="notebook">Blog posts</button>
+        <button type="button" data-action="order" aria-pressed="false">Order a coffee</button>
+        <button type="button" data-action="where" aria-pressed="false">Where is my coffee?</button>
+        <button type="button" data-action="pickup" aria-pressed="false">Get my coffee</button>
+        <button type="button" data-action="repo" aria-pressed="false">GitHub repo</button>
+        <button type="button" data-action="notebook" aria-pressed="false">Blog posts</button>
         <button type="button" data-action="telescope">Look closer</button>
       </div>
 
@@ -861,7 +866,15 @@
         };
 
         document.querySelectorAll('[data-action]').forEach((el) => {
-          const run = () => actions[el.dataset.action]();
+          const run = () => {
+            const action = el.dataset.action;
+            actions[action]();
+            // the telescope opens a dialog and leaves the panel as it was
+            if (action === 'telescope') return;
+            document.querySelectorAll('.actions [aria-pressed]').forEach((b) => {
+              b.setAttribute('aria-pressed', String(b.dataset.action === action));
+            });
+          };
           el.addEventListener('click', run);
           if (el.tagName.toLowerCase() === 'g') {
             el.addEventListener('keydown', (e) => {

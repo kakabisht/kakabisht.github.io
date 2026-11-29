@@ -5,7 +5,7 @@ date: "2021-12-21T08:05:28.000Z"
 updated: "2021-12-21T08:05:31.000Z"
 categories: ["General"]
 tags: ["Introduction to Activity diagrams","Introduction to Sequence diagrams","Introduction to UML","Introduction to component diagrams","Introduction to deployment diagrams","Introduction to state transition diagrams"]
-image: "/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/uml.jpg"
+image: "/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/uml.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2021/12/21/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/"
 ---
@@ -40,24 +40,24 @@ A general UML diagram classification would be based on the type of UML diagrams,
 3.  Structure diagrams: A type of diagram that depicts the element of a specification that are irrespective of time.
     1.  class, composite structure, component, and deployment.
 
-![](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/4189c-0wzkvkvh4fwjv5vfx.png)
+![](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/4189c-0wzkvkvh4fwjv5vfx.webp)
 
-_Credits:[https://programmerprodigycode.wordpress.com/wp-content/uploads/2021/12/4189c-0wzkvkvh4fwjv5vfx.png](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/4189c-0wzkvkvh4fwjv5vfx.png)_
+_Credits:[https://programmerprodigycode.wordpress.com/wp-content/uploads/2021/12/4189c-0wzkvkvh4fwjv5vfx.png](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/4189c-0wzkvkvh4fwjv5vfx.webp)_
 
 **Various Relationships Present in UML:**
 
 1.**Dependencies**: a semantic relationship between two or more elements. It is denoted using a dashed line pointing from dependent class to independent class.
 
-![](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/385cc7d51d73f7373d10159c005ae9b5.jpg)
+![](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/385cc7d51d73f7373d10159c005ae9b5.webp)
 
-_Credits: [https://i.pinimg.com/474x/38/5c/c7/385cc7d51d73f7373d10159c005ae9b5.jpg](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/385cc7d51d73f7373d10159c005ae9b5.jpg)_
+_Credits: [https://i.pinimg.com/474x/38/5c/c7/385cc7d51d73f7373d10159c005ae9b5.jpg](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/385cc7d51d73f7373d10159c005ae9b5.webp)_
 
 2\. **Generalisation**: it denotes an inheritance of attributes and behaviour from the super class to subclass. It is denoted using an hollow triangle pointing from subclass to parent class.
 
 -   it represents ” is a” relationships among classes and objects.
 -   Represented by a line with an hollow arrow head pointing to the super class at the super class end
 
-![](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/image006.jpg)
+![](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/image006.webp)
 
 _Credits:[http://www.cs.sjsu.edu/~pearce/modules/lectures/uml/class/Generalization.htm](http://www.cs.sjsu.edu/~pearce/modules/lectures/uml/class/Generalization.htm)_
 
@@ -72,7 +72,7 @@ _Credits:[http://www.cs.sjsu.edu/~pearce/modules/lectures/uml/class/Generalizati
 5.  A class can also have self association.
 6.  Indicated by a line, the end of the line contains cardinality of the relationship.
 
-![](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/5856e-1nzmshzq7nenjzaal96ibpg.png)
+![](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/5856e-1nzmshzq7nenjzaal96ibpg.webp)
 
 _Credits: [https://medium.com/@smagid\_allThings/uml-class-diagrams-tutorial-step-by-step-520fd83b300b](https://medium.com/@smagid_allThings/uml-class-diagrams-tutorial-step-by-step-520fd83b300b)_
 
@@ -120,9 +120,9 @@ We can also indicate selection and loops using frame, a box around part of a seq
 2.  if/else -> (alt) \[condition\], separated by horizontal dashed line
 3.  loop -> (loop) \[conditions or items to loop over\]
 
-![](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/d8b53c3c8424b064cb1fd967ad391d4b.png)
+![](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/d8b53c3c8424b064cb1fd967ad391d4b.webp)
 
-_Credits: [https://i.pinimg.com/originals/d8/b5/3c/d8b53c3c8424b064cb1fd967ad391d4b.png](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/d8b53c3c8424b064cb1fd967ad391d4b.png)_
+_Credits: [https://i.pinimg.com/originals/d8/b5/3c/d8b53c3c8424b064cb1fd967ad391d4b.png](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/d8b53c3c8424b064cb1fd967ad391d4b.webp)_
 
 We can link a sequence diagram to another sequence diagram with either:
 
@@ -148,9 +148,9 @@ There can be different activity arragnement:
 2.  Parallel : tow or moree sets of activites are performed concurrently, and order is irrelevant.
     1.  We can jump between the parallel flows.
 
-![](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/9bpmx.png)
+![](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/9bpmx.webp)
 
-_Credits: [https://i.stack.imgur.com/9bpmX.png](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/9bpmx.png)_
+_Credits: [https://i.stack.imgur.com/9bpmX.png](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/9bpmx.webp)_
 
 **For complicated use cases, use activity diagrams rather than use case diagrams. Activity diagrams are like flowcharts, but flow charts are usually limited to sequential activities while activity diagrams can show parallel activities as well.**
 
@@ -180,9 +180,9 @@ Activity diagrams components
 
 **When an activity diagram represents a decomposition of a higher level activity there can be only start point .**
 
-![](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/activity-diagram-symbols.jpg)
+![](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/activity-diagram-symbols.webp)
 
-_Credits: [https://krakenknowledge.files.wordpress.com/2014/10/activity-diagram-symbols.jpg](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/activity-diagram-symbols.jpg)_
+_Credits: [https://krakenknowledge.files.wordpress.com/2014/10/activity-diagram-symbols.jpg](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/activity-diagram-symbols.webp)_
 
 ### _3.State transition diagrams:_
 
@@ -222,9 +222,9 @@ They are useful in modelling real time systems or the part of a system that inte
     2.  the concurrent state diagrams within a containing state must begin and end execution simultaneously.
     3.  If one concurrent state diagram finishes first, it must wait for the other to complete before existing the conatining state.
 
-![](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/state-transition.png)
+![](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/state-transition.webp)
 
-_Credits: [https://www.rff.com/state\_transition.png](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/state-transition.png)_
+_Credits: [https://www.rff.com/state\_transition.png](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/state-transition.webp)_
 
 2.**Transition**: a directed relationship between two states. A flow of control through a state chart diagram. It contains 5 parts:
 
@@ -280,9 +280,9 @@ Components can be labelled with a stereotype there are number of standard stereo
 
 For multiple components we could provide an abstraction notation for joining the interfaces.
 
-![](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/680f0334-8dfc-4ddd-bb6c-0ef7a1ecd92e.png)
+![](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/680f0334-8dfc-4ddd-bb6c-0ef7a1ecd92e.webp)
 
-_Credits: [https://support.content.office.net/en-us/media/680f0334-8dfc-4ddd-bb6c-0ef7a1ecd92e.png](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/680f0334-8dfc-4ddd-bb6c-0ef7a1ecd92e.png)_
+_Credits: [https://support.content.office.net/en-us/media/680f0334-8dfc-4ddd-bb6c-0ef7a1ecd92e.png](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/680f0334-8dfc-4ddd-bb6c-0ef7a1ecd92e.webp)_
 
 2.Components can be connected by usage dependencies.
 
@@ -366,9 +366,9 @@ A variety of shapes make up deployment diagrams.
 8.  Stereotype: A device contained within the node, present at the top of the node, with the name bracketed by double arrows.
 9.  Package: A file shaped box that groups together all the device nodes to encapsulate the entire deployment.
 
-![](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/image-a74fc26a.png)
+![](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/image-a74fc26a.webp)
 
-_Credits: [https://user-images.githubusercontent.com/1615558/50917490-9d6ef080-140b-11e9-99b6-6d4a37aee8c7.png](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/image-a74fc26a.png)_
+_Credits: [https://user-images.githubusercontent.com/1615558/50917490-9d6ef080-140b-11e9-99b6-6d4a37aee8c7.png](/blogs/things-to-know-about-various-uml-diagrams-sequence-activity-state-transition-component-and-deployment/image-a74fc26a.webp)_
 
 There are two types of nodes in a deployment diagram,
 

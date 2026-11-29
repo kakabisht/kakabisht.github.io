@@ -5,7 +5,7 @@ date: "2020-10-03T07:14:04.000Z"
 updated: "2021-01-10T06:07:57.000Z"
 categories: ["Psychology"]
 tags: ["Psychology","Scott Plous","Social psychology","Wesleyan University"]
-image: "/blogs/social-psychology/image-70318a0f.jpg"
+image: "/blogs/social-psychology/image-70318a0f.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2020/10/03/social-psychology/"
 ---
@@ -24,7 +24,7 @@ One of the most basic questions we can ask about two people is whether they shar
 
 Our perceptions are powerfully influenced by where our attention happens to be, by context, by past experience, expectations, motivations, and many other factors. In other words, our experience of reality is psychologically constructed
 
-![](/blogs/social-psychology/image-eb43adb9.jpg)
+![](/blogs/social-psychology/image-eb43adb9.webp)
 
 _[https://www.youtube.com/watch?v=v3iPrBrGSJM](https://www.youtube.com/watch?v=v3iPrBrGSJM)_
 
@@ -42,7 +42,7 @@ Yet, when we have a theory about something, and we get some supporting evidence,
 
 For example [the](https://www.socialpsychology.org/teach/wason.htm) _[**Famous Four Card Task**](https://www.socialpsychology.org/teach/wason.htm)_**,** “If a card has a vowel on one side, then it has an even number on the other side.”.
 
-![](/blogs/social-psychology/image-f835c75f.jpg)
+![](/blogs/social-psychology/image-f835c75f.webp)
 
 _**_Now before you think only A is answer, think about 2 as well_**_
 
@@ -56,7 +56,7 @@ But social perceptions and social expectations affect more than the person who h
 
 For example, We consider the Pygmalion effect. [https://www.wisegeek.com/what-is-the-pygmalion-effect.htm](https://www.wisegeek.com/what-is-the-pygmalion-effect.htm)
 
-![](/blogs/social-psychology/image-57ed63c5.jpg)
+![](/blogs/social-psychology/image-57ed63c5.webp)
 
 ### 3.Behavioral confirmation :
 
@@ -64,7 +64,7 @@ Behavioral confirmation takes place when people’s social expectations lead the
 
 Let me give you an example from one of the first and best known studies documenting behavioral confirmation. In this study, published by Mark Snyder and Bill Swann, male college students competed in a reaction-time contest with another student to see who could respond most quickly over 24 trials, [https://oureverydaylife.com/deal-someone-always-wants-argue-37373.html](https://oureverydaylife.com/deal-someone-always-wants-argue-37373.html).
 
-![](/blogs/social-psychology/0c940-iu.png)
+![](/blogs/social-psychology/0c940-iu.webp)
 
 **_In other words, a balanced view of social perception is that, on one hand, it can be distorted by all sorts of factors, just as any other perception can be, but on the other hand, it can also operate with surprising efficiency._**
 
@@ -104,7 +104,7 @@ Perceptions of causality are partly a function of where one’s attention is dir
 
 For example, [salience and causal attribution by Shelley Taylor and Susan Fiske](https://www.sciencedirect.com/science/article/pii/S006526010860009X).
 
-![](/blogs/social-psychology/image-122353db.jpg)
+![](/blogs/social-psychology/image-122353db.webp)
 
 **_So, the main point to take away from these studies on salience is that causal attribution is not simply a matter of logical deduction; it’s also partly a matter of sensory perception— of what we happen to be looking at at the moment or happen to be hearing at the moment. Again, we’re coming back to the psychological construction of reality. Usually, that psychological construction helps us make very accurate causal attributions—usually, but not always_**.
 
@@ -116,7 +116,7 @@ A false belief that when it comes to our good deeds and other desirable behavior
 
 _Studies have found that people do pay attention to consensus information in some instances, but surprisingly often, knowledge about what other people do has relatively little effect on causal attributions. In fact, the tendency to underestimate the impact of situational factors and overestimate the role of dispositional factors unique to the individual is known in social psychology as the “fundamental attribution error.”_
 
-![](/blogs/social-psychology/ab7e4-iu.jpg)
+![](/blogs/social-psychology/ab7e4-iu.webp)
 
 ### 7.The fundamental attribution error :
 
@@ -132,7 +132,7 @@ To actors, especially actors explaining their role in a negative outcome, the mo
 
 For more information, [https://www.verywellmind.com/what-is-the-actor-observer-bias-2794813](https://www.verywellmind.com/what-is-the-actor-observer-bias-2794813)
 
-![](/blogs/social-psychology/image-122353db.jpg)
+![](/blogs/social-psychology/image-122353db.webp)
 
 ### 9.Attitude-behavior inconsistency :
 
@@ -168,7 +168,7 @@ According to self-perception theory, dissonance findings have nothing to do with
 
 For more information, [https://www.learning-theories.com/self-perception-theory-bem.html](https://www.learning-theories.com/self-perception-theory-bem.html)
 
-![](/blogs/social-psychology/image-64cdbbe7.jpg)
+![](/blogs/social-psychology/image-64cdbbe7.webp)
 
 **_The difference between self-perception theory and cognitive dissonance theory is that self-perception theory explains classic dissonance findings in terms of how people infer the causes of their behavior. It is essentially attributional in nature, whereas cognitive dissonance theory explains findings in terms of a natural tendency to reduce inner conflict, tension, dissonance._**
 
@@ -192,7 +192,7 @@ Bill McGuire, a Yale attitude researcher, in a landmark research review. McGuire
 
 The output variables included things such as paying attention, liking, understanding, agreeing, remembering the message, deciding, acting on it, and so forth.
 
-![](/blogs/social-psychology/image-abd4f19f.jpg)
+![](/blogs/social-psychology/image-abd4f19f.webp)
 
 #### 1.Attitude inoculation :
 
@@ -237,7 +237,7 @@ For instance, research suggests that people are more likely to do something when
 
 [http://socialpsychonline.com/2015/11/donation-psychology-even-a-penny-will-help/](http://socialpsychonline.com/2015/11/donation-psychology-even-a-penny-will-help/)
 
-![](/blogs/social-psychology/image-fc63de94.jpg)
+![](/blogs/social-psychology/image-fc63de94.webp)
 
 ### 15.Three of the most famous techniques :
 
@@ -249,7 +249,7 @@ It was first studied experimentally by Jonathan Freedman and Scott Fraser in the
 
 The technique is most effective when you explicitly label the person as helpful or as a supporter, saying something like “I really appreciate you supporting this effort,” which strengthens the person’s self-perception as a supporter. And the effect is strongest when the large request is presented as a continuation of the smaller request, something that builds on the person’s prior commitment.
 
-![](/blogs/social-psychology/image-215261e5.jpg)
+![](/blogs/social-psychology/image-215261e5.webp)
 
 #### 2.door-in-the-face technique :
 
@@ -259,7 +259,7 @@ When people reject a large request, they often become more likely to comply with
 
 Door-in-the-face technique is especially effective when the same person makes both requests, the two requests are made face-to-face with no delay between them, and the requests are prosocial with the same beneficiary that is, the requests are for the good of others, and the ones who benefit are the same in both requests.
 
-![](/blogs/social-psychology/image-30de8f2c.jpg)
+![](/blogs/social-psychology/image-30de8f2c.webp)
 
 ##### 3.low-ball technique :
 
@@ -283,7 +283,7 @@ _[Image no longer available]_
 
 Conformity is a change in behavior or belief as a result of social pressure, to see an example
 
-![](/blogs/social-psychology/image-ba7c595b.png)
+![](/blogs/social-psychology/image-ba7c595b.webp)
 
 Conformity is when we give in to the group. On some occasions, on many occasions, it can be very, very difficult, very, very negative. So, for instance, when the group is wrong and you’re right, conformity is bad.
 
@@ -291,7 +291,7 @@ Conformity is when we give in to the group. On some occasions, on many occasions
 
 Solomon Asch conducted an experiment to investigate the extent to which social pressure from a majority group could affect a person to conform.
 
-![](/blogs/social-psychology/image-505aec3f.jpg)
+![](/blogs/social-psychology/image-505aec3f.webp)
 
 People had no good explanation for their group’s behavior, and they feared that the group would be equally at a loss to explain any dissent on their part. And the meta-analysis found that conformity increases as majority size increases, from 2 people all the way up to 13 people. Another thing that Bond and Smith found was that conformity is more likely when the majority is made up of ingroup members (that is, members of your own group for example, friends or family members) than when it’s made up of outgroup members.
 
@@ -305,7 +305,7 @@ What Moscovici and his colleagues showed is that a consistent minority can have 
 
 For more information, [https://www.simplypsychology.org/minority-influence.html](https://www.simplypsychology.org/minority-influence.html)
 
-![](/blogs/social-psychology/image-3cf4df47.jpg)
+![](/blogs/social-psychology/image-3cf4df47.webp)
 
 There was just one key requirement: the minority had to be consistent. If the pair of confederates labeled some slides blue and some green, majority group members were only swayed by the minority 1% of the time. The minority only had a significant influence when it consistently judged all the slides as green.
 
@@ -325,7 +325,7 @@ Group dynamics is just a fancy term for psychological processes and behaviors th
 
 Well, the most obvious reason is probably what psychologists call “production blocking,” the loss in productivity that comes when one person’s talking and everyone else is largely blocked from talking or developing their own ideas. To overcome, or at least minimize, that problem, Professor Paulus suggests alternating between interactive and nominal group approaches.
 
-![](/blogs/social-psychology/image-ec3ae4e8.jpg)
+![](/blogs/social-psychology/image-ec3ae4e8.webp)
 
 **_Whatever the factors, groups often try to move in one coordinated direction, while their group members are moving in all sorts of other directions, which can lead to some complicated and very messy group dynamics._**
 
@@ -364,7 +364,7 @@ So the relationship between media violence and aggression is substantial, it’s
 
 The meta-analysis examined 60 different studies and concluded not only that “amplified rates of human conflict could represent a large and critical impact of anthropogenic climate change,” but that the effects on group conflict would probably be even larger than the effects on interpersonal conflict.
 
-![](/blogs/social-psychology/image-cab24370.jpg)
+![](/blogs/social-psychology/image-cab24370.webp)
 
 ### 25.Third side :
 
@@ -379,7 +379,7 @@ Each of us, with a single step, can take the world, can bring the world, a step 
 3.  Third, generate a variety of options before deciding what to do. Don’t narrow your options prematurely.
 4.  Fourth, insist that the result be based on some objective standard: market value, scientific judgment, what-have-you.
 
-![](/blogs/social-psychology/image-de6fbd37.jpg)
+![](/blogs/social-psychology/image-de6fbd37.webp)
 
 ### 26.Empathy :
 
@@ -389,7 +389,7 @@ Cognitive empathy has to do with imagining how someone else thinks or feels, or 
 
 **Even though empathy is in part genetic, there’s no question that it can be increased through training, through practice, and through certain lifestyle habits. For example, neuro-imaging studies have found that meditation enhances the activation of brain areas that are involved in emotional processing and empathy.**
 
-![](/blogs/social-psychology/image-792d20ad.jpg)
+![](/blogs/social-psychology/image-792d20ad.webp)
 
 For more information, [https://www.youtube.com/watch?v=BG46IwVfSu8](https://www.youtube.com/watch?v=BG46IwVfSu8)
 

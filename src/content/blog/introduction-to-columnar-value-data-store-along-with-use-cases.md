@@ -4,7 +4,7 @@ description: "This blog focuses primarily on column value data stores, its examp
 date: "2021-06-28T16:40:31.000Z"
 categories: ["database"]
 tags: ["Apache casandra architecture","Google big table architecture","Google file system used for Google big table","Introduction to columnar data store","Introduction to columnar database","advantages and disadvantages of columnar data store"]
-image: "/blogs/introduction-to-columnar-value-data-store-along-with-use-cases/columnar-db.jpg"
+image: "/blogs/introduction-to-columnar-value-data-store-along-with-use-cases/columnar-db.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2021/06/28/introduction-to-columnar-value-data-store-along-with-use-cases/"
 ---
@@ -28,7 +28,7 @@ While relational databases are highly-structured repositories of information, no
 
 Since it doesn’t use a predefined schema that is enforced by a database engine, a non-relational database can use structured, semi-structured, and unstructured data without difficulty.
 
-![](/blogs/introduction-to-columnar-value-data-store-along-with-use-cases/schemaless.png)
+![](/blogs/introduction-to-columnar-value-data-store-along-with-use-cases/schemaless.webp)
 
 _Credits: [https://www.flyingmachinestudios.com/assets/images/posts/datomic/schCredits](https://www.flyingmachinestudios.com/assets/images/posts/datomic/schCredits): [https://www.flyingmachinestudios.com/assets/images/posts/datomic/schemaless.pngemaless.png](https://www.flyingmachinestudios.com/assets/images/posts/datomic/schemaless.pngemaless.png)_
 
@@ -52,9 +52,9 @@ Column-oriented storage for database tables is an important factor in analytic q
 
 Column Data Stores is a database in which data is stored in cells grouped in columns of data rather than as rows of data. Columns are logically grouped into column families.
 
-![](/blogs/introduction-to-columnar-value-data-store-along-with-use-cases/row-vs-column-stores-n.jpg)
+![](/blogs/introduction-to-columnar-value-data-store-along-with-use-cases/row-vs-column-stores-n.webp)
 
-_Credits: [https://image1.slideserve.com/3103565/row-vs-column-stores-n.jpg](/blogs/introduction-to-columnar-value-data-store-along-with-use-cases/row-vs-column-stores-n.jpg)_
+_Credits: [https://image1.slideserve.com/3103565/row-vs-column-stores-n.jpg](/blogs/introduction-to-columnar-value-data-store-along-with-use-cases/row-vs-column-stores-n.webp)_
 
 **Like other NoSQL databases, column-oriented databases are designed to scale “out” using distributed clusters of low-cost hardware to increase throughput, making them ideal for data warehousing and Big Data processing.**
 
@@ -68,9 +68,9 @@ _Credits: [https://image1.slideserve.com/3103565/row-vs-column-stores-n.jpg](/bl
 5.  Each **row** can contain a different number of columns than the other rows. And the columns don’t have to match the columns in the other rows.
 6.  Each **column** is contained to its row. It doesn’t span all rows like in a relational database. Each column contains a name/value pair, along with a timestamp. Note that this example uses Unix/Epoch time for the timestamp.
 
-![](/blogs/introduction-to-columnar-value-data-store-along-with-use-cases/slide-37-1024.jpg)
+![](/blogs/introduction-to-columnar-value-data-store-along-with-use-cases/slide-37-1024.webp)
 
-_Credits: [https://image.slidesharecdn.com/wdcnz-2012-120802171742-phpapp01/95/slide-37-1024.jpg](/blogs/introduction-to-columnar-value-data-store-along-with-use-cases/slide-37-1024.jpg)_
+_Credits: [https://image.slidesharecdn.com/wdcnz-2012-120802171742-phpapp01/95/slide-37-1024.jpg](/blogs/introduction-to-columnar-value-data-store-along-with-use-cases/slide-37-1024.webp)_
 
 **Most column stores are traditionally loaded in batches that can optimize the column store process and the data is pretty much always compressed on disk to overcome the increased amount of data to be stored**. Hence we mostly use **Column data stores for data warehousing and data processing**, which is evident in services such as Amazon Redshift.
 
@@ -140,9 +140,9 @@ Each cell contains a unique timestamped version of the data for that row and col
 
 **Client data does not move through the master; clients communicate directly with tablet servers for reads/writes.**
 
-![](/blogs/introduction-to-columnar-value-data-store-along-with-use-cases/bigtable-and-dynamo-12-728.jpg)
+![](/blogs/introduction-to-columnar-value-data-store-along-with-use-cases/bigtable-and-dynamo-12-728.webp)
 
-_Credits: [https://image.slidesharecdn.com/iraklispsaroudakis-key-valuestores-120306055234-phpapp01/95/bigtable-and-dynamo-12-728.jpg?cb=1331014359](/blogs/introduction-to-columnar-value-data-store-along-with-use-cases/bigtable-and-dynamo-12-728.jpg)_
+_Credits: [https://image.slidesharecdn.com/iraklispsaroudakis-key-valuestores-120306055234-phpapp01/95/bigtable-and-dynamo-12-728.jpg?cb=1331014359](/blogs/introduction-to-columnar-value-data-store-along-with-use-cases/bigtable-and-dynamo-12-728.webp)_
 
 The internal file format for storing data is Google’s Sorted Strings Table(SS Table). It provides a persistent, ordered immutable map from keys to values, where both keys and values are arbitrary byte strings. Operations are provided to look up the value associated with a specified key, and to iterate over all key/value pairs in a specified key range.
 
@@ -183,7 +183,7 @@ Across multiple machines, across multiple racks. Master Mechanisms:
 2.  Periodic checkpoints of the log. Log and checkpoints replicated on multiple machines. 
 3.  Master state is replicated on multiple machines.“Shadow” masters for reading data if “real” master is down.
 
-![](/blogs/introduction-to-columnar-value-data-store-along-with-use-cases/google-file-system.jpg)
+![](/blogs/introduction-to-columnar-value-data-store-along-with-use-cases/google-file-system.webp)
 
 _Credits: [https://i1.wp.com/theanalyticsjournal.com/wp-content/uploads/2017/09/Google-File-System-Architecture.jpg](https://i1.wp.com/theanalyticsjournal.com/wp-content/uploads/2017/09/Google-File-System-Architecture.jpg)_
 

@@ -140,10 +140,17 @@
   white-space: nowrap;
 }
 
-.prose img {
+.prose img,
+.prose video {
   height: auto;
   margin: 8px auto;
   border-radius: 6px;
+}
+
+/* animations converted from GIF (a silent, looping video) */
+.prose video {
+  display: block;
+  max-width: 100%;
 }
 
 @media (width <= 860px) {

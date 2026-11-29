@@ -5,7 +5,7 @@ date: "2020-06-26T15:36:15.000Z"
 updated: "2020-06-26T15:37:22.000Z"
 categories: ["Django","General"]
 tags: ["CSS","DOM","HTML","basics of Document Object Model","basics of UI","basics of jQuery","front end","frontend framework","html tags","jquery","jquery methods"]
-image: "/blogs/document-object-model-and-jquery/image-910411c7.jpg"
+image: "/blogs/document-object-model-and-jquery/image-910411c7.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2020/06/26/document-object-model-and-jquery/"
 ---
@@ -18,11 +18,11 @@ _[Image no longer available]_
 
 Go to a website and in the console type: document. That will return the HTML text of the page.
 
-![](/blogs/document-object-model-and-jquery/image-36.png)
+![](/blogs/document-object-model-and-jquery/image-36.webp)
 
 To see the actual objects use: console.dir(document)
 
-![](/blogs/document-object-model-and-jquery/image-37.png)
+![](/blogs/document-object-model-and-jquery/image-37.webp)
 
 This DOM will allow us to use Javascript to interact with the web page. The DOM is enormous, most developers won’t use all the properties.
 
@@ -37,11 +37,11 @@ How to grab large groups of elements, like the entire body or head of the HTML, 
 
 For example :
 
-![](/blogs/document-object-model-and-jquery/image-38.png)
+![](/blogs/document-object-model-and-jquery/image-38.webp)
 
 _document.URL_
 
-![](/blogs/document-object-model-and-jquery/image-40.png)
+![](/blogs/document-object-model-and-jquery/image-40.webp)
 
 _document.head_
 
@@ -57,11 +57,11 @@ There are many methods for grabbing elements from the DOM:
 querySelectorAll() will return a list of all matches, querySelector() just  
 returns the first match.**
 
-![](/blogs/document-object-model-and-jquery/image-42.png)
+![](/blogs/document-object-model-and-jquery/image-42.webp)
 
 _document.getElementById()_
 
-![](/blogs/document-object-model-and-jquery/image-43.png)
+![](/blogs/document-object-model-and-jquery/image-43.webp)
 
 _document.querySelector()_
 
@@ -88,7 +88,7 @@ Now if we want to edit **actual HTML** or text or attributes we can use differen
 
 For example, if you want to modify the paragraph tag.
 
-![](/blogs/document-object-model-and-jquery/image-46.png)
+![](/blogs/document-object-model-and-jquery/image-46.webp)
 
 To modify a particular inner HTML code, you will first querySelector to reach outer tag and then use it again to reach inner HTML code.
 
@@ -157,7 +157,7 @@ headThree.addEventListener("dblclick",function(){
 
 Here is what you can do with this knowledge, [https://github.com/kakabisht/Web-Dev-Blog-UI](https://github.com/kakabisht/Web-Dev-Blog-UI)
 
-![](/blogs/document-object-model-and-jquery/image-48.png)
+![](/blogs/document-object-model-and-jquery/image-48.webp)
 
 For more information,
 
@@ -166,7 +166,7 @@ For more information,
 
 ## B.jQuery :
 
-![](/blogs/document-object-model-and-jquery/image-db661208.jpg)
+![](/blogs/document-object-model-and-jquery/image-db661208.webp)
 
 jQuery is a Javascript Library. It is just a large single .js file that has many pre-built methods and objects that simplify your workflow. Specifically interacting with the DOM and making HTTP requests (AJAX)
 
@@ -217,7 +217,7 @@ function ready(fn) {
 
 To see if jQuery has been installed or not, just type “$” in the browser console,
 
-![](/blogs/document-object-model-and-jquery/image-49.png)
+![](/blogs/document-object-model-and-jquery/image-49.webp)
 
 You can use the $ sign to select elements from the DOM! It will feel a lot like selecting using querySelectorAll().
 
@@ -230,7 +230,7 @@ For example:
 3.  Selecting all elements with id “special”
     1.  $(“#special”)
 
-![](/blogs/document-object-model-and-jquery/image-50.png)
+![](/blogs/document-object-model-and-jquery/image-50.webp)
 
 #### Q. How to interact and modify the properties?
 
@@ -242,7 +242,7 @@ x.css("color",'red');
 x.css("background","blue");
 ```
 
-![](/blogs/document-object-model-and-jquery/image-51.png)
+![](/blogs/document-object-model-and-jquery/image-51.webp)
 
 You can also, create an object with jQuery
 
@@ -269,7 +269,7 @@ listItems.css("color",'red');
 listItems.eq(0).css('color','blue');
 ```
 
-![](/blogs/document-object-model-and-jquery/image-54.png)
+![](/blogs/document-object-model-and-jquery/image-54.webp)
 
 **Q.How to change text ?**
 
@@ -289,7 +289,7 @@ $('h1').html()
 $('h1').html("<em>Now in Italics</em>")
 ```
 
-![](/blogs/document-object-model-and-jquery/image-53.png)
+![](/blogs/document-object-model-and-jquery/image-53.webp)
 
 You can also work with attributes,
 
@@ -340,7 +340,7 @@ $('h1').click(function(){
 })
 ```
 
-![](/blogs/document-object-model-and-jquery/image-55.png)
+![](/blogs/document-object-model-and-jquery/image-55.webp)
 
 You can also change the content of the header,
 
@@ -350,7 +350,7 @@ $('h3').click(function() {
 })
 ```
 
-![](/blogs/document-object-model-and-jquery/image-56.png)
+![](/blogs/document-object-model-and-jquery/image-56.webp)
 
 You can also use a key press method, which I found interesting. For example the use of enter key,
 
@@ -379,7 +379,7 @@ Now Using HTML + CSS + jQuery + DOM, we can make a connect 4 game,
 
 **_Now to summaries the importance of DOM and jQuery,_**
 
-![](/blogs/document-object-model-and-jquery/image-df6d18f1.jpg)
+![](/blogs/document-object-model-and-jquery/image-df6d18f1.webp)
 
 **_For more information,_**
 

@@ -5,7 +5,7 @@ date: "2021-09-10T17:14:39.000Z"
 updated: "2021-09-13T03:45:57.000Z"
 categories: ["AWS","Distributed"]
 tags: ["AWS","AWS Lambda","AWS SES","AWS SNS","AWS SQS","AWS Simple Email Service","AWS Simple Notification Service","AWS Simple Queue Service","Amazon API Gateway","Event Driven Architecture","fundamentals of aws","serverless architecture"]
-image: "/blogs/basics_event-driven_architecture/resized-image-promo.jpg"
+image: "/blogs/basics_event-driven_architecture/resized-image-promo.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2021/09/10/basics_event-driven_architecture/"
 ---
@@ -24,9 +24,9 @@ The serverless architecture is a way to build and run applications and services 
 
 AWS defines its serverless services as “the native architecture of the cloud that enables you to shift more of your operational responsibilities to AWS, increasing your agility and innovation.”  The diagram below presents the serverless architecture you can deploy in minutes using the solution’s implementation guide.
 
-![](/blogs/basics_event-driven_architecture/image-7379b966.png)
+![](/blogs/basics_event-driven_architecture/image-7379b966.webp)
 
-_Credits: [https://i1.wp.com/d1.awsstatic.com/product-marketing/Serverless/diagram\_serverless-computing\_weather-app.216b17d18ea1b3ed6e6e24b2cd9b58264b52058d.png?resize=1100%2C405&ssl=1](/blogs/basics_event-driven_architecture/image-7379b966.png)_
+_Credits: [https://i1.wp.com/d1.awsstatic.com/product-marketing/Serverless/diagram\_serverless-computing\_weather-app.216b17d18ea1b3ed6e6e24b2cd9b58264b52058d.png?resize=1100%2C405&ssl=1](/blogs/basics_event-driven_architecture/image-7379b966.webp)_
 
 It is also known as Function-as-a-Service (FaaS) is a serverless way to execute modular pieces of code, which can be executed in response to an event, such as a user clicking on an element in an application. This makes it easy to develop and deploy microservices with ease.
 
@@ -40,9 +40,9 @@ You should consider using a serverless provider if you have a small number of fu
 2.  **Simplified scalability**, as the vendor handles all of the scaling on demand.
 3.  **Event driven,** so no need for a complicated deploy process to roll out bug fixes and new features, developers can add and modify code for particular events.
 
-![](/blogs/basics_event-driven_architecture/characteristics-of-serverless-computing.png)
+![](/blogs/basics_event-driven_architecture/characteristics-of-serverless-computing.webp)
 
-_Credits: [https://hexaware.com/wp-content/uploads/2020/04/characteristics-of-Serverless-Computing.png](/blogs/basics_event-driven_architecture/characteristics-of-serverless-computing.png)_
+_Credits: [https://hexaware.com/wp-content/uploads/2020/04/characteristics-of-Serverless-Computing.png](/blogs/basics_event-driven_architecture/characteristics-of-serverless-computing.webp)_
 
 ### _A Few of AWS Serverless services_:
 
@@ -67,7 +67,7 @@ _Credits: [https://docs.aws.amazon.com/whitepapers/latest/microservices-on-aws/i
 
 Just upload your code, and Lambda takes care of everything required to run and scale your code with high availability and cost-effectiveness as, you pay only for the requests served and the compute time required to run your code for each of those requests.
 
-![](/blogs/basics_event-driven_architecture/image-4d34a5a1.png)
+![](/blogs/basics_event-driven_architecture/image-4d34a5a1.webp)
 
 _Credits: [https://aws.amazon.com/blogs/architecture/understanding-the-different-ways-to-invoke-lambda-functions/](https://aws.amazon.com/blogs/architecture/understanding-the-different-ways-to-invoke-lambda-functions/)_
 
@@ -101,7 +101,7 @@ A dead-letter queue differs from the standard and FIFA queues as this dead-lette
 
 SNS is a managed service and highly scalable, allowing you to distribute messages automatically to all subscribers across your environment, including mobile devices. It can be configured with the AWS management console, the CLI, or the AWS SDK.
 
-![](/blogs/basics_event-driven_architecture/image-f680b6de.png)
+![](/blogs/basics_event-driven_architecture/image-f680b6de.webp)
 
 _Credits: [https://aws.amazon.com/blogs/compute/simplify-pubsub-messaging-with-amazon-sns-message-filtering/](https://aws.amazon.com/blogs/compute/simplify-pubsub-messaging-with-amazon-sns-message-filtering/)_
 
@@ -128,7 +128,7 @@ AWS will automatically scan for spam and viruses, and reject any messages from u
 1.  Recipient-based control, you set up configurations to direct the email based on the recipient. These recipient lists are classed as conditions. Receipt rules are used to control what action is taken when a condition is met.
 2.  IP address-based control defines what happens to your email based on its source IP address. This method allows you to select if email should be accepted or rejected based on its originating IP address.
 
-![](/blogs/basics_event-driven_architecture/blogses-diagram.jpg)
+![](/blogs/basics_event-driven_architecture/blogses-diagram.webp)
 
 _Credits: [https://aws.amazon.com/blogs/messaging-and-targeting/auto-reply-to-incoming-emails-using-amazon-simple-email-service-ses/](https://aws.amazon.com/blogs/messaging-and-targeting/auto-reply-to-incoming-emails-using-amazon-simple-email-service-ses/)_
 

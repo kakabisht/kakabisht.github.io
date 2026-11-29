@@ -4,7 +4,7 @@ description: "OutSystems simplifies app development by reducing manual coding th
 date: "2025-01-06T17:08:52.000Z"
 categories: ["low-code"]
 tags: ["High-Code vs Low-Code","Low-Code Development","OutSystems for Developers","OutSystems vs High Code","Web Development"]
-image: "/blogs/accelerate-app-development-with-outsystems-low-code/o11-high-code-2.png"
+image: "/blogs/accelerate-app-development-with-outsystems-low-code/o11-high-code-2.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2025/01/06/accelerate-app-development-with-outsystems-low-code/"
 ---
@@ -29,7 +29,7 @@ Key features:
 -   **External Integrations:** Seamlessly connect to third-party services, data, and APIs.
 -   **Built-in Management and Analytics:** Monitor and optimize app performance.
 
-![](/blogs/accelerate-app-development-with-outsystems-low-code/o11-high-code.png)
+![](/blogs/accelerate-app-development-with-outsystems-low-code/o11-high-code.webp)
 
 OutSystems offers two platforms:
 
@@ -77,7 +77,7 @@ OutSystems provides tools for efficient data management:
 -   **Aggregates:** Visual tools for querying and filtering data(similar to SQL but UI driven).
 -   **SQL:** Use SQL queries for custom data access.
 
-![](/blogs/accelerate-app-development-with-outsystems-low-code/entity-diagram-o11.png)
+![](/blogs/accelerate-app-development-with-outsystems-low-code/entity-diagram-o11.webp)
 
 Advantages over High-Code:
 
@@ -93,7 +93,7 @@ OutSystems 11 offers visual tools for application logic:
 -   **Data Refresh Mechanisms:** Real-time data synchronization.
 -   **Conditions and Loops:** Support for conditional execution and iteration.
 
-![](/blogs/accelerate-app-development-with-outsystems-low-code/api-o11.png)
+![](/blogs/accelerate-app-development-with-outsystems-low-code/api-o11.webp)
 
 Advantages over High-Code:
 
@@ -110,7 +110,7 @@ To publish your app in O11, follow these steps:
 3.  The server generates, compiles, and deploys the code to the application server.
 4.  The server updates the database to synchronize the logic and data model, if needed.
 
-![](/blogs/accelerate-app-development-with-outsystems-low-code/1cp-o11.png)
+![](/blogs/accelerate-app-development-with-outsystems-low-code/1cp-o11.webp)
 
 High-Code publishing process:
 

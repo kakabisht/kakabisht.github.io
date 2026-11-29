@@ -10,7 +10,7 @@ originalUrl: "https://programmerprodigy.code.blog/2020/01/30/architecture-and-pr
 
 At the end all Micro processor is **Fetch ,Decode and EXECUTE.**
 
-![Image result for 8086 architecture](/blogs/architecture-and-programming-model-of-8086/image-ae141fe9.jpg)
+![Image result for 8086 architecture](/blogs/architecture-and-programming-model-of-8086/image-ae141fe9.webp)
 
 _credits :[https://www.google.com/url?sa=i&rct=j&q=&esrc=s&source=images&cd=&cad=rja&uact=8&ved=2ahUKEwjI\_ruig6znAhUZH3AKHebCD3MQjRx6BAgBEAQ&url=https%3A%2F%2Fwww.tutorialspoint.com%2Fmicroprocessor%2Fmicroprocessor\_8086\_overview.htm&psig=AOvVaw1oPHWvCAhlry\_GXkXCCWE8&ust=1580497790450391](https://www.google.com/url?sa=i&rct=j&q=&esrc=s&source=images&cd=&cad=rja&uact=8&ved=2ahUKEwjI_ruig6znAhUZH3AKHebCD3MQjRx6BAgBEAQ&url=https%3A%2F%2Fwww.tutorialspoint.com%2Fmicroprocessor%2Fmicroprocessor_8086_overview.htm&psig=AOvVaw1oPHWvCAhlry_GXkXCCWE8&ust=1580497790450391)_
 
@@ -26,7 +26,7 @@ First Arithmetic operation address is used to calculate physical Address,
 -   Physical address -20 bit
 -   Data bus -16 bit
 
-![Image result for segmentation in 8086](/blogs/architecture-and-programming-model-of-8086/jlov9da.png)
+![Image result for segmentation in 8086](/blogs/architecture-and-programming-model-of-8086/jlov9da.webp)
 
 _credits :[https://www.google.com/url?sa=i&rct=j&q=&esrc=s&source=images&cd=&ved=2ahUKEwjJ36PMg6znAhWWPXAKHZkjBy0QjRx6BAgBEAQ&url=https%3A%2F%2Fwww.quora.com%2FWhat-are-segment-registers-Why-is-memory-segmented-How-is-memory-segmentation-done&psig=AOvVaw3NYZb2eUGYA2rX62gwXvmh&ust=1580497887606568](https://www.google.com/url?sa=i&rct=j&q=&esrc=s&source=images&cd=&ved=2ahUKEwjJ36PMg6znAhWWPXAKHZkjBy0QjRx6BAgBEAQ&url=https%3A%2F%2Fwww.quora.com%2FWhat-are-segment-registers-Why-is-memory-segmented-How-is-memory-segmentation-done&psig=AOvVaw3NYZb2eUGYA2rX62gwXvmh&ust=1580497887606568)_
 

@@ -5,7 +5,7 @@ date: "2020-02-29T07:11:02.000Z"
 updated: "2020-05-26T12:22:36.000Z"
 categories: ["Assembly Language"]
 tags: ["#BLUETOOTH","#IOT","#RCROBOT","#ROBOT","#ROOKIEINIOT"]
-image: "/blogs/bluetooth-controlled-rc-robot/mtblog.png"
+image: "/blogs/bluetooth-controlled-rc-robot/mtblog.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2020/02/29/bluetooth-controlled-rc-robot/"
 ---

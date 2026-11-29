@@ -4,7 +4,7 @@ description: "This blog focuses on how operating system memory manages processes
 date: "2021-07-14T15:01:36.000Z"
 categories: ["OS"]
 tags: ["Fragmentation in operating system","Operating system Memory Management Unit","Paging in operating system","Segmentation in operating system","Virtual memory in operating system","memory allocation in operating system","operating system memory management","operating system memory shared by processes"]
-image: "/blogs/how-does-os-manage-memory-and-virtual-memory/os-linux.jpg"
+image: "/blogs/how-does-os-manage-memory-and-virtual-memory/os-linux.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2021/07/14/how-does-os-manage-memory-and-virtual-memory/"
 ---
@@ -24,9 +24,9 @@ In a multi-programming system, in order to share the processor, a number of proc
 
 Each process has a separate memory space. The BASE register holds the smallest legal physical memory address; the LIMIT register specifies the size of the range.
 
-![](/blogs/how-does-os-manage-memory-and-virtual-memory/8-01-logicaladdressspace.jpg)
+![](/blogs/how-does-os-manage-memory-and-virtual-memory/8-01-logicaladdressspace.webp)
 
-_Credits: [https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/images/Chapter8/8\_01\_LogicalAddressSpace.jpg](/blogs/how-does-os-manage-memory-and-virtual-memory/8-01-logicaladdressspace.jpg)_
+_Credits: [https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/images/Chapter8/8\_01\_LogicalAddressSpace.jpg](/blogs/how-does-os-manage-memory-and-virtual-memory/8-01-logicaladdressspace.webp)_
 
 The base and limit registers can be loaded only by the operating system. And these instructions can only be executed in kernel mode, which can only achieved by OS.
 
@@ -91,9 +91,9 @@ It must be large enough to store all memory images for all users, and it must ha
 2.  Roll out, roll in – swapping variant used for priority based scheduling algorithms; lower priority process is swapped out, so higher priority process can be loaded and executed.
 3.  Major part of swap time is transfer time; total transfer time is directly proportional to the amount of memory swapped.
 
-![](/blogs/how-does-os-manage-memory-and-virtual-memory/8-05-processswapping.jpg)
+![](/blogs/how-does-os-manage-memory-and-virtual-memory/8-05-processswapping.webp)
 
-_Credits: [https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/images/Chapter8/8\_05\_ProcessSwapping.jpg](/blogs/how-does-os-manage-memory-and-virtual-memory/8-05-processswapping.jpg)_
+_Credits: [https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/images/Chapter8/8\_05\_ProcessSwapping.jpg](/blogs/how-does-os-manage-memory-and-virtual-memory/8-05-processswapping.webp)_
 
 Whenever the CPU scheduler decides to execute a process, it calls the dispatcher. The dispatcher will check whether the next process is in the memory. If not, the dispatcher will swap out a process currently in memory and swaps in the desired process.
 
@@ -193,9 +193,9 @@ Memory protection implemented by associating protection bit with each frame. **V
 1.  “valid” indicates that the associated page is in the process’s logical address space, and is thus a legal page.
 2.  “invalid” indicates that the page is not in the process logical address space.
 
-![](/blogs/how-does-os-manage-memory-and-virtual-memory/ciyu6.jpg)
+![](/blogs/how-does-os-manage-memory-and-virtual-memory/ciyu6.webp)
 
-_Credits: [https://i.stack.imgur.com/CIyU6.jpg](/blogs/how-does-os-manage-memory-and-virtual-memory/ciyu6.jpg)_
+_Credits: [https://i.stack.imgur.com/CIyU6.jpg](/blogs/how-does-os-manage-memory-and-virtual-memory/ciyu6.webp)_
 
 ##### Structure of the Page Table
 
@@ -245,9 +245,9 @@ Memory-management scheme that supports user view of memory. A program is a colle
 
 A segment is a logical unit such as: main program procedure function method object local variables, global variables common block stack symbol table  arrays
 
-![](/blogs/how-does-os-manage-memory-and-virtual-memory/8-08-segmentationhardware.jpg)
+![](/blogs/how-does-os-manage-memory-and-virtual-memory/8-08-segmentationhardware.webp)
 
-_Credits: [https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/images/Chapter8/8\_08\_SegmentationHardware.jpg](/blogs/how-does-os-manage-memory-and-virtual-memory/8-08-segmentationhardware.jpg)_
+_Credits: [https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/images/Chapter8/8\_08\_SegmentationHardware.jpg](/blogs/how-does-os-manage-memory-and-virtual-memory/8-08-segmentationhardware.webp)_
 
 **Segmentation Architecture** 
 
@@ -271,9 +271,9 @@ Since segments vary in length, memory allocation is a dynamic storage-allocation
     -   validation bit = 0 ⇒ illegal segment
     -   read/write/execute privileges
 
-![](/blogs/how-does-os-manage-memory-and-virtual-memory/image-0c2125d2.png)
+![](/blogs/how-does-os-manage-memory-and-virtual-memory/image-0c2125d2.webp)
 
-_Credits:[https://assets.leetcode.com/static\_assets/discuss/uploads/files/1496413947092-paging\_vs\_segmentation-resized.png](/blogs/how-does-os-manage-memory-and-virtual-memory/image-0c2125d2.png)_
+_Credits:[https://assets.leetcode.com/static\_assets/discuss/uploads/files/1496413947092-paging\_vs\_segmentation-resized.png](/blogs/how-does-os-manage-memory-and-virtual-memory/image-0c2125d2.webp)_
 
 ### _Virtual Memory_
 
@@ -283,9 +283,9 @@ This separation allows an extremely large virtual memory to be provided for prog
 
 User written error handling routines are used only when an error occurred in the data or computation. Certain options and features of a program may be used rarely.
 
-![](/blogs/how-does-os-manage-memory-and-virtual-memory/9-01-virtualmemorylarger.jpg)
+![](/blogs/how-does-os-manage-memory-and-virtual-memory/9-01-virtualmemorylarger.webp)
 
-_Credits:[https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/images/Chapter9/9\_01\_VirtualMemoryLarger.jpg](/blogs/how-does-os-manage-memory-and-virtual-memory/9-01-virtualmemorylarger.jpg)_
+_Credits:[https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/images/Chapter9/9\_01\_VirtualMemoryLarger.jpg](/blogs/how-does-os-manage-memory-and-virtual-memory/9-01-virtualmemorylarger.webp)_
 
 **Many tables are assigned a fixed amount of address space even though only a small amount of the table is actually used.** The ability to execute a program that is only partially in memory would counter many benefits.
 
@@ -380,9 +380,9 @@ Note now potentially 2 page transfers for page fault – increasing EAT
 2.  Least Recently Used
 3.  Optimal Algorithm: Replace page that will not be used for longest period of time.
 
-![](/blogs/how-does-os-manage-memory-and-virtual-memory/v5awk.png)
+![](/blogs/how-does-os-manage-memory-and-virtual-memory/v5awk.webp)
 
-_Credits: [https://i.stack.imgur.com/v5awk.png](/blogs/how-does-os-manage-memory-and-virtual-memory/v5awk.png)_
+_Credits: [https://i.stack.imgur.com/v5awk.png](/blogs/how-does-os-manage-memory-and-virtual-memory/v5awk.webp)_
 
 ##### Thrashing?
 

@@ -5,7 +5,7 @@ date: "2021-07-07T18:17:12.000Z"
 updated: "2021-07-07T19:03:56.000Z"
 categories: ["Distributed"]
 tags: ["synchronize distributed systems based on Transaction","synchronize distributed systems based on election algorithm","synchronize distributed systems based on mutual exclusion","synchronize distributed systems based on real time","synchronize distributed systems based on relative time"]
-image: "/blogs/how-to-synchronize-distributed-systems/synchronize-ds.png"
+image: "/blogs/how-to-synchronize-distributed-systems/synchronize-ds.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2021/07/07/how-to-synchronize-distributed-systems/"
 ---
@@ -32,9 +32,9 @@ When each machine has its own clock, an event that occurred after another event 
 2.  The machines answer
 3.  The time daemon tells everyone how to adjust their clock
 
-![](/blogs/how-to-synchronize-distributed-systems/90berkeley-algorithm.png)
+![](/blogs/how-to-synchronize-distributed-systems/90berkeley-algorithm.webp)
 
-_Credits: [https://www.abcassignmenthelp.com/webroot/uploadefiles/Samples/90Berkeley-Algorithm.png](/blogs/how-to-synchronize-distributed-systems/90berkeley-algorithm.png)_
+_Credits: [https://www.abcassignmenthelp.com/webroot/uploadefiles/Samples/90Berkeley-Algorithm.png](/blogs/how-to-synchronize-distributed-systems/90berkeley-algorithm.webp)_
 
 ### _2.Based on Relative Time:_
 
@@ -61,13 +61,13 @@ There is no requirement for “relative time” to have any relation to the “r
 
 If _a_ sends a message to _b_, then the message must include _T(a)._ Upon receiving _a_ and _T(a),_ the receiving process must set its clock to the greater of \[_T(a)+d, Current Clock_\]. That is, if the recipient’s clock is behind, it must be advanced to preserve the happen-before relationship. Usually _d=1_.
 
-![](/blogs/how-to-synchronize-distributed-systems/image-1.png)
+![](/blogs/how-to-synchronize-distributed-systems/image-1.webp)
 
 **_B.Totally-Ordered Multi casting?_**
 
 Updating a replicated database and leaving it in an inconsistent state: Update 1 adds 100 euro to an account, Update 2 calculates and adds 1% interest to the same account.  Due to network delays, the updates may not happen in the correct order.  Whoops!
 
-![](/blogs/how-to-synchronize-distributed-systems/image-2.png)
+![](/blogs/how-to-synchronize-distributed-systems/image-2.webp)
 
 _Credits: [https://imgur.com/qY4Tlm9](https://imgur.com/qY4Tlm9)_
 
@@ -103,9 +103,9 @@ It is often necessary to protect a _shared resource_ within a Distributed System
 2.  Process 2 then asks permission to access the same resource. The coordinator does not reply. 
 3.  When process 1 releases the resource, it tells the coordinator, which then replies to 2
 
-![](/blogs/how-to-synchronize-distributed-systems/o98aipw.png)
+![](/blogs/how-to-synchronize-distributed-systems/o98aipw.webp)
 
-_Credits: [https://i.imgur.com/O98AiPW.png](/blogs/how-to-synchronize-distributed-systems/o98aipw.png)_
+_Credits: [https://i.imgur.com/O98AiPW.png](/blogs/how-to-synchronize-distributed-systems/o98aipw.webp)_
 
 **_Advantages_**,
 
@@ -140,7 +140,7 @@ The algorithm works because in the case of a conflict, the lowest timestamp wins
     It “sucks”!
 -   The “Token-Ring” algorithm suffers from the fact that it can sometimes take a long time to reenter a critical region having just exited it.
 
-![](/blogs/how-to-synchronize-distributed-systems/image-3.png)
+![](/blogs/how-to-synchronize-distributed-systems/image-3.webp)
 
 **_For more information on Algorithms,_**
 
@@ -181,7 +181,7 @@ _Credits: [https://www.myassignmenthelp.net/images/example-of-bully-algorithm.pn
 3.  **Isolated**: if multiple transactions run at the same time, they must not interfere with each other. 
 4.  **Durable**: Once a transaction commits, any changes are permanent.
 
-![](/blogs/how-to-synchronize-distributed-systems/image-4.png)
+![](/blogs/how-to-synchronize-distributed-systems/image-4.webp)
 
 **For more information,**
 

@@ -4,10 +4,11 @@ Imported 106 posts from https://programmerprodigy.code.blog/ into `src/content/b
 
 ## Images that could not be downloaded
 
-269 images no longer load from their original address, or any alternative tried. Each is replaced in the post by "_[Image no longer available: …]_". Find a replacement or remove the note.
+270 images no longer load from their original address, or any alternative tried. Each is replaced in the post by "_[Image no longer available: …]_". Find a replacement or remove the note.
 
 | Post | Original image |
 | --- | --- |
+| [basics-of-statistics-and-data-analysis](../src/content/blog/basics-of-statistics-and-data-analysis.md) | <https://naysan.ca/wp-content/uploads/2020/06/box_plot_ref_needed.png> (downloaded, but the file was corrupt) |
 | [serverless-computing-in-kubernetes-a-developers-guide](../src/content/blog/serverless-computing-in-kubernetes-a-developers-guide.md) | <https://lh7-qw.googleusercontent.com/docsz/AD_4nXc0-2TQjnSJmbAgsEu02wTdfdTRW5fTeZnv_4-NuFlzgXGWDp4UKqAKixBZg7Uhm7YLAfEB1G1s7WmMdnJkvUHlKD8ftfJ-gblgf94xgYS9qUvenhGP4tniO55Yi9ceZtuwcUHB0w?key=tVRDSSLK7iNSO8fAuLIVPw> |
 | [serverless-computing-in-kubernetes-a-developers-guide](../src/content/blog/serverless-computing-in-kubernetes-a-developers-guide.md) | <https://lh7-qw.googleusercontent.com/docsz/AD_4nXflHtCm_soqyyXJeTCcFji1WKo5pBhp_9Fg3A_mDl2aAOj57hFAT1zbpPOAapRpxhDcGw2cBNrT1vTkUzeUIo_VhC75zxIvnolBW8uLljtVaJK1osWauhrzfRkgxJ-lTSoL9hx4Tw?key=tVRDSSLK7iNSO8fAuLIVPw> |
 | [serverless-computing-in-kubernetes-a-developers-guide](../src/content/blog/serverless-computing-in-kubernetes-a-developers-guide.md) | <https://lh7-qw.googleusercontent.com/docsz/AD_4nXcnB5ZTM7oMMUcU5qxrkL5sCD-kWp9biIjJjuOWApaLj1MlB7mu4YLf5NZkroxDogjR4G4x4AHo4wnG7qcoYCHfb3iS7-QfzzkvSDvk3cjUi9qPIK6k5EXN4-UwSsvcnIJnDq5bCQ?key=tVRDSSLK7iNSO8fAuLIVPw> |

@@ -5,7 +5,7 @@ date: "2026-11-19T11:19:21.000Z"
 updated: "2026-11-19T11:20:47.000Z"
 categories: ["OpenTelemetry"]
 tags: ["Continuous Profiling","Dash0","Distributed Tracing","Docker Compose","Jaeger","Observability","Open Source Observability","OpenSearch","OpenTelemetry","OpenTelemetry Collector","Perses","Prometheus","Pyroscope","eBPF Profiling"]
-image: "/blogs/building-a-coffee-shop-observability-lab-with-opentelemetry/image-eaa17dc2.png"
+image: "/blogs/building-a-coffee-shop-observability-lab-with-opentelemetry/image-eaa17dc2.webp"
 imageAlt: "The Daily Grind_ Observability Architectures"
 originalUrl: "https://programmerprodigy.code.blog/2026/11/19/building-a-coffee-shop-observability-lab-with-opentelemetry/"
 ---
@@ -14,7 +14,7 @@ Most demo applications stop at the happy path: click a button, get a response, a
 
 I wanted to explore this through a practical example, so I built The Daily Grind, a coffee shop app that doubles as an observability lab.
 
-![](/blogs/building-a-coffee-shop-observability-lab-with-opentelemetry/image-885f773d.png)
+![](/blogs/building-a-coffee-shop-observability-lab-with-opentelemetry/image-885f773d.webp)
 
 Customers can order coffee and use the **Where is my coffee?** feature to track their orders. Behind this simple interaction, three Python services communicate over HTTP and use PostgreSQL to manage application state.
 
@@ -48,7 +48,7 @@ When a customer places an order, the Order API:
 3.  Returns an HTTP 202 Accepted response with the order ID.
 4.  Schedules the order-processing workflow using API  BackgroundTasks.
 
-![Order creation and background processing across the Order API, PostgreSQL, Inventory, and Barista services.](/blogs/building-a-coffee-shop-observability-lab-with-opentelemetry/image-08a2cad7.png)
+![Order creation and background processing across the Order API, PostgreSQL, Inventory, and Barista services.](/blogs/building-a-coffee-shop-observability-lab-with-opentelemetry/image-08a2cad7.webp)
 
 _Order creation and background processing across the Order API, PostgreSQL, Inventory, and Barista services._
 
@@ -60,7 +60,7 @@ In my earlier article, [Beyond the Collector: How the Open-Source Observability 
 
 The app uses OpenTelemetry for traces, metrics, and logs. The services export telemetry through the OpenTelemetry Protocol (OTLP) to the OpenTelemetry Collector, which routes each signal to the appropriate backend. Profiling follows a separate path in this implementation. The Pyroscope Python SDK sends CPU and memory profiles directly to Pyroscope.
 
-![The Daily Grind architecture and telemetry paths.](/blogs/building-a-coffee-shop-observability-lab-with-opentelemetry/image-1ccec2bf.png)
+![The Daily Grind architecture and telemetry paths.](/blogs/building-a-coffee-shop-observability-lab-with-opentelemetry/image-1ccec2bf.webp)
 
 The local observability stack includes:
 
@@ -131,7 +131,7 @@ This helps answer the first debugging question: Where did the order spend its ti
 
 A trace shows the sequence and duration of operations in a request. It can identify a slow operation, but it does not necessarily explain which functions consumed CPU or allocated memory. Use profiles to investigate resource consumption over time.
 
-![Jaeger search results for order-processing traces.](/blogs/building-a-coffee-shop-observability-lab-with-opentelemetry/image-9ee45217.png)
+![Jaeger search results for order-processing traces.](/blogs/building-a-coffee-shop-observability-lab-with-opentelemetry/image-9ee45217.webp)
 
 ## Metrics: Understanding Behavior Over Time
 
@@ -144,7 +144,7 @@ Traces help us investigate individual requests. Metrics help us identify pattern
 
 It also records status changes and reservation duration. The Collector’s Prometheus exporter exposes the metrics at /metrics, which Prometheus periodically scrapes and stores as time series.
 
-![Prometheus graph from the local demo run.](/blogs/building-a-coffee-shop-observability-lab-with-opentelemetry/image-f1a418f6.png)
+![Prometheus graph from the local demo run.](/blogs/building-a-coffee-shop-observability-lab-with-opentelemetry/image-f1a418f6.webp)
 
 OpenTelemetry metric names and units can be translated into Prometheus naming conventions. For example, coffee.orders can become coffee\_orders\_total, while a duration histogram with the unit s can become a name such as coffee\_preparation\_duration\_seconds.
 
@@ -180,7 +180,7 @@ The OpenTelemetry logging bridge connects these records to the Logs SDK. With tr
 
 For example, an indexed log record might look like this:
 
-![Example log record indexed in OpenSearch.](/blogs/building-a-coffee-shop-observability-lab-with-opentelemetry/image-a959d76a.png)
+![Example log record indexed in OpenSearch.](/blogs/building-a-coffee-shop-observability-lab-with-opentelemetry/image-a959d76a.webp)
 
 A log entry by itself might say that an inventory reservation failed. A trace-correlated log gives us more context: which request caused the failure, which service handled it, and which operation was active.
 
@@ -209,7 +209,7 @@ Let’s bring the four telemetry signals together.
 
 A customer orders a cappuccino, but the Barista service takes longer than expected. The customer opens **Where is my coffee?** and sees that the order is still being prepared.
 
-![A four-step investigation: detect, locate, add context, and identify the code path.](/blogs/building-a-coffee-shop-observability-lab-with-opentelemetry/image-f5f4da6e.png)
+![A four-step investigation: detect, locate, add context, and identify the code path.](/blogs/building-a-coffee-shop-observability-lab-with-opentelemetry/image-f5f4da6e.webp)
 
 How do we find out what’s causing the delay?
 
@@ -236,7 +236,7 @@ For The Daily Grind, I use Perses to create an operational view with:
 
 Perses queries each backend through its datasource plugins. Prometheus continues to store metrics, Jaeger provides trace exploration, OpenSearch indexes application logs, and Pyroscope stores profiles. The datasource configuration and links between signals still need to be maintained.
 
-![The Daily Grind operational dashboard in Perses.](/blogs/building-a-coffee-shop-observability-lab-with-opentelemetry/image-7a8f9f49.png)
+![The Daily Grind operational dashboard in Perses.](/blogs/building-a-coffee-shop-observability-lab-with-opentelemetry/image-7a8f9f49.webp)
 
 Perses provides an operational dashboard with links to related telemetry where the datasource integrations support them. In this implementation, we use Jaeger’s native interface for detailed trace exploration.
 
@@ -268,7 +268,7 @@ The open-source implementation gave us control over the observability stack, but
 
 We don’t need to rewrite The Daily Grind or replace its OpenTelemetry instrumentation. The existing services continue to generate telemetry, while we configure the OpenTelemetry Collector to export supported signals to Dash0 through OTLP.
 
-![The Daily Grind sending supported OpenTelemetry signals to Dash0.](/blogs/building-a-coffee-shop-observability-lab-with-opentelemetry/image-92b59462.png)
+![The Daily Grind sending supported OpenTelemetry signals to Dash0.](/blogs/building-a-coffee-shop-observability-lab-with-opentelemetry/image-92b59462.webp)
 
 _The Daily Grind sending supported OpenTelemetry signals to Dash0._
 
@@ -280,7 +280,7 @@ For The Daily Grind, we should see the Order API, Inventory, and Barista service
 
 The Service Map builds on this information by showing relationships between services based on distributed traces. For example, if the Barista service starts reporting higher latency, we can use the map to understand its dependencies and open the related service telemetry.
 
-![Dash0 Service Map showing service dependencies.](/blogs/building-a-coffee-shop-observability-lab-with-opentelemetry/image-e6de47cf.png)
+![Dash0 Service Map showing service dependencies.](/blogs/building-a-coffee-shop-observability-lab-with-opentelemetry/image-e6de47cf.webp)
 
 Refer to the [Dash0 Service Catalog documentation](https://www.dash0.com/docs/dash0/monitoring/services/use-service-catalog) and [Service Map documentation](https://www.dash0.com/docs/dash0/monitoring/services/use-service-map).
 
@@ -290,7 +290,7 @@ Dash0 provides a unified environment for exploring logs, metrics, and traces. We
 
 It also supports dashboards based on the Perses open dashboard specification. This creates an interesting connection to our previous implementation: we used Perses as a self-hosted dashboard layer, while Dash0 provides an integrated dashboard experience using the same open specification.
 
-![Dash0 dashboard with multiple telemetry views.](/blogs/building-a-coffee-shop-observability-lab-with-opentelemetry/image-6720ae38.png)
+![Dash0 dashboard with multiple telemetry views.](/blogs/building-a-coffee-shop-observability-lab-with-opentelemetry/image-6720ae38.webp)
 
 _Dash0 dashboard with multiple telemetry views._
 
@@ -314,7 +314,7 @@ Dash0 accepts profiles through OTLP. To use its profiling capabilities, we need 
 
 Dash0’s continuous profiling capability reached general availability in November 2026, but the OpenTelemetry Profiles signal remains Alpha. We must verify compatibility between the profiler, Collector, and backend before choosing an implementation.
 
-![Refer to the Dash0 OTLP integration and profile ingestion documentation.](/blogs/building-a-coffee-shop-observability-lab-with-opentelemetry/image-60d66818.png)
+![Refer to the Dash0 OTLP integration and profile ingestion documentation.](/blogs/building-a-coffee-shop-observability-lab-with-opentelemetry/image-60d66818.webp)
 
 Refer to the [Dash0 OTLP integration](https://www.dash0.com/hub/integrations/int_otlp/overview) and [profile ingestion documentation](https://www.dash0.com/docs/dash0/telemetry/profiling/collect-and-send-profiles).
 

@@ -5,7 +5,7 @@ date: "2021-06-28T05:36:44.000Z"
 updated: "2021-06-28T05:36:45.000Z"
 categories: ["database"]
 tags: ["Architecture of HBase","Architecture of HDFS","Introduction to HDFS","Introduction to hadoop"]
-image: "/blogs/introduction-to-hadoophdfs-and-hbase/hadoop-sql.jpg"
+image: "/blogs/introduction-to-hadoophdfs-and-hbase/hadoop-sql.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2021/06/28/introduction-to-hadoophdfs-and-hbase/"
 ---
@@ -20,9 +20,9 @@ It is **mainly used for Streaming data access**. Applications which need streami
 
 A HDFS instance may consist of thousands of server machine, each storing part of the file system’s data. Since we have huge number of components and that each component has non trivial probability of failure means that there is always some component that is non functional. **Detection of faults and quick, automatic recovery from them is a core architectural goal of HDFS.**
 
-![](/blogs/introduction-to-hadoophdfs-and-hbase/image-c4dd2f7d.jpg)
+![](/blogs/introduction-to-hadoophdfs-and-hbase/image-c4dd2f7d.webp)
 
-_Credits: [https://www.simplilearn.com/ice9/free\_resources\_article\_thumb/hdfs-master-slave-architecture-data-blocks.jpg](/blogs/introduction-to-hadoophdfs-and-hbase/image-c4dd2f7d.jpg)_
+_Credits: [https://www.simplilearn.com/ice9/free\_resources\_article\_thumb/hdfs-master-slave-architecture-data-blocks.jpg](/blogs/introduction-to-hadoophdfs-and-hbase/image-c4dd2f7d.webp)_
 
 #### _**Architecture**_ of HDFS?
 
@@ -122,9 +122,9 @@ Column-oriented storage for database tables is an important factor in analytic q
 
 Column Data Stores is a database in which data is stored in cells grouped in columns of data rather than as rows of data. Columns are logically grouped into column families.
 
-![](/blogs/introduction-to-hadoophdfs-and-hbase/row-vs-column-stores-n.jpg)
+![](/blogs/introduction-to-hadoophdfs-and-hbase/row-vs-column-stores-n.webp)
 
-_Credits: [https://image1.slideserve.com/3103565/row-vs-column-stores-n.jpg](/blogs/introduction-to-hadoophdfs-and-hbase/row-vs-column-stores-n.jpg)_
+_Credits: [https://image1.slideserve.com/3103565/row-vs-column-stores-n.jpg](/blogs/introduction-to-hadoophdfs-and-hbase/row-vs-column-stores-n.webp)_
 
 **Like other NoSQL databases, column-oriented databases are designed to scale “out” using distributed clusters of low-cost hardware to increase throughput, making them ideal for data warehousing and Big Data processing.**
 
@@ -138,9 +138,9 @@ _Credits: [https://image1.slideserve.com/3103565/row-vs-column-stores-n.jpg](/bl
 5.  Each **row** can contain a different number of columns than the other rows. And the columns don’t have to match the columns in the other rows.
 6.  Each **column** is contained to its row. It doesn’t span all rows like in a relational database. Each column contains a name/value pair, along with a timestamp. Note that this example uses Unix/Epoch time for the timestamp.
 
-![](/blogs/introduction-to-hadoophdfs-and-hbase/slide-37-1024.jpg)
+![](/blogs/introduction-to-hadoophdfs-and-hbase/slide-37-1024.webp)
 
-_Credits: [https://image.slidesharecdn.com/wdcnz-2012-120802171742-phpapp01/95/slide-37-1024.jpg](/blogs/introduction-to-hadoophdfs-and-hbase/slide-37-1024.jpg)_
+_Credits: [https://image.slidesharecdn.com/wdcnz-2012-120802171742-phpapp01/95/slide-37-1024.jpg](/blogs/introduction-to-hadoophdfs-and-hbase/slide-37-1024.webp)_
 
 **Most column stores are traditionally loaded in batches that can optimize the column store process and the data is pretty much always compressed on disk to overcome the increased amount of data to be stored**. Hence we mostly use **Column data stores for data warehousing and data processing**.
 

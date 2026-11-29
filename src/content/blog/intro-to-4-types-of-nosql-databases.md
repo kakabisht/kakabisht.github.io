@@ -5,7 +5,7 @@ date: "2021-06-28T17:49:28.000Z"
 updated: "2021-06-29T03:21:09.000Z"
 categories: ["database"]
 tags: ["Columnar data store","Columnar database","Document data store","Document database","Graph data store","Graph database","Key value data store","Key value database","introduction to NoSQL databases"]
-image: "/blogs/intro-to-4-types-of-nosql-databases/cloud-db.jpg"
+image: "/blogs/intro-to-4-types-of-nosql-databases/cloud-db.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2021/06/28/intro-to-4-types-of-nosql-databases/"
 ---
@@ -29,7 +29,7 @@ While relational databases are highly-structured repositories of information, no
 
 Since it doesn’t use a predefined schema that is enforced by a database engine, a non-relational database can use structured, semi-structured, and unstructured data without difficulty.
 
-![](/blogs/intro-to-4-types-of-nosql-databases/schemaless.png)
+![](/blogs/intro-to-4-types-of-nosql-databases/schemaless.webp)
 
 _Credits: [https://www.flyingmachinestudios.com/assets/images/posts/datomic/schCredits](https://www.flyingmachinestudios.com/assets/images/posts/datomic/schCredits): [https://www.flyingmachinestudios.com/assets/images/posts/datomic/schemaless.pngemaless.png](https://www.flyingmachinestudios.com/assets/images/posts/datomic/schemaless.pngemaless.png)_
 
@@ -61,9 +61,9 @@ There are a variety of No SQL data base applications ranging from key value to g
 
 Saves data as a group of key value pairs, which are made up of two data items that are linked. The link between the items is a “key” which acts as an identifier for an item within the data and the “value”that is the data that has been identified.
 
-![](/blogs/intro-to-4-types-of-nosql-databases/cosmos-db-key-value-schema.png)
+![](/blogs/intro-to-4-types-of-nosql-databases/cosmos-db-key-value-schema.webp)
 
-_Credit: [https://www.michalbialecki.com/wp-content/uploads/2018/03/cosmos-db-key-value-schema.png](/blogs/intro-to-4-types-of-nosql-databases/cosmos-db-key-value-schema.png)_
+_Credit: [https://www.michalbialecki.com/wp-content/uploads/2018/03/cosmos-db-key-value-schema.png](/blogs/intro-to-4-types-of-nosql-databases/cosmos-db-key-value-schema.webp)_
 
 **Key value systems treat the data as a single opaque collection** which may have different fields for every record. Hence, they generally **use much less memory** while saving and storing the same amount of data, which in turn, increases the performance for certain workloads. In each key value pair,
 
@@ -103,9 +103,9 @@ While a relational database is optimized for storing rows of data, typically for
 
 Column-oriented storage for database tables is an important factor in analytic query performance because it drastically reduces the overall disk I/O requirements and reduces the amount of data you need to load from the disk.
 
-![](/blogs/intro-to-4-types-of-nosql-databases/row-vs-column-stores-n.jpg)
+![](/blogs/intro-to-4-types-of-nosql-databases/row-vs-column-stores-n.webp)
 
-_Credits: [https://image1.slideserve.com/3103565/row-vs-column-stores-n.jpg](/blogs/intro-to-4-types-of-nosql-databases/row-vs-column-stores-n.jpg)_
+_Credits: [https://image1.slideserve.com/3103565/row-vs-column-stores-n.jpg](/blogs/intro-to-4-types-of-nosql-databases/row-vs-column-stores-n.webp)_
 
 **Like other NoSQL databases, column-oriented databases are designed to scale “out” using distributed clusters of low-cost hardware to increase throughput, making them ideal for data warehousing and Big Data processing.**
 
@@ -119,9 +119,9 @@ _Credits: [https://image1.slideserve.com/3103565/row-vs-column-stores-n.jpg](/bl
 5.  Each **row** can contain a different number of columns than the other rows. And the columns don’t have to match the columns in the other rows.
 6.  Each **column** is contained to its row. It doesn’t span all rows like in a relational database. Each column contains a name/value pair, along with a timestamp. Note that this example uses Unix/Epoch time for the timestamp.
 
-![](/blogs/intro-to-4-types-of-nosql-databases/slide-37-1024.jpg)
+![](/blogs/intro-to-4-types-of-nosql-databases/slide-37-1024.webp)
 
-_Credits: [https://image.slidesharecdn.com/wdcnz-2012-120802171742-phpapp01/95/slide-37-1024.jpg](/blogs/intro-to-4-types-of-nosql-databases/slide-37-1024.jpg)_
+_Credits: [https://image.slidesharecdn.com/wdcnz-2012-120802171742-phpapp01/95/slide-37-1024.jpg](/blogs/intro-to-4-types-of-nosql-databases/slide-37-1024.webp)_
 
 **Most column stores are traditionally loaded in batches that can optimize the column store process and the data is pretty much always compressed on disk to overcome the increased amount of data to be stored**. Hence we mostly use **Column data stores for data warehousing and data processing**, which is evident in services such as Amazon Redshift.
 
@@ -149,9 +149,9 @@ Some notable examples of Columnar value data stores are AWS Redshift, Google Big
 
 They are flexible, semi structured, and hierarchical nature of documents and document databases allows them to evolve with applications’ needs. **A document database is, at its core, a key/value store with one major exception. Instead of just storing any blob in it, a document db requires that the data will be store in a format that the database can understand.**
 
-![](/blogs/intro-to-4-types-of-nosql-databases/relational-vs-documentdb-imgngssl17.png)
+![](/blogs/intro-to-4-types-of-nosql-databases/relational-vs-documentdb-imgngssl17.webp)
 
-_Credits: [https://webassets.mongodb.com/\_com\_assets/cms/Relational\_vs\_DocumentDB-imgngssl17.png](/blogs/intro-to-4-types-of-nosql-databases/relational-vs-documentdb-imgngssl17.png)_
+_Credits: [https://webassets.mongodb.com/\_com\_assets/cms/Relational\_vs\_DocumentDB-imgngssl17.png](/blogs/intro-to-4-types-of-nosql-databases/relational-vs-documentdb-imgngssl17.webp)_
 
 The metadata also allows the document format to be changed at any time without affecting the existing records. Fields can be added at any time, anywhere, with no need to change the physical storage.
 
@@ -161,9 +161,9 @@ The metadata also allows the document format to be changed at any time without a
 2.  A row is called a document
 3.  A column in called a field
 
-![](/blogs/intro-to-4-types-of-nosql-databases/rdbms-mongodb-mapping.jpg)
+![](/blogs/intro-to-4-types-of-nosql-databases/rdbms-mongodb-mapping.webp)
 
-_Credits: [https://beginnersbook.com/wp-content/uploads/2017/09/RDBMS\_MongoDB\_Mapping.jpg](/blogs/intro-to-4-types-of-nosql-databases/rdbms-mongodb-mapping.jpg)_
+_Credits: [https://beginnersbook.com/wp-content/uploads/2017/09/RDBMS\_MongoDB\_Mapping.jpg](/blogs/intro-to-4-types-of-nosql-databases/rdbms-mongodb-mapping.webp)_
 
 **The document model works well with use cases such as catalogs, user profiles, and content management systems where each document is unique and evolves over time.**
 
@@ -191,9 +191,9 @@ A graph database is a database designed to treat the relationships between data 
 
 Independent of the total size of your dataset, graph databases excel at managing highly-connected data and complex queries.
 
-![](/blogs/intro-to-4-types-of-nosql-databases/aa266-07mbrcvccphms-fd.png)
+![](/blogs/intro-to-4-types-of-nosql-databases/aa266-07mbrcvccphms-fd.webp)
 
-_Credits: [https://programmerprodigycode.wordpress.com/wp-content/uploads/2021/06/aa266-07mbrcvccphms\_fd\_.png](/blogs/intro-to-4-types-of-nosql-databases/aa266-07mbrcvccphms-fd.png)_
+_Credits: [https://programmerprodigycode.wordpress.com/wp-content/uploads/2021/06/aa266-07mbrcvccphms\_fd\_.png](/blogs/intro-to-4-types-of-nosql-databases/aa266-07mbrcvccphms-fd.webp)_
 
 #### _Data Modeling ?_
 
@@ -207,9 +207,9 @@ _Credits: [https://programmerprodigycode.wordpress.com/wp-content/uploads/2021/0
 
 **Due to the efficient way relationships are stored, two nodes can share any number or type of relationships without sacrificing performance.** Although they are stored in a specific direction, relationships can always be navigated efficiently in either direction.
 
-![](/blogs/intro-to-4-types-of-nosql-databases/neo4jpropertygraphmodel.png)
+![](/blogs/intro-to-4-types-of-nosql-databases/neo4jpropertygraphmodel.webp)
 
-_Credits: [https://s3.amazonaws.com/dev.assets.neo4j.com/course/graph-data-modeling/images/Neo4jPropertyGraphModel.png](/blogs/intro-to-4-types-of-nosql-databases/neo4jpropertygraphmodel.png)_
+_Credits: [https://s3.amazonaws.com/dev.assets.neo4j.com/course/graph-data-modeling/images/Neo4jPropertyGraphModel.png](/blogs/intro-to-4-types-of-nosql-databases/neo4jpropertygraphmodel.webp)_
 
 **Graph databases are most useful when handling data containing relationships that have important associated context. Some examples are,**
 

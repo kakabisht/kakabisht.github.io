@@ -5,7 +5,7 @@ date: "2021-01-20T15:11:51.000Z"
 updated: "2021-01-20T15:13:34.000Z"
 categories: ["Algorithms","data structures"]
 tags: ["Chaining","Chaining using linked list","Chaining with replacement","Chaining without replacement","Collision Resolution Strategies","Extendible Hashing","Linear Open Addressing","Open Addressing","Quadratic Probing","Rehashing","hash functions","hashing"]
-image: "/blogs/intro-into-hashing/hash.jpg"
+image: "/blogs/intro-into-hashing/hash.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2021/01/20/intro-into-hashing/"
 ---
@@ -43,7 +43,7 @@ For an example, Let us consider a hash table with b= 26 buckets (from 1 to 26) e
 
 Hash function f(X) = Number corresponding to the first letter of identifier i.e. if X = ‘A’, then f(X) = 1.
 
-![](/blogs/intro-into-hashing/image-1.png)
+![](/blogs/intro-into-hashing/image-1.webp)
 
 If the identifiers are GA, D, A, G, L, A2, A1, A3, A4, E . Their hash addresses will be  7,4,1,7,12,1,1,1,1,5 respectively.  GA and G are :
 
@@ -96,7 +96,7 @@ For example, the hash function could form groups of three from the key 123203241
 
 Group the digits in the search key as in shift folding but the middle numbers are folded on the boundary between the first group and the middle group and they are thus reversed. 
 
-![](/blogs/intro-into-hashing/image-3.png)
+![](/blogs/intro-into-hashing/image-3.webp)
 
 ### COLLISION RESOLUTION STRATEGIES
 
@@ -135,7 +135,7 @@ In Quadratic Probing a quadratic function of _i_ is used as the increment. when 
 
 The hash function is quadratic: this method checks the buckets number computed using a quadratic equation.  This ensures that the identifiers are fairly spread out in the table. 
 
-![](/blogs/intro-into-hashing/cc018-iu.jpg)
+![](/blogs/intro-into-hashing/cc018-iu.webp)
 
 **Advantages :**
 
@@ -155,7 +155,7 @@ A series of hash functions f1, f2, …..fn are used.  To place an identifier X, 
 
 To search for identifier X, they are used in the same order to search the identifier. If all the hash functions have been used and the identifier is not found, it means that the identifier is not there in the table.  
 
-![](/blogs/intro-into-hashing/image-99e5f1e6.jpg)
+![](/blogs/intro-into-hashing/image-99e5f1e6.webp)
 
 **Advantages**
 
@@ -176,7 +176,7 @@ The hash address of an identifier X is computed.
 1.  If this position is vacant, it is placed there.
 2.  It its position is occupied by another identifier Y, the identifier X is put in the next vacant position and a chain is formed to the new position i.e. from Y to X.
 
-![](/blogs/intro-into-hashing/image-5.png)
+![](/blogs/intro-into-hashing/image-5.webp)
 
 _Example_:    Identifier is **11, 32, 41, 54, 33.**
 
@@ -202,7 +202,7 @@ This is an improvement over the above method. As we saw above, even non synonyms
 
 It will not make a difference to Y since Y was anyway not in its own bucket. But by placing X in its own bucket, we are improving the efficiency. 
 
-![](/blogs/intro-into-hashing/image-6.png)
+![](/blogs/intro-into-hashing/image-6.webp)
 
 Let us consider the same example as earlier.  Here, 11, 32, 41 and 54 get placed in the same way as before. 
 

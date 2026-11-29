@@ -5,7 +5,7 @@ date: "2024-07-24T17:55:43.000Z"
 updated: "2024-07-24T18:01:42.000Z"
 categories: ["Open source","Tech trends"]
 tags: ["APIs","AsyncAPI","Designing APIs","Docs as code","JSON Schema","OpenAPI","OpenAPI Specification (OAS)","Swagger","api","technology"]
-image: "/blogs/build-docs-as-code-apis/cfb23-1d4zq8n2up6730eyvkt8-ug.png"
+image: "/blogs/build-docs-as-code-apis/cfb23-1d4zq8n2up6730eyvkt8-ug.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2024/07/24/build-docs-as-code-apis/"
 ---
@@ -22,7 +22,7 @@ A docs-first approach means writing the documentation before developing the API.
 -   Allowing stakeholders to review and provide feedback before development starts.
 -   Identifying potential challenges and refining the API design.
 
-![](/blogs/build-docs-as-code-apis/1-d4zq8n2up6730eyvkt8-ug.png)
+![](/blogs/build-docs-as-code-apis/1-d4zq8n2up6730eyvkt8-ug.webp)
 
 _Image credits: [http://programmerprodigycode.wordpress.com/wp-content/uploads/2024/07/cfb23-1d4zq8n2up6730eyvkt8\_ug.png](http://programmerprodigycode.wordpress.com/wp-content/uploads/2024/07/cfb23-1d4zq8n2up6730eyvkt8_ug.png)_
 
@@ -40,9 +40,9 @@ Designing an API requires planning to ensure it is functional and user-friendly.
 
 For example, consider you are designing a Coffee Catalog API.
 
-![](/blogs/build-docs-as-code-apis/c27b1-0jlvy5addtiboq8hu.png)
+![](/blogs/build-docs-as-code-apis/c27b1-0jlvy5addtiboq8hu.webp)
 
-_Image credits: [https://programmerprodigycode.wordpress.com/wp-content/uploads/2024/07/c27b1-0jlvy5addtiboq8hu.png](/blogs/build-docs-as-code-apis/c27b1-0jlvy5addtiboq8hu.png)_
+_Image credits: [https://programmerprodigycode.wordpress.com/wp-content/uploads/2024/07/c27b1-0jlvy5addtiboq8hu.png](/blogs/build-docs-as-code-apis/c27b1-0jlvy5addtiboq8hu.webp)_
 
 1.  Identify Users who would interact with the API to manage products.
 2.  Expose functionality via RESTful endpoints.
@@ -255,7 +255,7 @@ To learn more about OpenAPI Specification (OAS), refer the following:
 
 To generate automatic skeleton code for the server and client, and create documentation. You need a framework to describe the structure of your API. Swagger simplifies the API development process by following a consistent format.
 
-![](/blogs/build-docs-as-code-apis/coffee-catalog.png)
+![](/blogs/build-docs-as-code-apis/coffee-catalog.webp)
 
 Swagger specification includes information such as:
 
@@ -284,7 +284,7 @@ You can add security to your APIs by selecting a security template for various O
 5.  Generate and review documentation.
 6.  Deploy and maintain the API.
 
-![](/blogs/build-docs-as-code-apis/flow-apis-1.png)
+![](/blogs/build-docs-as-code-apis/flow-apis-1.webp)
 
 SwaggerHub allows you to version your APIS. This helps you manage different iterations of your API effectively. Ensure each version of your API has up-to-date documentation. SwaggerHub allows you to manage and view documentation for each version separately.
 

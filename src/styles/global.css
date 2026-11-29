@@ -390,6 +390,7 @@ h3 {
 
 .hero-image {
   width: 190px;
+  height: auto;
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: 50%;
@@ -853,6 +854,12 @@ h3 {
   margin-bottom: 20px;
   border-radius: 12px;
   border: 1px solid var(--line);
+}
+
+.talk-image img {
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
 }
 
 /* Writing */

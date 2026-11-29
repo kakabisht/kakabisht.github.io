@@ -12,7 +12,7 @@ NUMBERS:
 
 -   the answer for 0.1+0.2-0.3 should be zero , but the answer is5.551115123125783e-17
 
-![](/blogs/python-object-and-data-structure-of-basics/image.png)
+![](/blogs/python-object-and-data-structure-of-basics/image.webp)
 
 The reason behind this is **Relative Error ,Ulps and Rounding** according to “_What Every Computer Scientist Should Know About Floating-Point Arithmetic_“, by David Goldberg, published in the March, 1991.
 
@@ -32,7 +32,7 @@ python uses dynamic typing whereas C++ is static typing. Pros and Cons of dynami
 
 -   May cause confusion between unexpected data types
 
-![](/blogs/python-object-and-data-structure-of-basics/image-1.png)
+![](/blogs/python-object-and-data-structure-of-basics/image-1.webp)
 
 type() -returns the data type of variable
 

@@ -4,7 +4,7 @@ description: "Hi, this blog contains the basic concepts of JavaScript most commo
 date: "2020-08-16T05:45:43.000Z"
 categories: ["General","Java script"]
 tags: ["Filter","JavaScript","React fragment","arrow function","back quotes","back ticks","const","js","map"]
-image: "/blogs/key-words-used-in-react-js/react-2.jpg"
+image: "/blogs/key-words-used-in-react-js/react-2.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2020/08/16/key-words-used-in-react-js/"
 ---
@@ -83,4 +83,4 @@ So a back quote means whatever is enclosed inside here, so if I put a JavaScript
 
 1.  [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template\_literals](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals)
 
-![This image has an empty alt attribute; its file name is e84cb-iu.jpg](/blogs/key-words-used-in-react-js/e84cb-iu.jpg)
+![This image has an empty alt attribute; its file name is e84cb-iu.jpg](/blogs/key-words-used-in-react-js/e84cb-iu.webp)

@@ -5,7 +5,7 @@ date: "2020-04-22T08:40:32.000Z"
 updated: "2020-05-26T12:40:32.000Z"
 categories: ["c++","data structures"]
 tags: ["Linked list","Queue","Stack","array","data structures"]
-image: "/blogs/stacks-and-queues-using-linked-list/stack-queue.jpg"
+image: "/blogs/stacks-and-queues-using-linked-list/stack-queue.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2020/04/22/stacks-and-queues-using-linked-list/"
 ---
@@ -16,7 +16,7 @@ Concept of Stack and Queue
 
 Now stack works on the concept of LIFO , which means last element in will be the first element out . For only understanding purpose we take stack to be horizontal ,
 
-![](/blogs/stacks-and-queues-using-linked-list/image-02ef8744.jpg)
+![](/blogs/stacks-and-queues-using-linked-list/image-02ef8744.webp)
 
 For our conceptual understanding consider a stack of plates example , you have to put plate one after another and can only take the top most plate out .
 
@@ -78,7 +78,7 @@ Now the problem with Stack array was that , it was not scalable , our problems o
 
 our class’s will look like this,
 
-![](/blogs/stacks-and-queues-using-linked-list/image-3.png)
+![](/blogs/stacks-and-queues-using-linked-list/image-3.webp)
 
 Our code snippet will be ,
 
@@ -125,11 +125,11 @@ void Stack::Display(Stack s1)
 
 Now Queue works on the concept of first element pushed will be last element to be first out , for conceptual reasons we use queue to be Vertical,
 
-![](/blogs/stacks-and-queues-using-linked-list/image-cfd57920.png)
+![](/blogs/stacks-and-queues-using-linked-list/image-cfd57920.webp)
 
 For our conceptual understanding , we use an example of a line at a store , the first person who arrived gets served first ,
 
-![](/blogs/stacks-and-queues-using-linked-list/image-8f92471e.jpg)
+![](/blogs/stacks-and-queues-using-linked-list/image-8f92471e.webp)
 
 Now there are a few functions you should know about queue , there are a few functions :
 
@@ -188,7 +188,7 @@ Now the problem with queue array was that , it was not scalable , our problems o
 
 ![](/blogs/stacks-and-queues-using-linked-list/image-8fb93453.png)
 
-![](/blogs/stacks-and-queues-using-linked-list/image-4.png)
+![](/blogs/stacks-and-queues-using-linked-list/image-4.webp)
 
 our code snippet is ,
 
@@ -238,4 +238,4 @@ GitHub link for code -> [https://github.com/kakabisht/Data-structures/tree/maste
 
 For any other questions or suggestions, you can leave a comment or connect with me on LinkedIn .
 
-![](/blogs/stacks-and-queues-using-linked-list/image-0e1495ad.gif)
+![](/blogs/stacks-and-queues-using-linked-list/image-0e1495ad.webp)

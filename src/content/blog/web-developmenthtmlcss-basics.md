@@ -5,7 +5,7 @@ date: "2020-06-18T07:50:30.000Z"
 updated: "2020-06-24T09:13:18.000Z"
 categories: ["Django","General","python"]
 tags: ["Bootstrap","CSS","Full stack","HTML","Web Development","back end","basics","basics of UI","front end","frontend framework","styling"]
-image: "/blogs/web-developmenthtmlcss-basics/image-910411c7.jpg"
+image: "/blogs/web-developmenthtmlcss-basics/image-910411c7.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2020/06/18/web-developmenthtmlcss-basics/"
 ---
@@ -21,7 +21,7 @@ originalUrl: "https://programmerprodigy.code.blog/2020/06/18/web-developmenthtml
 7.  Sever sends pack the data in various packets,
 8.  Packets assemble together in particular order when they reach you.
 
-![](/blogs/web-developmenthtmlcss-basics/3cc64-iu.jpg)
+![](/blogs/web-developmenthtmlcss-basics/3cc64-iu.webp)
 
 ## Q.What is Full Stack ?
 
@@ -39,7 +39,7 @@ Full Stack Means a collection of,
 2.  The Framework,
 3.  The data base.
 
-![](/blogs/web-developmenthtmlcss-basics/image-bf14666e.jpg)
+![](/blogs/web-developmenthtmlcss-basics/image-bf14666e.webp)
 
 ## Front-End
 
@@ -121,7 +121,7 @@ Further continues</p>
 <a  href="newpage.html">Click me</a>
 ```
 
-![](/blogs/web-developmenthtmlcss-basics/ovkkecwsapq398bdbqhw.png)
+![](/blogs/web-developmenthtmlcss-basics/ovkkecwsapq398bdbqhw.webp)
 
 #### 2.Intermediate of HTML Tags :
 
@@ -218,7 +218,7 @@ Labels : for multiple text box, you can label each block to display in the same 
 
 Now if you apply HTML, you can get a form.
 
-![](/blogs/web-developmenthtmlcss-basics/image-6.png)
+![](/blogs/web-developmenthtmlcss-basics/image-6.webp)
 
 ### 3.Cascading Style Sheets(CSS) :
 
@@ -393,11 +393,11 @@ p{
 }
 ```
 
-![](/blogs/web-developmenthtmlcss-basics/image-a047b8b2.jpg)
+![](/blogs/web-developmenthtmlcss-basics/image-a047b8b2.webp)
 
 **_Now when you integrate all this knowledge of HTML + CSS , you get a complete UI basic web page_**.
 
-![](/blogs/web-developmenthtmlcss-basics/image-7.png)
+![](/blogs/web-developmenthtmlcss-basics/image-7.webp)
 
 ### Next page will contain information on Bootstrap.
 
@@ -420,7 +420,7 @@ A basic conceptional structure, it differs from libraries due to certain key poi
 
 Now there are a lot of differences between bootstrap 3 and bootstrap 4, for further information, [https://blog.templatetoaster.com/bootstrap-3-vs-bootstrap-4-migrate-differences/](https://blog.templatetoaster.com/bootstrap-3-vs-bootstrap-4-migrate-differences/)
 
-![](/blogs/web-developmenthtmlcss-basics/image-5bfa7698.jpg)
+![](/blogs/web-developmenthtmlcss-basics/image-5bfa7698.webp)
 
 To use bootstrap, you have to go to, [https://getbootstrap.com/docs/3.3/getting-started/](https://getbootstrap.com/docs/3.3/getting-started/).
 
@@ -431,7 +431,7 @@ There are multiple ways to use Bootstrap
 
 Bootstrap has a lot of templates to use, for more templates go to example in [https://getbootstrap.com/docs/3.3/getting-started/#template](https://getbootstrap.com/docs/3.3/getting-started/#template)
 
-![](/blogs/web-developmenthtmlcss-basics/image-9.png)
+![](/blogs/web-developmenthtmlcss-basics/image-9.webp)
 
 For more details on particular component of the template, [https://getbootstrap.com/docs/3.3/components/](https://getbootstrap.com/docs/3.3/components/)
 
@@ -479,13 +479,13 @@ This will not be that effective until and unless we know, java script.
 </div>
 ```
 
-![](/blogs/web-developmenthtmlcss-basics/image-10.png)
+![](/blogs/web-developmenthtmlcss-basics/image-10.webp)
 
 ### Forms : Individual form controls automatically receive some global styling.
 
 Search Forms in [https://getbootstrap.com/docs/3.3/css/#forms](https://getbootstrap.com/docs/3.3/css/#forms).
 
-![](/blogs/web-developmenthtmlcss-basics/image-11.png)
+![](/blogs/web-developmenthtmlcss-basics/image-11.webp)
 
 1.  **class form-group : puts spacing between components/blocks of Forms.**
 2.  **class form-control: It’s rounding the corner and moving it to next line.**
@@ -494,7 +494,7 @@ Search Forms in [https://getbootstrap.com/docs/3.3/css/#forms](https://getbootst
 
 **_You can use Drop down or input or text or File or Radio button are in Bootstrap._**
 
-![](/blogs/web-developmenthtmlcss-basics/image-12.png)
+![](/blogs/web-developmenthtmlcss-basics/image-12.webp)
 
 ### Navigation bar or Navbar :
 
@@ -522,7 +522,7 @@ Search Navbar on [https://getbootstrap.com/docs/3.3/components/#navbar](https://
 
 For Hamburger collapse drop down button to work we need to use j query and java script.
 
-![](/blogs/web-developmenthtmlcss-basics/image-7d4977fa.png)
+![](/blogs/web-developmenthtmlcss-basics/image-7d4977fa.webp)
 
 4.Grid view :
 
@@ -553,15 +553,15 @@ If we have to change the size of the browser then, we can have two parameters fo
 
 You have various options to modify the grid view, learn more on [https://getbootstrap.com/docs/3.4/examples/grid/](https://getbootstrap.com/docs/3.4/examples/grid/)
 
-![](/blogs/web-developmenthtmlcss-basics/image-13.png)
+![](/blogs/web-developmenthtmlcss-basics/image-13.webp)
 
 Now after all this knowledge you could create a Coffee project, which should look like this
 
-![](/blogs/web-developmenthtmlcss-basics/image-14.png)
+![](/blogs/web-developmenthtmlcss-basics/image-14.webp)
 
 Then using grid layout in Bootstrap, the result should be.
 
-![](/blogs/web-developmenthtmlcss-basics/image-15.png)
+![](/blogs/web-developmenthtmlcss-basics/image-15.webp)
 
 Useful links to further learn from,
 

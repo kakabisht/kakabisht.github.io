@@ -5,7 +5,7 @@ date: "2026-11-01T06:45:19.000Z"
 updated: "2026-11-20T05:59:39.000Z"
 categories: ["OpenTelemetry"]
 tags: ["Jaeger","Kubernetes","Observability","Open source","OpenSearch","OpenTelemetry","Perses","Platform Engineering","Prometheus"]
-image: "/blogs/beyond-the-collector-how-the-open-source-observability-stack-fits-together/image-9887fd61-2.png"
+image: "/blogs/beyond-the-collector-how-the-open-source-observability-stack-fits-together/image-9887fd61-2.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2026/11/01/beyond-the-collector-how-the-open-source-observability-stack-fits-together/"
 ---
@@ -99,7 +99,7 @@ An observability stack isn’t one application. Installing these components does
 
 The following diagram illustrates one possible architecture. It distinguishes the Prometheus scrape process from the trace and log ingestion paths.
 
-![A diagram displaying how Open-Source Observability Stack Fits Together](/blogs/beyond-the-collector-how-the-open-source-observability-stack-fits-together/image-9887fd61.png)
+![A diagram displaying how Open-Source Observability Stack Fits Together](/blogs/beyond-the-collector-how-the-open-source-observability-stack-fits-together/image-9887fd61.webp)
 
 This architecture has three important parts.
 
@@ -114,7 +114,7 @@ OpenTelemetry provides a foundation for telemetry transport. It doesn’t automa
 
 Consider a production service whose response latency suddenly increases. An engineer might follow this workflow:
 
-![A diagram displaying what happens when an incident works with open telemetry](/blogs/beyond-the-collector-how-the-open-source-observability-stack-fits-together/image-01a3207b.png)
+![A diagram displaying what happens when an incident works with open telemetry](/blogs/beyond-the-collector-how-the-open-source-observability-stack-fits-together/image-01a3207b.webp)
 
 Metrics help you detect and scope the problem. Traces help you locate the delay, and logs provide events that may explain it. After applying a fix, check the relevant telemetry to verify that the system has recovered.
 

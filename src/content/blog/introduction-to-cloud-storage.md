@@ -5,7 +5,7 @@ date: "2021-02-24T10:48:18.000Z"
 updated: "2021-02-24T10:48:23.000Z"
 categories: ["AWS"]
 tags: ["AWS Cloud Storage for Disaster Recovery","AWS EBS","AWS EFS","AWS Elastic Block Store","AWS Elastic File Storage","AWS S3","Block Storage","Different types of AWS S3 classes","File Storage","Intoduction to AWS cloud Storage services","Object Storage","S3 Glacier","S3 Glacier Deep Archive","S3 as a data backup Solution","Types of AWS cloud Storages"]
-image: "/blogs/introduction-to-cloud-storage/aws-cloud-storage.jpg"
+image: "/blogs/introduction-to-cloud-storage/aws-cloud-storage.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2021/02/24/introduction-to-cloud-storage/"
 ---
@@ -100,9 +100,9 @@ _Credits: [https://image.slidesharecdn.com/commonworkloadsontheawscloud-15032700
 3.  Once you have created your bucket you can then begin to upload your data within it. Any object uploaded to your buckets are given a unique object key to identify it.
 4.  Can if required create folders within the bucket to aid with categorization of your objects for easier data management
 
-![](/blogs/introduction-to-cloud-storage/image-2de88f13.png)
+![](/blogs/introduction-to-cloud-storage/image-2de88f13.webp)
 
-_Credits: [https://d1.awsstatic.com/re19/Westeros/Diagram\_S3\_Access\_Points.fa88c474dc1073aede962aaf3a6af2d6b02be933.png](/blogs/introduction-to-cloud-storage/image-2de88f13.png)_
+_Credits: [https://d1.awsstatic.com/re19/Westeros/Diagram\_S3\_Access\_Points.fa88c474dc1073aede962aaf3a6af2d6b02be933.png](/blogs/introduction-to-cloud-storage/image-2de88f13.webp)_
 
 **_Different types of AWS Storage classes_**,
 
@@ -181,9 +181,9 @@ _Credits: [https://blocksandfiles.com/wp-content/uploads/2020/11/AWS-archive-tie
 4.  It provides low latency and can support thousands of concurrent connections.
 5.  The through put and IOPS scale dynamically as required.
 
-![](/blogs/introduction-to-cloud-storage/image-24151ca4.png)
+![](/blogs/introduction-to-cloud-storage/image-24151ca4.webp)
 
-_Credits: [https://d1.awsstatic.com/r2018/b/EFS/product-page-diagram-Amazon-EFS-Launch\_How-It-Works.cf947858f0ef3557b9fc14077bdf3f65b3f9ff43.png](/blogs/introduction-to-cloud-storage/image-24151ca4.png)_
+_Credits: [https://d1.awsstatic.com/r2018/b/EFS/product-page-diagram-Amazon-EFS-Launch\_How-It-Works.cf947858f0ef3557b9fc14077bdf3f65b3f9ff43.png](/blogs/introduction-to-cloud-storage/image-24151ca4.webp)_
 
 **Q.How do we use EFS?**
 
@@ -217,9 +217,9 @@ The method on which you choose to move your data from on-premise into the cloud 
 1.  **AWS Snowball service,** whereby AWS will send you an appliance, either 50 Terrabytes or 80 Terrabytes in size, to your data center, where you can then copy your data to it before it is shipped back to AWS for uploading onto S3.
 2.  **AWS Snowmobile,** this is an Exabyte-scale data transfer service, where you can transfer up to 100 Petabytes per Snowmobile, which is a 45-foot long shipping container pulled by a semi-trailer truck.
 
-![](/blogs/introduction-to-cloud-storage/maxresdefault.jpg)
+![](/blogs/introduction-to-cloud-storage/maxresdefault.webp)
 
-_Credits: [https://i.ytimg.com/vi/qSoZ56x-Ta0/maxresdefault.jpg](/blogs/introduction-to-cloud-storage/maxresdefault.jpg)_
+_Credits: [https://i.ytimg.com/vi/qSoZ56x-Ta0/maxresdefault.jpg](/blogs/introduction-to-cloud-storage/maxresdefault.webp)_
 
 **_Q2.How quickly do you need your data back?_**
 
@@ -260,9 +260,9 @@ This makes S3 an ideal storage solution for static content, which makes Amazon S
 
 Storage Gateway offers different configurations and options allowing you to use the service to fit your needs. It offers file, volume and tape gateway configurations which you can use to help with your DR and data backup solutions.
 
-![](/blogs/introduction-to-cloud-storage/image-8b841adb.png)
+![](/blogs/introduction-to-cloud-storage/image-8b841adb.webp)
 
-_Credits: [https://d1.awsstatic.com/Image\_Thumbs/webinar-slides-thumb/April%202017%20AWS%20SGW%20Deep%20Dive%20thumb.0ede2ac94927e2efefa5665daf0583f8c8358b0a.png](/blogs/introduction-to-cloud-storage/image-8b841adb.png)_
+_Credits: [https://d1.awsstatic.com/Image\_Thumbs/webinar-slides-thumb/April%202017%20AWS%20SGW%20Deep%20Dive%20thumb.0ede2ac94927e2efefa5665daf0583f8c8358b0a.png](/blogs/introduction-to-cloud-storage/image-8b841adb.webp)_
 
 **For more information on _Disaster Recovery_,**
 

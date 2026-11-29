@@ -5,7 +5,7 @@ date: "2026-10-30T09:46:43.000Z"
 updated: "2026-11-20T05:59:08.000Z"
 categories: ["OpenTelemetry"]
 tags: ["Dash0","Distributed Tracing","Kubernetes","Observability","OpenTelemetry","OpenTelemetry Collector","Platform Engineering","cloud native","telemetry pipeline"]
-image: "/blogs/your-telemetry-doesnt-go-straight-to-the-backend/image-6027a76a.png"
+image: "/blogs/your-telemetry-doesnt-go-straight-to-the-backend/image-6027a76a.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2026/10/30/your-telemetry-doesnt-go-straight-to-the-backend/"
 ---
@@ -28,7 +28,7 @@ In our coffee shop. When a customer places an order, the application checks ingr
 
 You can export that telemetry directly to an observability backend or route it through a Collector.
 
-![Coffee shop with OTel Collector example](/blogs/your-telemetry-doesnt-go-straight-to-the-backend/image-34460097.png)
+![Coffee shop with OTel Collector example](/blogs/your-telemetry-doesnt-go-straight-to-the-backend/image-34460097.webp)
 
 However, imagine that your coffee shop expands to multiple locations. You now have several services running in different environments, and you want consistent metadata, filtering rules, and export configurations across all of them. Managing these responsibilities independently in every application can become difficult.
 
@@ -44,7 +44,7 @@ A Collector is particularly useful when you need to:
 
 The Collector organizes telemetry processing into pipelines. A typical pipeline uses three primary component types: receivers, processors, and exporters.
 
-![How does OTel Collector collect telemetry for coffee shop example](/blogs/your-telemetry-doesnt-go-straight-to-the-backend/image-25fb152e.png)
+![How does OTel Collector collect telemetry for coffee shop example](/blogs/your-telemetry-doesnt-go-straight-to-the-backend/image-25fb152e.webp)
 
 Each component has a specific responsibility.
 
@@ -98,7 +98,7 @@ In the gateway pattern, applications or local Collectors send telemetry to a sha
 
 Imagine that the coffee shop operates several branches, each with its own services and infrastructure. A shared gateway provides a central place to manage processing rules, credentials, and export traffic.
 
-![Gateway pattern for coffee shop OTel Collector](/blogs/your-telemetry-doesnt-go-straight-to-the-backend/image-58f6278c.png)
+![Gateway pattern for coffee shop OTel Collector](/blogs/your-telemetry-doesnt-go-straight-to-the-backend/image-58f6278c.webp)
 
 You can combine the two patterns. Agents collect telemetry near workloads, while gateway Collectors handle shared processing and export policies. Neither pattern is always better. The decision depends on your deployment architecture, scale, security boundaries, processing requirements, and operational capacity.
 
@@ -152,7 +152,7 @@ However, retries don’t guarantee delivery. If the backend remains unavailable 
 
 When supported and configured, persistent storage can preserve queued telemetry across restarts. However, it doesn’t prevent every type of data loss.
 
-![What happens when the backend becomes unavailable in Coffee shop OTel example](/blogs/your-telemetry-doesnt-go-straight-to-the-backend/image-51463b50.png)
+![What happens when the backend becomes unavailable in Coffee shop OTel example](/blogs/your-telemetry-doesnt-go-straight-to-the-backend/image-51463b50.webp)
 
 Before deploying a Collector in production, consider how much telemetry you need to buffer, how long to retry failed exports, and whether persistent storage is necessary. Monitor queue capacity and export failures so you can detect problems before they affect telemetry delivery.
 
@@ -162,7 +162,7 @@ Imagine that the coffee shop’s ordering service continues sending telemetry, b
 
 The Collector exposes internal telemetry, including metrics for accepted and refused data, exporter failures, queue sizes, and resource usage. For example, a growing exporter queue might indicate that the backend can’t process incoming data quickly enough. An increase in export failures might indicate connectivity or configuration problems.
 
-![Monitor the Collector itself in coffee shop OTel Collector example](/blogs/your-telemetry-doesnt-go-straight-to-the-backend/image.png)
+![Monitor the Collector itself in coffee shop OTel Collector example](/blogs/your-telemetry-doesnt-go-straight-to-the-backend/image.webp)
 
 Monitor these metrics to identify issues with the Collector and investigate problems in the telemetry pipeline. Monitor both the applications that generate telemetry and the infrastructure that collects and exports it.
 
@@ -174,7 +174,7 @@ You can use the Collector to enrich data, batch exports, filter records, manage 
 
 However, introducing a Collector also means operating another component. You must configure its pipelines, secure its endpoints, allocate sufficient resources, handle failures, and monitor its health.
 
-![Treat telemetry as a pipeline example](/blogs/your-telemetry-doesnt-go-straight-to-the-backend/image-1.png)
+![Treat telemetry as a pipeline example](/blogs/your-telemetry-doesnt-go-straight-to-the-backend/image-1.webp)
 
 You don’t always need a Collector. Introduce one when you need greater control over your telemetry pipeline. The goal is to make telemetry collection and delivery consistent, manageable, and adaptable as your systems grow.
 

@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type BlogEntry = CollectionEntry<'blog'>;
@@ -12,12 +14,20 @@ export interface BlogPost {
   modified: string | null;
   excerpt: string;
   imageUrl: string | null;
+  /** A 320x180 copy of the cover image for listings, when scripts/optimize-images.ts made one. */
+  thumbUrl: string | null;
   imageAlt: string;
   categories: string[];
   tags: string[];
 }
 
 export const postUrl = (slug: string) => `/blogs/${slug}/`;
+
+function thumbnail(image: string | undefined): string | null {
+  if (!image?.startsWith('/')) return null;
+  const thumb = image.replace(/\.[a-z0-9]+$/i, '-thumb.webp');
+  return existsSync(join(process.cwd(), 'public', thumb)) ? thumb : null;
+}
 
 export function toPost(entry: BlogEntry): BlogPost {
   const d = entry.data;
@@ -30,6 +40,7 @@ export function toPost(entry: BlogEntry): BlogPost {
     modified: d.updated ? new Date(d.updated).toISOString() : null,
     excerpt: d.description,
     imageUrl: d.image ?? null,
+    thumbUrl: thumbnail(d.image),
     imageAlt: d.imageAlt,
     categories: d.categories,
     tags: d.tags

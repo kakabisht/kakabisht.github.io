@@ -8,7 +8,7 @@ tags: []
 originalUrl: "https://programmerprodigy.code.blog/2020/05/06/assembly-code/"
 ---
 
-![](/blogs/assembly-code/image-13.png)
+![](/blogs/assembly-code/image-13.webp)
 
 General format of writing the program.
 
@@ -85,7 +85,7 @@ end
 ;Assembler needs END directive to end the file. END can be written without Main. just end the file with END.
 ```
 
-![](/blogs/assembly-code/image-16.png)
+![](/blogs/assembly-code/image-16.webp)
 
 B.Code to Display 8 bit number
 
@@ -172,7 +172,7 @@ ENDP
 END
 ```
 
-![](/blogs/assembly-code/image-17.png)
+![](/blogs/assembly-code/image-17.webp)
 
 C.Menu driven program :
 
@@ -499,9 +499,9 @@ END
 
 E.String handling
 
-![](/blogs/assembly-code/image-18.png)
+![](/blogs/assembly-code/image-18.webp)
 
-![](/blogs/assembly-code/image-19.png)
+![](/blogs/assembly-code/image-19.webp)
 
 1.  first index tells the actual max length initialized
 2.  second index tells the actual length of the word

@@ -4,7 +4,7 @@ description: "Hi, So this blog contains classes, Regular expressions and Decorat
 date: "2020-07-01T16:28:27.000Z"
 categories: ["General","python"]
 tags: ["Decorators","Regular expressions","classes","inheritance","object oriented programming in python","objects","oops in python","python","python3"]
-image: "/blogs/oops-and-regular-expressions-in-python/oops-re-in-python.jpg"
+image: "/blogs/oops-and-regular-expressions-in-python/oops-re-in-python.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2020/07/01/oops-and-regular-expressions-in-python/"
 ---
@@ -15,7 +15,7 @@ originalUrl: "https://programmerprodigy.code.blog/2020/07/01/oops-and-regular-ex
 print(type([1,2,3]))
 ```
 
-![](/blogs/oops-and-regular-expressions-in-python/image-1.png)
+![](/blogs/oops-and-regular-expressions-in-python/image-1.webp)
 
 #### Now what is a class and what is an object ?
 
@@ -25,7 +25,7 @@ We can think of class as a sketch of a class room with children. It contains the
 
 An object (instance) is an instantiation of a class. When class is defined, only the description for the object is defined. Therefore, no memory or storage is allocated. Think of an object as an instance of a class,
 
-![](/blogs/oops-and-regular-expressions-in-python/image-acdc3fe2.jpg)
+![](/blogs/oops-and-regular-expressions-in-python/image-acdc3fe2.webp)
 
 ```
 # Create a new object type called Sample
@@ -39,7 +39,7 @@ print(type(x))
 
 Now we need to have functions inside the class, there are some special functions in classes which contain “\_\_” before and after them,
 
-![](/blogs/oops-and-regular-expressions-in-python/image-2.png)
+![](/blogs/oops-and-regular-expressions-in-python/image-2.webp)
 
 **some special functions in classes** :
 
@@ -107,7 +107,7 @@ print ('Area is: ',c.area())
 
 **_Inheritance is a way to form new classes using classes that have already been defined. The newly formed classes are called derived classes, the classes that we derive from are called base classes. Important benefits of inheritance are code reuse and reduction of complexity of a program. The derived classes (descendants) override or extend the functionality of base classes (ancestors)._**
 
-![](/blogs/oops-and-regular-expressions-in-python/image-73d51410.jpg)
+![](/blogs/oops-and-regular-expressions-in-python/image-73d51410.webp)
 
 For example, the Animal is the base class and dog is the sub class.
 
@@ -143,7 +143,7 @@ d.bark()
 
 Well we can use a larger base class and inherit from it to derived class and modify or specialize it for our custom use.
 
-![](/blogs/oops-and-regular-expressions-in-python/image-6ecdcb66.jpg)
+![](/blogs/oops-and-regular-expressions-in-python/image-6ecdcb66.webp)
 
 For more information,
 
@@ -153,7 +153,7 @@ For more information,
 
 Now with this basic knowledge, you can make a mini python project you can check it at [https://github.com/kakabisht/Python\_Mini\_Projects](https://github.com/kakabisht/Python_Mini_Projects)
 
-![](/blogs/oops-and-regular-expressions-in-python/image-4.png)
+![](/blogs/oops-and-regular-expressions-in-python/image-4.webp)
 
 ## Regular Expressions
 
@@ -317,7 +317,7 @@ obj()
 
 **In the above example, hello() is a decorator. It wraps the function in the other function.**
 
-![](/blogs/oops-and-regular-expressions-in-python/python-decorator.png)
+![](/blogs/oops-and-regular-expressions-in-python/python-decorator.webp)
 
 Python can simplify the use of decorators with the **@ symbol**.
 

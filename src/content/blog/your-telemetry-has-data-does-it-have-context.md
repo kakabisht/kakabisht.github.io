@@ -5,7 +5,7 @@ date: "2026-11-13T17:42:17.000Z"
 updated: "2026-11-20T06:00:22.000Z"
 categories: ["OpenTelemetry"]
 tags: ["AI","Context Propagation","Dash0","Distributed Tracing","Metrics and Logs","Observability","OpenTelemetry","OpenTelemetry Collector","Semantic Conventions","Telemetry","ai-agents","cloud native"]
-image: "/blogs/your-telemetry-has-data-does-it-have-context/telemetry-signals.png"
+image: "/blogs/your-telemetry-has-data-does-it-have-context/telemetry-signals.webp"
 imageAlt: "Cover image for Your Telemetry Has Data. Does It Have Context?"
 originalUrl: "https://programmerprodigy.code.blog/2026/11/13/your-telemetry-has-data-does-it-have-context/"
 ---
@@ -115,7 +115,7 @@ When a service receives a request, it extracts the incoming context and uses it 
 
 The following sequence shows how the API gateway, order service, and payment service propagate context.
 
-![A diagram displaying sequence shows how the API gateway, order service, and payment service propagate context.](/blogs/your-telemetry-has-data-does-it-have-context/image-5f9b3a6c.png)
+![A diagram displaying sequence shows how the API gateway, order service, and payment service propagate context.](/blogs/your-telemetry-has-data-does-it-have-context/image-5f9b3a6c.webp)
 
 The resulting trace represents the request across all three services. You can inspect it in a tracing backend such as Jaeger to follow the request and identify where an operation takes longer than expected.
 
@@ -187,7 +187,7 @@ Avoid adding trace IDs or span IDs as metric labels. Because these identifiers c
 
 The following diagram distinguishes shared resource information from direct links between signals.
 
-![The following diagram distinguishes shared resource information from direct links between signals.](/blogs/your-telemetry-has-data-does-it-have-context/image-8b731723.png)
+![The following diagram distinguishes shared resource information from direct links between signals.](/blogs/your-telemetry-has-data-does-it-have-context/image-8b731723.webp)
 
 Resource attributes help identify and group telemetry from the same entity. Logs can link directly to traces through trace and span identifiers, while metric exemplars provide references to trace context.
 

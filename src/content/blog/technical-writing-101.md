@@ -5,7 +5,7 @@ date: "2024-02-12T04:59:51.000Z"
 updated: "2024-02-12T07:15:20.000Z"
 categories: ["Open source"]
 tags: ["Best practices in technical writing","Documentation","Google Season of Docs","Style guides for documentation","Tech writer","technical-writing","technology","writing","writing-tips"]
-image: "/blogs/technical-writing-101/docu-fi-2.jpg"
+image: "/blogs/technical-writing-101/docu-fi-2.webp"
 imageAlt: "Michael scott needs documentation"
 originalUrl: "https://programmerprodigy.code.blog/2024/02/12/technical-writing-101/"
 ---
@@ -16,7 +16,7 @@ I’ve been in the technical writing field for a few years now. Recently, I had 
 
 If you’ve ever struggled with poorly written instructions and thought, “I could write better instructions than that!”
 
-![Michael scott needs documentation](/blogs/technical-writing-101/docu-fi.jpg)
+![Michael scott needs documentation](/blogs/technical-writing-101/docu-fi.webp)
 
 _Image credits: [https://www.jesuisundev.com/en/please-write-your-technical-documentation/](https://www.jesuisundev.com/en/please-write-your-technical-documentation/)_
 

@@ -5,7 +5,7 @@ date: "2021-03-02T03:20:38.000Z"
 updated: "2021-03-02T03:26:54.000Z"
 categories: ["AWS","database"]
 tags: ["Amazon RDS","Amazon Relational Database Service","Big data","Non Relational database","Relational database","amazon dynamo Db","data","database"]
-image: "/blogs/introduction-to-cloud-databases/cloud-db.jpg"
+image: "/blogs/introduction-to-cloud-databases/cloud-db.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2021/03/02/introduction-to-cloud-databases/"
 ---
@@ -56,9 +56,9 @@ A database’s implementation and how data is structured will determine how well
 1.  Relational databases(SQL databases): they use the Structured Query Language to manage information storage and retrieval.
 2.  Non-relational databases(NoSQL databases): NoSQL databases are often distributed databases where data is stored on multiple computers or nodes.
 
-![](/blogs/introduction-to-cloud-databases/image-24e5e80d.png)
+![](/blogs/introduction-to-cloud-databases/image-24e5e80d.webp)
 
-_Credits: [https://d1.awsstatic.com/Startups/StartupPageAssets/how-to-choose-a-database-1.12737182f86dcb29938f211ad303d63ab7bdf29a.png](/blogs/introduction-to-cloud-databases/image-24e5e80d.png)_
+_Credits: [https://d1.awsstatic.com/Startups/StartupPageAssets/how-to-choose-a-database-1.12737182f86dcb29938f211ad303d63ab7bdf29a.png](/blogs/introduction-to-cloud-databases/image-24e5e80d.webp)_
 
 **Each database type is optimized to support a specific type of workload.  Matching an application with the appropriate database type is essential for highly performant and cost-efficient operation.**
 
@@ -103,7 +103,7 @@ Relational database engines have built-in features for securing and protecting d
 
 As part of the structure, data stored in relational databases is highly normalized.  Normalization is a process where information is organized efficiently and consistently before storing it.
 
-![](/blogs/introduction-to-cloud-databases/image-79.jpg)
+![](/blogs/introduction-to-cloud-databases/image-79.webp)
 
 **Relational databases are not partition tolerant.  A data partition, in this case, refers to the disk.  Adding another disk would be like creating a second copy of the database. Because of this complexity, most of the time relational databases are scaled vertically.**  
 
@@ -122,7 +122,7 @@ Amazon RDS allows you to select from a range of different database engines.
 5.  The Oracle database is a common platform in corporate environments.
 6.  SQL Server, it is a Microsoft database with a number of different licensing options.
 
-![](/blogs/introduction-to-cloud-databases/rds-vs-ec2-mysql-1024x412.jpg)
+![](/blogs/introduction-to-cloud-databases/rds-vs-ec2-mysql-1024x412.webp)
 
 _Credits: [https://webscoot.io/wp-content/uploads/2019/07/rds-vs-ec2-mysql-1024×412.jpg](https://webscoot.io/wp-content/uploads/2019/07/rds-vs-ec2-mysql-1024×412.jpg)_
 
@@ -130,9 +130,9 @@ In addition to so many different database engines, you also have a wide choice w
 
 You can deploy your RDS instance in a single availability zone. However, if high availability and resiliency is of importance when it comes to your database, then you might want to consider a feature known as Multi AZ. When Multi AZ is configured, a secondary RDS instance is deployed within a different availability zone within the same region as the primary instance.
 
-![](/blogs/introduction-to-cloud-databases/con-multi-az.png)
+![](/blogs/introduction-to-cloud-databases/con-multi-az.webp)
 
-_Credits: [https://docs.amazonaws.cn/en\_us/AmazonRDS/latest/UserGuide/images/con-multi-AZ.png](/blogs/introduction-to-cloud-databases/con-multi-az.png)_
+_Credits: [https://docs.amazonaws.cn/en\_us/AmazonRDS/latest/UserGuide/images/con-multi-AZ.png](/blogs/introduction-to-cloud-databases/con-multi-az.webp)_
 
 **When it comes to scaling your storage, you can use a feature called storage autoscaling.**
 
@@ -149,9 +149,9 @@ While relational databases are highly-structured repositories of information, no
 
 Since it doesn’t use a predefined schema that is enforced by a database engine, a non-relational database can use structured, semi-structured, and unstructured data without difficulty.
 
-![](/blogs/introduction-to-cloud-databases/schemaless.png)
+![](/blogs/introduction-to-cloud-databases/schemaless.webp)
 
-_Credits: [https://www.flyingmachinestudios.com/assets/images/posts/datomic/schemaless.png](/blogs/introduction-to-cloud-databases/schemaless.png)_
+_Credits: [https://www.flyingmachinestudios.com/assets/images/posts/datomic/schemaless.png](/blogs/introduction-to-cloud-databases/schemaless.webp)_
 
 **NoSQL databases are popular with developers because they do not require an upfront schema design; they are able to build code without waiting for a database to be designed and built.**
 
@@ -190,7 +190,7 @@ _Credits: [https://www.researchgate.net/profile/David-Lee-164/publication/323309
 7.  **Quantum Ledger Database** is a ledger database.  A ledger database uses cryptographic controls to ensure that the data stored is immutable.  Records are not edited.  Instead, when information changes, new versions of the record are created.  It also uses a blockchain to ensure data integrity.  When a hash is created to verify data integrity it uses the data along with the hash from the previous record.  If the chain is tampered with, the chain will be broken.
 8.  **Elasicsearch** Service is a search database.  Search databases create indexes to help people find important information.  Web searching is a common application but searching is also done in product catalogs, enterprise documentation, and in content management systems.
 
-![](/blogs/introduction-to-cloud-databases/11-aws-purpose-built-database-types-1.png)
+![](/blogs/introduction-to-cloud-databases/11-aws-purpose-built-database-types-1.webp)
 
 _Credits: [http://awsprocert.com/wp-content/uploads/sites/2/2019/04/11\_AWS\_Purpose-built\_Database\_Types-1.png](http://awsprocert.com/wp-content/uploads/sites/2/2019/04/11_AWS_Purpose-built_Database_Types-1.png)_
 
@@ -229,9 +229,9 @@ DynamoDB has two different kinds of secondary indexes,
 
 When you create a table in DynamoDB, you need to tell AWS how much capacity you want to reserve for the table. You don’t need to do this for disk space as DynamoDB will automatically allocate more space for your table as it grows. However, you do need to reserve capacity for input and output for reads and writes. Amazon charges you based on the number of read capacity units and write capacity units that you allocate.
 
-![](/blogs/introduction-to-cloud-databases/partitionkey.png)
+![](/blogs/introduction-to-cloud-databases/partitionkey.webp)
 
-_Credits: [https://d2908q01vomqb2.cloudfront.net/887309d048beef83ad3eabf2a79a64a389ab1c9f/2017/02/15/PartitionKey.png](/blogs/introduction-to-cloud-databases/partitionkey.png)_
+_Credits: [https://d2908q01vomqb2.cloudfront.net/887309d048beef83ad3eabf2a79a64a389ab1c9f/2017/02/15/PartitionKey.png](/blogs/introduction-to-cloud-databases/partitionkey.webp)_
 
 By default, when you create a table in the AWS Console, Amazon will configure your table with five read capacity units and five write capacity units. There are two modes that you can choose from, provisioned and on-demand.
 
@@ -253,8 +253,8 @@ By default, when you create a table in the AWS Console, Amazon will configure yo
 2.  DynamoDB’s queries aren’t as flexible as what you can do with SQL. If you are used to writing advanced queries with joins and groupings and summaries, you won’t be able to do that with DynamoDB. You’ll have to do more of the computation in your application code.
 3.  Although DynamoDB performance can scale up as your needs grow, your performance is limited to the amount of read and write throughput that you’ve provisioned for each table. If you expect a spike of the database use, you’ll need to provision more throughput in advance or database requests will fail you can adjust throughput at any time and it only takes a couple of minutes to adjust.
 
-![](/blogs/introduction-to-cloud-databases/image-ee7bbc2e.png)
+![](/blogs/introduction-to-cloud-databases/image-ee7bbc2e.webp)
 
-_Credits: [https://d1.awsstatic.com/elasticache/Databases@2x.9af8c5139aca45f82e5aa0aecb5a7bcc5072921e.png](/blogs/introduction-to-cloud-databases/image-ee7bbc2e.png)_
+_Credits: [https://d1.awsstatic.com/elasticache/Databases@2x.9af8c5139aca45f82e5aa0aecb5a7bcc5072921e.png](/blogs/introduction-to-cloud-databases/image-ee7bbc2e.webp)_
 
 Let me know where i could improve at?

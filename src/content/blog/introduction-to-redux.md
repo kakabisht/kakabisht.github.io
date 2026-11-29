@@ -5,7 +5,7 @@ date: "2020-08-16T05:49:52.000Z"
 updated: "2020-08-16T06:37:26.000Z"
 categories: ["General","Java script"]
 tags: ["Building a react website","Fetch API","Flux Architecture","JSON","MVC framework","MVV framework","Promises","React","React Animations","React-Redux","Redux","Redux Actions","Redux State","Redux Store","Redux thunk","Webpack","react form","react-redux from","redux form"]
-image: "/blogs/introduction-to-redux/6598b-iu.jpg"
+image: "/blogs/introduction-to-redux/6598b-iu.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2020/08/16/introduction-to-redux/"
 ---
@@ -20,7 +20,7 @@ Prerequisites would be HTML, CSS , Bootstrap and basic JS
 2.  [http://programmerprodigy.code.blog/2020/06/24/javascript-basics-for-web-development/](/blogs/javascript-basics-for-web-development/)
 3.  [https://programmerprodigy.code.blog/2020/08/15/front-end-web-development-with-react/](/blogs/front-end-web-development-with-react/)
 
-![](/blogs/introduction-to-redux/6598b-iu.jpg)
+![](/blogs/introduction-to-redux/6598b-iu.webp)
 
 **Very often, you see yourself repeatedly solving similar problems. If we have a well-specified documentation of how to solve these problems, why keep reinventing the wheel every single time? So that is where the software engineering’s design pattern concept originates. Sometimes, you also see people referring to this as an architecture pattern.**
 
@@ -36,7 +36,7 @@ The Model View View-Model approach is in some sense, a derivative of the Model-V
 
 **The simple React approach that we have taken with one root component that is holding the entire state of the application will not scale in that situation. So it is better to move that skate off your application into its own separate unit in some way. And this is where the model view controller approaches it that we just talked about might come to our help. Because in the MVC approach we see that the model has captured the entire state of your application and any changes that you want to make to the model from the view will have to go through the controller to the model. And then changes to the model may result in the views or some parts of the views being re-rendered. Now, the MVC of course is a wonderful approach and has been very effectively used for many web applications.**
 
-![](/blogs/introduction-to-redux/254eb-iu.jpg)
+![](/blogs/introduction-to-redux/254eb-iu.webp)
 
 ### Q.Does MVC work for React?
 
@@ -52,7 +52,7 @@ It is a suggestion idea or a pattern for you to organize your code, and not nece
 
 **Now, what is the salient feature of this Flux architecture or the Flux approach for developing applications? In this, one of the salient features is unidirectional data flow. The problems that they encountered with MVC was the fact that the updates, as we see lead to a cascading flow of updates within the models, and becomes a tangled web, which becomes untenable after a period of time. And so this is where they decided that all updates have a unidirectional flow. So here the central unit for your architecture is the store. In the Flux architecture you could have multiple stores,**
 
-![](/blogs/introduction-to-redux/image-d91859e3.jpg)
+![](/blogs/introduction-to-redux/image-d91859e3.webp)
 
 ### Introduction to Redux
 
@@ -68,7 +68,7 @@ The three main principles of Redux as stated by Dan Abramov,
 2.  Second, the state is read only. Meaning that you can only do gets on the states. So, only getter operation source supporter of state by the store. Any changes to the store should be done only through actions. Again, this comes back from the Flux approach that we have seen. The uni-directional data flow approach that we have just seen in the previous lecture.
 3.  The third part is that any changes that you make to the state are made by only pure functions, what in Redux terms are called as reducer functions. Now, what does this pure function do? The pure function takes the previous state of your application, and the action that is specified, and given the previous state and the actual that is specified, it’ll generate the new state for the application. When the next state or the new state is returned, this new state will not be a modification of the previous step. Previous state will remain as such. But the pure function will return in new state, which is derived from the previous state, but then it’ll create a new state in return. So, there is no mutation of the previous state. Now, within your store, you will store this next step. So your next state of your application will mutate to the next state. Again, because of the use of the pure functions, the immutability of the state is preserved.
 
-![](/blogs/introduction-to-redux/image-b0e03252.jpg)
+![](/blogs/introduction-to-redux/image-b0e03252.webp)
 
 For more information,
 
@@ -86,7 +86,7 @@ Now, here in Redux, the dispatch also is considered part of the store. So, your 
 
 **The reducer as you see is a pure function that takes the current state and action and generate the next stage of your application.** Now, the update to the data is done immutably, if you have an object you won’t change that directly, but instead you derive a new object by copying the previous object and then generate a new object as a copy with the modification applied. You generate a whole new object from the previous object. That is what the preserving the immutability of the objects means.
 
-![](/blogs/introduction-to-redux/image-ad30eae3.jpg)
+![](/blogs/introduction-to-redux/image-ad30eae3.webp)
 
 ### Q.What exactly is the Redux store?
 
@@ -102,7 +102,7 @@ The store becomes the storehouse for your application state, and any business lo
 
 So any change that you want to make in your store because of user’s interaction with any particular view within your application, will have to be reflected back to the dispatcher in the form of an action. Now the actions themselves support what I call action creators.So new actions that are initiated will propagate through the system in response to the user interactions. And this will be delivered to the dispatcher, and the dispatcher becomes the center unit that controls all the changes and mediates to ensure that changes to the store are sent through it. There is no other way for you to change the state of your application. So this approach where there is a unidirectional data flow, any changes have to go through the dispatcher, and then be sent to the store. And changes to the store will reflect into your controller views are by the store emitting the change and then the controller view’s then pulling in their changed state through getter operations on the store.
 
-![](/blogs/introduction-to-redux/e9212-iu.png)
+![](/blogs/introduction-to-redux/e9212-iu.webp)
 
 **For more information,**
 
@@ -212,7 +212,7 @@ Say, for example, you are on a view and you’re filling out a form and then you
     </Row>
 ```
 
-![This image has an empty alt attribute; its file name is image-9.png](/blogs/introduction-to-redux/image-9.png)
+![This image has an empty alt attribute; its file name is image-9.png](/blogs/introduction-to-redux/image-9.webp)
 
 **For more information,**
 
@@ -241,7 +241,7 @@ To combine them together, Redux provides us with a method called as combineReduc
 
 Now, I will follow a standard pattern and then define the second part as the payload. **The payload contains whatever needs to be carried in so the data that is sent back by the addComment. This is just my way of defining it, and if it is a very natural way of specifying whatever data needs to be carried in the action object to the reducer function here.**
 
-![](/blogs/introduction-to-redux/image-15.png)
+![](/blogs/introduction-to-redux/image-15.webp)
 
 So, when you submit the comment, you’ll see that the submission of the comment will trigger action to be sent to your redux store, and then this action will result in the comment being added into the comments part of the state of your redux store, and then when the changes, then that will result in the store emitting a change, and that will result in your main component going and getting the updated state from the redux store, and then the main component passes the new state to all the chilled components, and then when you come down the RenderComments component realizes that the comments part has changed, so it will have to be rendered. So, react takes care of re rendering that with new the comment added into the list there. So, now you see how an action can trigger a change in the redux store and that immediately gets reflected back into our react applications view there.
 
@@ -269,7 +269,7 @@ So there are many applications for a middleware that allow you to achieve your e
 
 The logger middleware that we have put into our application. How does the logger middleware work? Now to see the logger middleware’s operation in your browser, open your JavaScript console of your browser. So in the console, what does the logger do? The logger prints out all the various actions that are dispatched and also as you can see, it shows the previous state, the action and the next state.
 
-![](/blogs/introduction-to-redux/f169b-iu.png)
+![](/blogs/introduction-to-redux/f169b-iu.webp)
 
 **Now, if we want to make use of the full power of the React-Redux-Form whereby the form state is persisted in the Redux store instead of in the components state, then we need to update our form to make use of the regular form rather than the local form from the React-Redux-Form. The React-Redux-Form brings in its own set of support for all these on our behalf, so we don’t need to write our own reducers or our action creators and so on, React-Redux-Form fills in all the details by itself.**
 
@@ -302,7 +302,7 @@ For more information,
 -   [Creating Demo APIs with json-server](https://egghead.io/lessons/nodejs-creating-demo-apis-with-json-server)
 -   [JSON](http://www.json.org/)
 
-![](/blogs/introduction-to-redux/image-14.png)
+![](/blogs/introduction-to-redux/image-14.webp)
 
 ### Promises:
 
@@ -443,7 +443,7 @@ The CSS transition has a property by name class names, and the class names takes
 
 The transition group is the component that the React-transition-group supports. The transition group manages a set of transitions that you apply to a list. So, if you are applying to a list, then you know that the list items may come in and go and so on. So, for example, if you have a long list and then you add a new item to the list and you wanted to animate the entering of the new item into that list, then the management of that, by using the transition class, that if you enclose the entire list in a transition group and then apply the transition to each list item, then the in property of the transition and the turning of the in prop to true and false will be controlled by the transition group. So, it automatically toggles the in prop for the components that are enclosed inside it. So, if you apply to a list each list item, the in prop will be toggled as required. So, if you add a new item into the list, let’s say, for example, your data changed and a new item just got added into the list, the new item will animate itself into the list in the view by using the TransitionGroup.
 
-![](/blogs/introduction-to-redux/image-e0e6be54.gif)
+![](/blogs/introduction-to-redux/image-e0e6be54.webp)
 
 For more information,
 
@@ -484,7 +484,7 @@ There are four concepts that are important for us to understand on how Webpack w
 3.  The third one is loaders. Files that are not JavaScript, they have to be transformed and then put into your bundles by using appropriate transformations and then they will be added into your dependency graph. This is where the use of the various plugins come in.
 4.  The plugins help you to perform the various actions and custom functionalities, like compilations that you need to do for building up your bundles. So, it will help you to transform your CSS into a way that you can package into your JavaScript bundles and so on.
 
-![](/blogs/introduction-to-redux/image-e9560d42.jpg)
+![](/blogs/introduction-to-redux/image-e9560d42.webp)
 
 **For more information,**
 

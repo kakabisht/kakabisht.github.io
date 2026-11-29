@@ -5,7 +5,7 @@ date: "2025-05-06T07:09:59.000Z"
 updated: "2025-05-07T08:07:47.000Z"
 categories: ["AWS","containers"]
 tags: ["Docker","Kubernetes","cloud","containers","devops","technology"]
-image: "/blogs/introduction-to-container-images-and-orchestration/0-qveszghkuqu0ilq6.jpg"
+image: "/blogs/introduction-to-container-images-and-orchestration/0-qveszghkuqu0ilq6.webp"
 imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2025/05/06/introduction-to-container-images-and-orchestration/"
 ---
@@ -14,7 +14,7 @@ As modern apps shift toward microservices and cloud-native architectures, contai
 
 This blog introduces container images. It explains why orchestration is essential in production environments. The blog also explores Kubernetes, the industry-standard platform for container orchestration.
 
-![](/blogs/introduction-to-container-images-and-orchestration/0-qveszghkuqu0ilq6-1.jpg)
+![](/blogs/introduction-to-container-images-and-orchestration/0-qveszghkuqu0ilq6-1.webp)
 
 _Image credits: [http://programmerprodigycode.wordpress.com/wp-content/uploads/2025/05/a628f-0qveszghkuqu0ilq6.jpeg](http://programmerprodigycode.wordpress.com/wp-content/uploads/2025/05/a628f-0qveszghkuqu0ilq6.jpeg)_
 
@@ -107,7 +107,7 @@ A Kubernetes cluster consists of two main node types:
 -   **Control plane nodes**: Manage the cluster and maintain its desired state.
 -   **Worker nodes**: Run the containerized applications.
 
-![](/blogs/introduction-to-container-images-and-orchestration/image-18708b31.png)
+![](/blogs/introduction-to-container-images-and-orchestration/image-18708b31.webp)
 
 _Image credits : [https://trainingportal.linuxfoundation.org](https://trainingportal.linuxfoundation.or)_
 
@@ -123,7 +123,7 @@ Core components:
 -   **Cloud Controller Manager**: Integrates the cluster with cloud provider APIs for storage, load balancing, and node management.
 -   **etcd**: Stores all configuration and state data for the cluster, using the Raft consensus algorithm for leader election and fault tolerance.
 
-![](/blogs/introduction-to-container-images-and-orchestration/image-be9df72b.png)
+![](/blogs/introduction-to-container-images-and-orchestration/image-be9df72b.webp)
 
 _Image credits : [https://trainingportal.linuxfoundation.org](https://trainingportal.linuxfoundation.or)_
 
@@ -133,7 +133,7 @@ For high availability(HA), replicate control plane nodes and configure them in H
 
 Pods are the smallest deployable units in Kubernetes. A pod can contain one or more containers sharing the same network and storage context.
 
-![Container Runtime Interface](/blogs/introduction-to-container-images-and-orchestration/image-8c9fec28.png)
+![Container Runtime Interface](/blogs/introduction-to-container-images-and-orchestration/image-8c9fec28.webp)
 
 _Image credits : [https://trainingportal.linuxfoundation.org](https://trainingportal.linuxfoundation.or)_
 
@@ -185,7 +185,7 @@ You can install Kubernetes using several cluster configurations, each serving di
 4.  **Multi-Control Plane and Multi-Worker Installation**: High-availability setup with multiple control plane nodes, each running a stacked `etcd` instance forming an HA `etcd` cluster. Offers better fault tolerance.
 5.  **Multi-Control Plane with External `etcd` and Multi-Worker Installation**: The most robust and production-ready configuration. Each control plane node connects to a dedicated external `etcd` instance, all configured in a highly available cluster. Ensures maximum resilience and scalability.
 
-![](/blogs/introduction-to-container-images-and-orchestration/image-b69203e5.png)
+![](/blogs/introduction-to-container-images-and-orchestration/image-b69203e5.webp)
 
 As cluster complexity increases, so do the hardware and infrastructure requirements. For production environments, use a multi-node setup with high availability and redundant control planes.
 
