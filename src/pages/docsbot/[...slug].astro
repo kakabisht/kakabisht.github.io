@@ -1,0 +1,157 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { resolveDocsNav } from '../../data/docsbot-nav';
+import { githubUrl } from '../../lib/docsbot';
+import '../../styles/docs.css';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('docsbot');
+  return entries.map((entry) => ({
+    params: { slug: entry.id === 'index' ? undefined : entry.id },
+    props: { entry }
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+
+const entries = await getCollection('docsbot');
+const nav = resolveDocsNav(entries.map((e) => ({ id: e.id, title: e.data.title })));
+const href = (id: string) => (id === 'index' ? '/docsbot/' : `/docsbot/${id}/`);
+
+const order = nav.flatMap((section) => section.items);
+const at = order.findIndex((item) => item.id === entry.id);
+const previous = at > 0 ? order[at - 1] : undefined;
+const next = at >= 0 && at < order.length - 1 ? order[at + 1] : undefined;
+
+const toc = headings.filter((h) => h.depth === 2);
+const currentSection = nav.find((s) => s.items.some((i) => i.id === entry.id))?.title;
+const editUrl = githubUrl(entry.data.source);
+
+const siteUrl = Astro.site ?? new URL('https://hridyesh.dev');
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: entry.data.title,
+  description: entry.data.description,
+  url: new URL(href(entry.id), siteUrl).toString(),
+  isPartOf: { '@type': 'WebSite', name: 'docsbot documentation' },
+  author: { '@type': 'Person', name: 'Hridyesh Bisht', url: siteUrl.toString() },
+  about: {
+    '@type': 'SoftwareApplication',
+    name: 'docsbot',
+    applicationCategory: 'DeveloperApplication',
+    codeRepository: 'https://github.com/kakabisht/Docs-toolkit',
+    license: 'https://www.apache.org/licenses/LICENSE-2.0'
+  }
+};
+---
+
+<Layout
+  title={entry.id === 'index' ? 'docsbot documentation' : `${entry.data.title} · docsbot`}
+  description={entry.data.description ?? 'Documentation for docsbot, a toolkit for docs teams.'}
+  type="article"
+  schema={schema}
+>
+  <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <details class="docs-nav-toggle" open>
+        <summary>
+          <span class="eyebrow">docsbot docs</span>
+          <span class="docs-nav-current">{currentSection ?? 'Contents'}</span>
+        </summary>
+        <nav aria-label="docsbot documentation">
+          {nav.map((section) => (
+            <div class="docs-nav-section">
+              <p class="docs-nav-title">{section.title}</p>
+              <ul>
+                {section.items.map((item) => (
+                  <li>
+                    <a
+                      href={href(item.id)}
+                      aria-current={item.id === entry.id ? 'page' : undefined}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <div class="docs-nav-section">
+            <p class="docs-nav-title">Project</p>
+            <ul>
+              <li>
+                <a
+                  href="https://github.com/kakabisht/Docs-toolkit"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Repository ↗
+                </a>
+              </li>
+              <li>
+                <a href={githubUrl('CONTRIBUTING.md')} target="_blank" rel="noopener noreferrer">
+                  Contributing ↗
+                </a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </details>
+    </aside>
+
+    <article class="docs-article">
+      {toc.length > 2 && (
+        <nav class="docs-toc" aria-label="On this page">
+          <p class="docs-nav-title">On this page</p>
+          <ul>
+            {toc.map((h) => (
+              <li>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+
+      <div class="docs-content">
+        <Content />
+      </div>
+
+      <footer class="docs-footer">
+        <p class="docs-edit">
+          <a class="text-link" href={editUrl} target="_blank" rel="noopener noreferrer">
+            Edit this page on GitHub ↗
+          </a>
+        </p>
+        {(previous || next) && (
+          <nav class="docs-pager" aria-label="Previous and next pages">
+            {previous ? (
+              <a class="docs-pager-link" href={href(previous.id)} rel="prev">
+                <span>Previous</span>
+                {previous.label}
+              </a>
+            ) : (
+              <span />
+            )}
+            {next && (
+              <a class="docs-pager-link docs-pager-next" href={href(next.id)} rel="next">
+                <span>Next</span>
+                {next.label}
+              </a>
+            )}
+          </nav>
+        )}
+      </footer>
+    </article>
+  </div>
+</Layout>
+
+<script>
+  // The contents list is open on wide screens (where its toggle is hidden) and
+  // starts closed on narrow ones, so the page content comes first.
+  const toggle = document.querySelector<HTMLDetailsElement>('.docs-nav-toggle');
+  if (toggle && window.matchMedia('(max-width: 860px)').matches) toggle.open = false;
+</script>

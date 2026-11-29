@@ -3,6 +3,7 @@ dist/
 .astro/
 tests/*
 !tests/wordpress.test.ts
+!tests/docsbot.test.ts
 
 # Dependencies
 node_modules/

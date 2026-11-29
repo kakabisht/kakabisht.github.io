@@ -134,6 +134,8 @@ npm run validate:blogs
 npm run preview
 ```
 
+[TESTING.md](TESTING.md) describes every test and check, and how to add new ones.
+
 ### WordPress webhooks
 
 The [WordPress.com webhook documentation](https://wordpress.com/support/webhooks/) describes an admin-only settings page for non-plugin-enabled sites. The source blog's [webhook settings](https://programmerprodigy.code.blog/wp-admin/options-general.php?page=webhooks) redirect to sign-in, so an administrator would need to confirm availability. If a receiver is added later, select **Add webhook**, choose `publish_post`, and point it at the HTTPS receiver. WordPress sends this event for new posts and edits to published posts. The receiver would need to authenticate WordPress requests and dispatch the workflow using server-side GitHub credentials. Keep the scheduled sync to reconcile deletions and unpublishing. This integration uses scheduled sync as its trigger.

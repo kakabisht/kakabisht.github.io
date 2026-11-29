@@ -1,0 +1,192 @@
+# Testing
+
+This site has two kinds of automated check:
+
+- **Unit tests** (Vitest) for the code that pulls content in from outside the repository:
+  the WordPress writing archive and the docsbot documentation.
+- **Build checks**: linting, type checking, formatting, CSS rules and a validation of the
+  built `/blogs` page.
+
+None of the tests touch the network. HTTP is replaced with fake `fetch` functions, and
+anything written to disk goes into a temporary folder that is deleted after each test.
+
+## Run the checks
+
+```bash
+npm ci                  # install exact dependencies
+npm test                # unit tests (Vitest), once
+npm run test:watch      # unit tests, re-run on every change
+npm run lint            # ESLint
+npm run check           # Astro and TypeScript type checking
+npm run format:check    # Prettier
+npm run stylelint       # CSS rules
+npm run build           # build the site into dist/
+npm run validate:blogs  # check the built /blogs page against the snapshot (run after build)
+```
+
+Before pushing a change, run at least `npm test`, `npm run lint`, `npm run check` and
+`npm run build`.
+
+## Where the tests are
+
+| File                                                               | Tests    | What it covers                                                                                |
+| ------------------------------------------------------------------ | -------- | --------------------------------------------------------------------------------------------- |
+| [`tests/wordpress.test.ts`](tests/wordpress.test.ts)               | 12       | the WordPress REST client, post normalisation and the snapshot sync                           |
+| [`tests/docsbot.test.ts`](tests/docsbot.test.ts)                   | 16       | turning the Docs-toolkit `docs/` folder into `/docsbot` pages, the sync, and the docs sidebar |
+| [`scripts/validate-blog-build.ts`](scripts/validate-blog-build.ts) | 1 script | the built `/blogs` page matches the snapshot                                                  |
+
+Vitest picks up files matching `tests/**/*.test.ts` (see [`vitest.config.ts`](vitest.config.ts)).
+
+> [!IMPORTANT]
+> `.gitignore` ignores everything in `tests/` except named test files. When you add a test
+> file, add a `!tests/<name>.test.ts` line to `.gitignore`, or it will not be committed.
+
+## WordPress archive tests
+
+File: [`tests/wordpress.test.ts`](tests/wordpress.test.ts)
+
+Code under test: [`src/data/wordpress.ts`](src/data/wordpress.ts) (`fetchWordPressPosts`,
+`normalizeWordPressPosts`) and [`scripts/sync-wordpress.ts`](scripts/sync-wordpress.ts)
+(`syncWordPress`).
+
+### WordPress REST API
+
+| Test                                                                                     | Verifies                                                                                                                                                                                                                                                                                                                                          |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| requests published posts with embeds and follows the pagination headers                  | The first request goes to the WordPress.com API for `programmerprodigy.code.blog` with `status=publish`, `per_page=100`, `orderby=date`, `order=desc` and `_embed=1`. It asks for no `page` parameter, does not request post `content`, and passes an `AbortSignal`. With `X-WP-Total: 101` it fetches page 2 and returns all 101 posts in order. |
+| allows a confirmed empty archive and rejects an empty payload without pagination headers | An empty list with `X-WP-Total: 0` is a valid empty archive. An empty list without pagination headers is an error (`pagination header`), so a broken response can't wipe the archive.                                                                                                                                                             |
+| rejects pagination drift or missing records (3 cases)                                    | The sync fails when page 2 comes back empty while the total says 0 or 101 (`incomplete or changing archive`), or repeats a post already seen (`duplicate IDs`). This catches posts being published or deleted mid-sync.                                                                                                                           |
+| retries a rate limit and honors Retry-After                                              | After a `429` with `Retry-After: 2`, the client waits exactly 2 seconds (checked with fake timers) and retries once.                                                                                                                                                                                                                              |
+| surfaces server failures, timeouts and malformed API responses                           | A `503` is retried once, then fails with `HTTP 503 on page 1`. A timeout is retried after a second, then fails with `request failed on page 1`. A body that isn't JSON fails with `Unable to read the WordPress response`, and JSON that isn't a list fails as an incomplete archive.                                                             |
+
+### Normalising published posts
+
+| Test                                                                                    | Verifies                                                                                                                                                                                                                                                                           |
+| --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| decodes entities and extracts the excerpt, image, terms, author, dates and original URL | HTML entities in titles, alt text, categories and author names are decoded. The excerpt is reduced to plain text: tags, the "Read More" link and `<script>` contents are removed. The featured image, categories, de-duplicated tags, author, ISO dates and original URL are kept. |
+| handles missing metadata and invalid dates, and limits long excerpts                    | Missing embeds give empty values rather than errors. Impossible dates (`0000-00-00`, 30 February) become `null`. A `javascript:` image URL is dropped. Long excerpts are cut at a word boundary, end with `…`, and are at most 240 characters.                                     |
+| uses publication order and keeps the newest revision of each ID                         | Drafts are removed. When a post ID appears twice, the most recently modified version wins, including a changed title and URL. Posts are sorted newest first; the local `date` is used when `date_gmt` is missing, and posts with invalid dates go last.                            |
+
+### Updating the snapshot
+
+| Test                                                                     | Verifies                                                                                                                                                                                                                  |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| detects additions and edits and removes unpublished and deleted posts    | A second sync reports `1 added, 1 edited, 2 removed` and writes the new archive. Syncing the same posts in a different order reports `WordPress archive unchanged`, so the scheduled workflow doesn't make empty commits. |
+| keeps the previous snapshot byte-for-byte when the second API page fails | If page 2 returns `403`, the sync fails with `HTTP 403 on page 2` and the snapshot file is unchanged.                                                                                                                     |
+
+## docsbot documentation tests
+
+File: [`tests/docsbot.test.ts`](tests/docsbot.test.ts)
+
+Code under test: [`src/lib/docsbot.ts`](src/lib/docsbot.ts) (routes, link rewriting,
+front matter), [`scripts/sync-docsbot.ts`](scripts/sync-docsbot.ts) (reading from GitHub or
+a local clone, writing the snapshot), [`src/data/docsbot-nav.ts`](src/data/docsbot-nav.ts)
+(sidebar) and [`src/lib/nav.ts`](src/lib/nav.ts) (header highlighting).
+
+The tests use a fixed set of published pages: `README.md`, `getting-started.md`,
+`decisions.md`, `solutions/check.md` and `reference/cli.md`.
+
+### Routes
+
+| Test                                     | Verifies                                                                                                                                                                             |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| maps docs paths to routes under /docsbot | `README.md` → `/docsbot/`, `getting-started.md` → `/docsbot/getting-started/`, `solutions/check.md` → `/docsbot/solutions/check/`, and a folder's `README.md` → that folder's route. |
+| writes README.md as index.md             | `README.md` files are stored as `index.md` in the content collection, at any depth. Other files keep their names.                                                                    |
+
+### Rewriting one link (`rewriteTarget`)
+
+| Test                                                           | Verifies                                                                                                                                                                                                                    |
+| -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| points published pages at their routes and keeps the anchor    | Relative links to published pages, including `../` links, become site routes, and the `#anchor` is kept.                                                                                                                    |
+| sends files outside the docs, and unpublished pages, to GitHub | Links to repository files outside `docs/` (`docsbot.example.yml`, `CONTRIBUTING.md`) and to unpublished pages (the blog draft) become `github.com/kakabisht/Docs-toolkit/blob/main/...` links instead of broken site links. |
+| leaves external links, mail links and same-page anchors alone  | `https://`, `mailto:` and `#anchor` links are returned unchanged.                                                                                                                                                           |
+
+### Rewriting a page (`rewriteLinks`)
+
+| Test                                                      | Verifies                                                                                                                                                                                                         |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| rewrites inline links, including ones whose text has code | A link like ``[`check` in the CLI reference](../reference/cli.md#docsbot-check)`` is rewritten. This guards a bug found while building the feature: code in the link text stopped the link from being rewritten. |
+| rewrites reference-style link definitions                 | `[cli]: reference/cli.md "CLI"` becomes `[cli]: /docsbot/reference/cli/ "CLI"`, and the title is kept.                                                                                                           |
+| leaves fenced code and inline code untouched              | Link syntax inside a fenced code block or an inline code span is not changed, so examples in the docs show what readers should type.                                                                             |
+
+### Building the site pages (`buildSiteDocs`)
+
+| Test                                                           | Verifies                                                                                                                                                                                                                                                               |
+| -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| skips drafts, adds a title from the H1, and records the source | Pages with `status: draft` and files that aren't Markdown are left out. A page without front matter gets its title from its H1. Every page gets a `source` path (used for "Edit this page on GitHub"), descriptions are kept, and the output is checked byte for byte. |
+| detects drafts from front matter only                          | `status: "draft"` in front matter marks a draft. The same words in the body do not.                                                                                                                                                                                    |
+
+### Sync
+
+| Test                                                   | Verifies                                                                                                                                                                                                            |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| reads Markdown from a local clone                      | `--from` reads only `.md` files under `docs/`, including subfolders, and ignores other files such as images.                                                                                                        |
+| reads Markdown under docs/ from GitHub                 | From the repository tree, only Markdown files under `docs/` are downloaded. Folders and Markdown files outside `docs/` (like the root `README.md`) are ignored, and paths are made relative to `docs/`.             |
+| fails without touching the snapshot when GitHub errors | A `503` from GitHub makes the fetch fail with `HTTP 503`. The fetch fails before anything is written, so the snapshot stays as it was. This test checks the error; the snapshot itself is checked in the next test. |
+| replaces the snapshot, removing pages that are gone    | A second sync reports `1 added, 1 edited, 1 removed`, deletes the removed page, and writes the new contents. A third, identical sync reports `docsbot docs unchanged`.                                              |
+
+### Navigation
+
+| Test                                                   | Verifies                                                                                                                                                                                              |
+| ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| drops missing pages and lists unlisted ones under More | Sidebar entries for pages that don't exist are dropped, along with sections left empty. Synced pages missing from the sidebar list are added under **More**, so a new docs page is never unreachable. |
+| highlights Projects in the header on docsbot pages     | `/docsbot/` and its subpages highlight **Projects** in the header. `/projects` still does, and a lookalike path such as `/docsbotx` does not.                                                         |
+
+## Build checks
+
+### Validating the writing archive
+
+[`scripts/validate-blog-build.ts`](scripts/validate-blog-build.ts) reads
+`src/data/wordpress-posts.json` and the built `dist/blogs/index.html`, and fails if:
+
+- the page doesn't render every post exactly once, or has duplicate IDs
+- the canonical URL is not `/blogs`
+- the archive is empty but the empty-state message is missing
+- posts are out of publication order
+- for any post: the link, title, "Read article" label, `<time datetime>`, excerpt, topics
+  (categories, or tags when there are none), image `src` or `alt` differ from the snapshot,
+  or the link's `aria-labelledby` doesn't point at its title and label
+
+Run it after `npm run build`.
+
+### Other checks
+
+| Command                | Checks                                                                                                                  |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `npm run lint`         | ESLint, with TypeScript and Astro rules ([`eslint.config.js`](eslint.config.js))                                        |
+| `npm run check`        | Astro and TypeScript types, including the content collection schema in [`src/content.config.ts`](src/content.config.ts) |
+| `npm run format:check` | Prettier formatting. Generated content in `src/content/docsbot/` is excluded ([`.prettierignore`](.prettierignore))     |
+| `npm run stylelint`    | CSS rules ([`.stylelintrc.json`](.stylelintrc.json))                                                                    |
+
+At the time of writing, two of these fail on files that were already in the repository:
+`format:check` flags `src/data/wordpress-posts.json`, which the WordPress sync writes in
+its own JSON format, and `stylelint` reports five errors in `src/styles/global.css`.
+
+### Checking the docsbot pages by hand
+
+The unit tests cover link rewriting, but not the rendered pages. After changing the docs
+template or syncing large changes, you can check every link and anchor on the built site
+with docsbot itself:
+
+```bash
+npm run build
+docsbot serve dist --addr 127.0.0.1:8499 &
+docsbot check http://127.0.0.1:8499/docsbot/ --only links --offline
+```
+
+## In CI
+
+The **Sync WordPress archive** workflow
+([`.github/workflows/sync-wordpress.yml`](.github/workflows/sync-wordpress.yml)) runs
+`npm test`, `npm run build` and `npm run validate:blogs` whenever the snapshot changes,
+and publishes only if all three pass. No workflow runs the tests on pull requests or
+pushes yet.
+
+## Adding a test
+
+1. Add the test to the matching file, or create `tests/<area>.test.ts`. A new file also
+   needs a `!tests/<area>.test.ts` line in `.gitignore`.
+2. Keep tests offline: pass a fake `fetch` to the function under test, as both existing
+   files do.
+3. Write files only into a folder from `mkdtemp`, and delete it in `afterEach`.
+4. Name the test after the behaviour it protects, and add a row for it to this file.

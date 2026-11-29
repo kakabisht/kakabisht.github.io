@@ -8,6 +8,11 @@ const SECTION_PATHS = {
 
 export type NavSection = keyof typeof SECTION_PATHS;
 
+// Pages that live outside a section's path but belong to it in the navigation.
+const SECTION_ALIASES: Partial<Record<NavSection, string[]>> = {
+  projects: ['/docsbot']
+};
+
 export function normalizePath(pathname: string | undefined | null): string {
   if (!pathname) return '/';
 
@@ -22,7 +27,7 @@ export function isHomeActive(pathname: string | undefined | null): boolean {
 
 export function isNavActive(pathname: string | undefined | null, section: NavSection): boolean {
   const path = normalizePath(pathname);
-  const base = SECTION_PATHS[section];
+  const bases = [SECTION_PATHS[section], ...(SECTION_ALIASES[section] ?? [])];
 
-  return path === base || path.startsWith(`${base}/`);
+  return bases.some((base) => path === base || path.startsWith(`${base}/`));
 }

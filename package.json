@@ -17,7 +17,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "sync:wordpress": "node scripts/sync-wordpress.ts",
-    "validate:blogs": "node scripts/validate-blog-build.ts"
+    "validate:blogs": "node scripts/validate-blog-build.ts",
+    "sync:docsbot": "node scripts/sync-docsbot.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

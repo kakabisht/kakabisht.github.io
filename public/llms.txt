@@ -13,6 +13,10 @@ discover, understand, and use.
 - [About](https://hridyesh.dev/about): Experience, selected documentation work, skills, education, and recognition.
 - [Projects](https://hridyesh.dev/projects): Projects, experiments, and things Hridyesh has built.
 - [The Daily Grind](https://hridyesh.dev/projects/daily-grind/): Interactive coffee-shop demo of OpenTelemetry traces, metrics, and logs.
+- [docsbot](https://hridyesh.dev/docsbot/): Documentation for docsbot, an open-source Go command line for documentation teams: link and structure checks, a docs knowledge graph, audits, AI-agent readiness, AsciiDoc conversion, and a documentation agent with human approval.
+- [Get started with docsbot](https://hridyesh.dev/docsbot/getting-started/): Install docsbot, run a first check, and run it on every pull request.
+- [docsbot command-line reference](https://hridyesh.dev/docsbot/reference/cli/): Every docsbot command and flag.
+- [docsbot configuration reference](https://hridyesh.dev/docsbot/reference/configuration/): Every key in docsbot.yml.
 - [Resume](https://hridyesh.dev/Hridyesh_Resume_2026.pdf): Current resume.
 
 ## Writing
