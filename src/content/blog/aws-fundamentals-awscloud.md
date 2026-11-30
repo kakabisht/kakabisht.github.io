@@ -10,7 +10,7 @@ imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2020/05/31/aws-fundamentals-awscloud/"
 ---
 
-**_No programming is required, as most of the things are done by AWS Management console. I took this course, [https://www.coursera.org/learn/aws-fundamentals-going-cloud-native](https://www.coursera.org/learn/aws-fundamentals-going-cloud-native/home/welcome)._**
+**_No programming is required, as most of the things are done by AWS Management console. I took this course, [https://www.coursera.org/learn/aws-fundamentals-going-cloud-native](https://web.archive.org/web/20200704010705/https://www.coursera.org/learn/aws-fundamentals-going-cloud-native/home/welcome)._**
 
 ### Q. What is AWS Cloud ?
 
@@ -35,7 +35,7 @@ Details about various points :
 1.  [Deployment models](https://aws.amazon.com/types-of-cloud-computing/)
 2.  [Products and services](https://aws.amazon.com/products/)
 3.  [AWS Partner Network (APN)](https://aws.amazon.com/partners/)
-4.  [AWS Marketplace](https://aws.amazon.com/marketplace.)
+4.  [AWS Marketplace](https://aws.amazon.com/marketplace)
 
 ### AWS Infrastructure :
 
@@ -328,7 +328,7 @@ When you start using DynamoDB, you do not have to manage any of the underlying i
 5.  It automatically partitions data over multiple servers to meet your requested capacity. As your data grows, AWS handles the management of scaling your database. There is no limit on table size, which means you can store any amount of data.
 6.  DynamoDB synchronously replicates your data across three facilities in an AWS Region to ensure redundancy and availability. So you’re protected from any chaos caused by any events that would temporarily disrupt connections to an Availability Zone
 
-For more information, [https://aws.amazon.com/dynamodb.](https://aws.amazon.com/dynamodb.)
+For more information, [https://aws.amazon.com/dynamodb](https://aws.amazon.com/dynamodb).
 
 ## MONITORING APPLICATION :
 
@@ -419,8 +419,8 @@ To optimize costs, you want to establish best practices for cost management, and
 
 Sources used to write this blog,
 
-1.  [https://www.coursera.org/learn/aws-fundamentals-going-cloud-native/home/welcome](https://www.coursera.org/learn/aws-fundamentals-going-cloud-native/home/welcome)
+1.  [https://web.archive.org/web/20200704010705/https://www.coursera.org/learn/aws-fundamentals-going-cloud-native/home/welcome](https://web.archive.org/web/20200704010705/https://www.coursera.org/learn/aws-fundamentals-going-cloud-native/home/welcome)
 2.  [https://aws.amazon.com/training/](https://aws.amazon.com/training/)
-3.  [https://docs.aws.amazon.com/index.html?nc2=h\_ql\_doc](https://docs.aws.amazon.com/index.html?nc2=h_ql_doc)
+3.  [https://docs.aws.amazon.com/index.html?nc2=h\_ql\_doc](https://docs.aws.amazon.com/?nc2=h_ql_doc)
 
 Next blog in the series : [https://programmerprodigy.code.blog/2020/06/03/aws-fundamentals-addressing-security-risk/](/blogs/aws-fundamentals-addressing-security-risk/)

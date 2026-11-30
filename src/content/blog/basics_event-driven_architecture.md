@@ -57,7 +57,7 @@ With a few clicks in the AWS Management Console, you can create REST and Web Soc
 
 _[Image no longer available]_
 
-_Credits: [https://docs.aws.amazon.com/whitepapers/latest/microservices-on-aws/images/image3.png](https://docs.aws.amazon.com/whitepapers/latest/microservices-on-aws/images/image3.png)_
+_Credits: [https://web.archive.org/web/20210210132604/https://docs.aws.amazon.com/whitepapers/latest/microservices-on-aws/images/image3.png](https://web.archive.org/web/20210210132604/https://docs.aws.amazon.com/whitepapers/latest/microservices-on-aws/images/image3.png)_
 
 **For more information regarding the implementation of Amazon API Gateway.**
 

@@ -2,7 +2,14 @@ import { mkdtemp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promis
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { fetchGitHubDocs, readLocalDocs, writeSnapshot } from '../scripts/sync-docsbot';
+import {
+  fetchGitHubAssets,
+  fetchGitHubDocs,
+  readLocalAssets,
+  readLocalDocs,
+  writeAssets,
+  writeSnapshot
+} from '../scripts/sync-docsbot';
 import { resolveDocsNav } from '../src/data/docsbot-nav';
 import { isNavActive } from '../src/lib/nav';
 import {
@@ -217,6 +224,59 @@ describe('sync', () => {
         destination
       )
     ).toBe('docsbot docs unchanged (2 pages).');
+  });
+});
+
+describe('images', () => {
+  it('links images in the docs folder to their copies under /docsbot', () => {
+    const published = new Set(['getting-started.md']);
+    const assets = new Set(['images/how-docsbot-works.svg']);
+    expect(
+      rewriteTarget('images/how-docsbot-works.svg', 'getting-started.md', published, assets)
+    ).toBe('/docsbot/images/how-docsbot-works.svg');
+    expect(
+      rewriteTarget('../images/how-docsbot-works.svg', 'solutions/check.md', published, assets)
+    ).toBe('/docsbot/images/how-docsbot-works.svg');
+    // an image that is not copied still goes to GitHub
+    expect(rewriteTarget('missing.png', 'getting-started.md', published, assets)).toBe(
+      'https://github.com/kakabisht/Docs-toolkit/blob/main/docs/missing.png'
+    );
+  });
+
+  it('reads and copies images, replacing the previous copies', async () => {
+    const repo = await temporaryDirectory();
+    await mkdir(join(repo, 'docs', 'images'), { recursive: true });
+    await writeFile(join(repo, 'docs', 'README.md'), '# Docs\n');
+    await writeFile(join(repo, 'docs', 'images', 'a.svg'), '<svg/>');
+    const assets = await readLocalAssets(repo);
+    expect(assets.map((a) => a.path)).toEqual(['images/a.svg']);
+
+    const destination = join(await temporaryDirectory(), 'public-docsbot');
+    await mkdir(destination, { recursive: true });
+    await writeFile(join(destination, 'stale.png'), '');
+    expect(await writeAssets(assets, destination)).toBe(1);
+    expect(await readdir(destination)).toEqual(['images']);
+    expect(await readFile(join(destination, 'images', 'a.svg'), 'utf8')).toBe('<svg/>');
+  });
+
+  it('reads images under docs/ from GitHub', async () => {
+    const fake = (async (input: string | URL | Request) => {
+      const url = String(input);
+      if (url.includes('/git/trees/')) {
+        return Response.json({
+          tree: [
+            { path: 'docs/README.md', type: 'blob' },
+            { path: 'docs/images/a.svg', type: 'blob' },
+            { path: 'logo.png', type: 'blob' }
+          ]
+        });
+      }
+      return new Response('<svg/>');
+    }) as typeof fetch;
+    const assets = await fetchGitHubAssets(fake);
+    expect(assets.map((a) => [a.path, new TextDecoder().decode(a.data)])).toEqual([
+      ['images/a.svg', '<svg/>']
+    ]);
   });
 });
 

@@ -10,7 +10,7 @@ imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2020/08/16/introduction-to-redux/"
 ---
 
-Hi, I took this course on [Front-End Web Development with React](https://www.coursera.org/learn/front-end-react/home/welcome) by The Hong Kong University of Science and Technology, so this is a gist of that course.
+Hi, I took this course on [Front-End Web Development with React](https://web.archive.org/web/20200810062715/https://www.coursera.org/learn/front-end-react/home/welcome) by The Hong Kong University of Science and Technology, so this is a gist of that course.
 
 **This Blog is pretty Theoretical, So kindly refer for more information links along with [documentation of Redux](https://redux.js.org/faq/react-redux/).**
 
@@ -56,7 +56,7 @@ It is a suggestion idea or a pattern for you to organize your code, and not nece
 
 ### Introduction to Redux
 
-Redux derives a lot of its ideas also from the Flux architecture but it is a realization of the Flux architecture. Now, let’s talk about Redux, and how we can make use of it with a react application. Now, Redux was proposed by [Dan Abramo](https://twitter.com/dan_abramov)[v](https://twitter.com/dan_abramov). In one of his talks, in Riyadh, Europe, a project where he was trying to demonstrate ideas about time-travel debugging, and so on, and so he created this framework to demonstrate his idea, and then it ended up being very popular, as a Flux-like approach for a react application. Inspired by all these, Redux was suggested as an approach for structuring your react application.
+Redux derives a lot of its ideas also from the Flux architecture but it is a realization of the Flux architecture. Now, let’s talk about Redux, and how we can make use of it with a react application. Now, Redux was proposed by [Dan Abramo](https://web.archive.org/web/20200905173228/https://twitter.com/dan_abramov)[v](https://web.archive.org/web/20200905173228/https://twitter.com/dan_abramov). In one of his talks, in Riyadh, Europe, a project where he was trying to demonstrate ideas about time-travel debugging, and so on, and so he created this framework to demonstrate his idea, and then it ended up being very popular, as a Flux-like approach for a react application. Inspired by all these, Redux was suggested as an approach for structuring your react application.
 
 **Redux is a general approach that supports a way of managing store, unidirectional flow that is characteristic of the Flux architecture and much more.**
 
@@ -72,7 +72,7 @@ The three main principles of Redux as stated by Dan Abramov,
 
 For more information,
 
-[**https://redux.js.org/introduction/three-principles/**](https://redux.js.org/introduction/three-principles/)
+[**https://redux.js.org/understanding/thinking-in-redux/three-principles**](https://redux.js.org/understanding/thinking-in-redux/three-principles)
 
 ### The Redux Approach
 
@@ -149,10 +149,10 @@ We need to set up the reducer function because our store needs to know what to d
 **For more information,**
 
 1.  [React and Redux](https://redux.js.org/)
-2.  [Redux Basics Documentation](https://redux.js.org/basics)
-3.  [The Flux Architecture](https://facebook.github.io/flux/)
+2.  [Redux Basics Documentation](https://redux.js.org/tutorials/fundamentals/part-1-overview)
+3.  [The Flux Architecture](https://github.com/facebookarchive/flux)
 4.  [Redux Tutorials](https://github.com/markerikson/react-redux-links/blob/master/redux-tutorials.md)
-5.  [Flux Architecture In Depth Overview](https://facebook.github.io/flux/docs/in-depth-overview.html#content)
+5.  [Flux Architecture In Depth Overview](https://web.archive.org/web/20190404142444/https://facebook.github.io/flux/docs/in-depth-overview.html#content)
 
 ### React Redux form
 
@@ -218,8 +218,8 @@ Say, for example, you are on a view and you’re filling out a form and then you
 
 1.  [React Redux Form Documentation](https://davidkpiano.github.io/react-redux-form/docs.html)
 2.  [The boring React Redux forms](https://medium.com/@steida/the-boring-react-redux-forms-a15ee8a6b52b)
-3.  [How to populate react-redux-form with dynamic default values](https://swizec.com/blog/populate-react-redux-form-dynamic-default-values/swizec/8158)
-4.  [Should you store your form state in Redux?](https://goshakkk.name/should-i-put-form-state-into-redux/)
+3.  [How to populate react-redux-form with dynamic default values](https://swizec.com/blog/how-to-populate-reactreduxform-with-dynamic-default-values)
+4.  [Should you store your form state in Redux?](https://goshacmd.com/should-i-put-form-state-into-redux/)
 
 ### Redux Actions
 
@@ -247,9 +247,9 @@ So, when you submit the comment, you’ll see that the submission of the comment
 
 **For more information**
 
-1.  [Redux Actions](https://redux.js.org/basics/actions)
-2.  [Redux Reducers](https://redux.js.org/basics/reducers)
-3.  [Redux Usage with React](https://redux.js.org/basics/usage-with-react)
+1.  [Redux Actions](https://redux.js.org/tutorials/fundamentals/part-2-concepts-data-flow)
+2.  [Redux Reducers](https://redux.js.org/tutorials/fundamentals/part-3-state-actions-reducers)
+3.  [Redux Usage with React](https://redux.js.org/tutorials/fundamentals/part-5-ui-react)
 
 ### Redux Thunk
 
@@ -275,9 +275,9 @@ The logger middleware that we have put into our application. How does the logger
 
 **For more information,**
 
-1.  [Redux Middleware](https://redux.js.org/advanced/middleware)
-2.  [Redux Thunk](https://github.com/gaearon/redux-thunk)
-3.  [Redux Logger](https://github.com/evgenyrodionov/redux-logger)
+1.  [Redux Middleware](https://redux.js.org/tutorials/fundamentals/part-4-store#middleware)
+2.  [Redux Thunk](https://github.com/reduxjs/redux-thunk)
+3.  [Redux Logger](https://github.com/LogRocket/redux-logger)
 4.  [React-redux-form](https://davidkpiano.github.io/react-redux-form/docs.html)
 
 ### Setting up a Server using json-server
@@ -299,7 +299,7 @@ To start json-server,
 For more information,
 
 -   [json-server](https://github.com/typicode/json-server)
--   [Creating Demo APIs with json-server](https://egghead.io/lessons/nodejs-creating-demo-apis-with-json-server)
+-   [Creating Demo APIs with json-server](https://egghead.io/lessons/javascript-creating-demo-apis-with-json-server)
 -   [JSON](http://www.json.org/)
 
 ![](/blogs/introduction-to-redux/image-14.webp)
@@ -397,11 +397,11 @@ Now if the server explicitly or if in communicating with the server you experien
 
 **For more information,**
 
-1.  [JavaScript Promise](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Promise)
+1.  [JavaScript Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)
 2.  [JS Promise (Part 1 – Basics)](https://medium.com/@ramsunvtech/promises-of-promise-part-1-53f769245a53)
-3.  [JavaScript Promises for Dummies](https://scotch.io/tutorials/javascript-promises-for-dummies)
-4.  [JavaScript Promises: an Introduction](https://developers.google.com/web/fundamentals/getting-started/primers/promises)
-5.  [Introduction to fetch()](https://developers.google.com/web/updates/2015/03/introduction-to-fetch)
+3.  [JavaScript Promises for Dummies](https://www.digitalocean.com/community/tutorials/understanding-javascript-promises)
+4.  [JavaScript Promises: an Introduction](https://web.archive.org/web/20170924045548/https://developers.google.com/web/fundamentals/getting-started/primers/promises)
+5.  [Introduction to fetch()](https://web.dev/articles/introduction-to-fetch)
 6.  [Using Fetch](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)
 7.  [Fetch vs. Axios.js for making http requests](https://medium.com/@thejasonfile/fetch-vs-axios-js-for-making-http-requests-2b261cdd3af5)
 
@@ -447,23 +447,23 @@ The transition group is the component that the React-transition-group supports. 
 
 For more information,
 
-1.  [Animation Add-Ons](https://reactjs.org/docs/animation.html)
+1.  [Animation Add-Ons](https://legacy.reactjs.org/docs/animation.html)
 2.  [react-transition-group](https://github.com/reactjs/react-transition-group)
 3.  [React Transition Group Documents](https://reactcommunity.org/react-transition-group/)
-4.  [react-animation-components](https://github.com/unruffledBeaver/react-animation-components)
-5.  [How to build animated microinteractions in React](https://medium.freecodecamp.org/how-to-build-animated-microinteractions-in-react-aab1cb9fe7c8)
+4.  [react-animation-components](https://github.com/chrisjcodes/react-animation-components)
+5.  [How to build animated microinteractions in React](https://www.freecodecamp.org/news/how-to-build-animated-microinteractions-in-react-aab1cb9fe7c8)
 6.  [UI Animations with React — The Right Way](https://medium.com/@joethedave/achieving-ui-animations-with-react-the-right-way-562fa8a91935)
 7.  [React Animations in Depth](https://medium.com/react-native-training/react-animations-in-depth-433e2b3f0e8e)
 8.  [What’s the most developer-friendly React animation library?](https://www.freshtilledsoil.com/whats-the-most-developer-friendly-react-animation-library/)
 9.  [Amazing React animation with react-pose](https://medium.com/@joomiguelcunha/amazing-react-animation-with-react-pose-3b67d9eb6e07)
-10.  [Redux Actions](https://redux.js.org/basics/actions)
-11.  [Redux Reducers](https://redux.js.org/basics/reducers)
-12.  [Redux Usage with React](https://redux.js.org/basics/usage-with-react)
+10.  [Redux Actions](https://redux.js.org/tutorials/fundamentals/part-2-concepts-data-flow)
+11.  [Redux Reducers](https://redux.js.org/tutorials/fundamentals/part-3-state-actions-reducers)
+12.  [Redux Usage with React](https://redux.js.org/tutorials/fundamentals/part-5-ui-react)
 13.  [Cross-Fetch](https://github.com/lquixada/cross-fetch)
-14.  [Animation Add-Ons](https://reactjs.org/docs/animation.html)
+14.  [Animation Add-Ons](https://legacy.reactjs.org/docs/animation.html)
 15.  [react-transition-group](https://github.com/reactjs/react-transition-group)
 16.  [React Transition Group Documents](https://reactcommunity.org/react-transition-group/)
-17.  [react-animation-components](https://github.com/unruffledBeaver/react-animation-components)
+17.  [react-animation-components](https://github.com/chrisjcodes/react-animation-components)
 
 ### Introduction to Webpack
 
@@ -488,8 +488,8 @@ There are four concepts that are important for us to understand on how Webpack w
 
 **For more information,**
 
-1.  [Webpack: an Introduction](https://angular.io/docs/ts/latest/guide/webpack.html)
-2.  [create-react-app Build](https://github.com/facebook/create-react-app/blob/master/packages/react-scripts/template/README.md#npm-run-build)
+1.  [Webpack: an Introduction](https://v5.angular.io/guide/webpack)
+2.  [create-react-app Build](https://github.com/react/create-react-app/blob/main/packages/react-scripts/template/README.md#npm-run-build)
 3.  [Webpack](https://webpack.js.org/concepts/)
 4.  [Webpack on Github](https://webpack.github.io/)
 

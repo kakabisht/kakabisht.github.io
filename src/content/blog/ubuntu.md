@@ -30,10 +30,10 @@ _credits :[https://www.tutorialspoint.com/operating\_system/os\_linux.htm](https
 #### There are several variants of Ubuntu for specific uses:
 
 1.  Ubuntu Server Edition
-2.  Ubuntu Studio, for [multimedia](https://whatis.techtarget.com/definition/multimedia) application
-3.  Kubuntu, a version that employs [KDE](https://whatis.techtarget.com/definition/K-Desktop-Environment-KDE) (Kool Desktop Environment) instead of GNOME
+2.  Ubuntu Studio, for [multimedia](https://web.archive.org/web/20191117235410/https://whatis.techtarget.com/definition/multimedia) application
+3.  Kubuntu, a version that employs [KDE](https://web.archive.org/web/20200425211718/https://whatis.techtarget.com/definition/K-Desktop-Environment-KDE) (Kool Desktop Environment) instead of GNOME
 4.  Xubuntu, for computers with limited processing power
-5.  [JeOS](https://whatis.techtarget.com/definition/JeOS-just-enough-operating-system) (just enough OS), a lightweight version for [virtual appliances.](https://searchservervirtualization.techtarget.com/definition/virtual-appliance)
+5.  [JeOS](https://web.archive.org/web/20191210183919/https://whatis.techtarget.com/definition/JeOS-just-enough-operating-system) (just enough OS), a lightweight version for [virtual appliances.](https://www.techtarget.com/news/virtual-appliance/861557/)
 
 #### Features Of Ubuntu 18.04
 

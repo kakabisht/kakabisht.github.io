@@ -27,7 +27,7 @@ AWS Organizations provide a means of centrally managing and categorizing multipl
 
 _[Image no longer available]_
 
-_Credits: [https://docs.aws.amazon.com/organizations/latest/userguide/images/BasicOrganization.png](https://docs.aws.amazon.com/organizations/latest/userguide/images/BasicOrganization.png)_
+_Credits: [https://web.archive.org/web/20210213160726/https://docs.aws.amazon.com/organizations/latest/userguide/images/BasicOrganization.png](https://web.archive.org/web/20210213160726/https://docs.aws.amazon.com/organizations/latest/userguide/images/BasicOrganization.png)_
 
 **_Q.What benefits can this bring to your AWS environment?_**
 
@@ -61,7 +61,7 @@ The following elements are not affected by SCPs:
 
 _[Image no longer available]_
 
-_Credits: [https://image.slidesharecdn.com/aws-organizations-ny-6b5a7e05-e240-4a98-aee9-8b7b564fdd3e-338184367-180612165328/95/introduction-to-aws-organizations-4-638.jpg?cb=1528822425](https://image.slidesharecdn.com/aws-organizations-ny-6b5a7e05-e240-4a98-aee9-8b7b564fdd3e-338184367-180612165328/95/introduction-to-aws-organizations-4-638.jpg?cb=1528822425)_
+_Credits: [https://web.archive.org/web/20240202151655/https://image.slidesharecdn.com/aws-organizations-ny-6b5a7e05-e240-4a98-aee9-8b7b564fdd3e-338184367-180612165328/95/introduction-to-aws-organizations-4-638.jpg?cb=1528822425](https://web.archive.org/web/20240202151655/https://image.slidesharecdn.com/aws-organizations-ny-6b5a7e05-e240-4a98-aee9-8b7b564fdd3e-338184367-180612165328/95/introduction-to-aws-organizations-4-638.jpg?cb=1528822425)_
 
 **_For more information about Organizations in AWS Cloud,_**
 
@@ -97,7 +97,7 @@ The Billing Dashboard provides graphs that show the overall cost and usage for t
 
 _[Image no longer available]_
 
-_Credits: [https://blog.newrelic.com/wp-content/uploads/AWS-Overview-Dashboard-1.png](https://blog.newrelic.com/wp-content/uploads/AWS-Overview-Dashboard-1.png)_
+_Credits: [https://web.archive.org/web/20190714190449/https://blog.newrelic.com/wp-content/uploads/AWS-Overview-Dashboard-1.png](https://web.archive.org/web/20190714190449/https://blog.newrelic.com/wp-content/uploads/AWS-Overview-Dashboard-1.png)_
 
 **_3.AWS Cost Explorer:_**
 

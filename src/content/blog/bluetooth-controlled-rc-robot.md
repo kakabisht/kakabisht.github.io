@@ -59,7 +59,7 @@ _[Image no longer available]_
 
 **It can also be used in fun ways :**
 
-[https://blog.seeedstudio.com/wp-content/uploads/2019/12/firebending.mp4](https://blog.seeedstudio.com/wp-content/uploads/2019/12/firebending.mp4)
+[https://www.seeedstudio.com/blog/wp-content/uploads/2019/12/firebending.mp4](https://www.seeedstudio.com/blog/wp-content/uploads/2019/12/firebending.mp4)
 
 **2\. Architecture of Arduino / Raspberry Pi :**
 
@@ -105,19 +105,19 @@ _[Image no longer available]_
 
 **3\. Kit details:**
 
-**1.**[**Car chassis**](https://www.amazon.in/Smart-Car-Chassis-Transparent-Racing/dp/B01MT9Z9QB/ref=pd_sbs_328_4/259-5626023-2863660?_encoding=UTF8&pd_rd_i=B01MT9Z9QB&pd_rd_r=5bebff82-2a6d-4780-96a7-8193dbb865f3&pd_rd_w=6ZR5Z&pd_rd_wg=nnFwl&pf_rd_p=fbf43daf-8fb3-47b5-9deb-ae9cce3969a9&pf_rd_r=QE9YP651HAYX6AEVMQ1K&psc=1&refRID=QE9YP651HAYX6AEVMQ1K) 
+**1.**[**Car chassis**](https://www.amazon.in/Robocraze-Transparent-double-layer-transparent-mounting/dp/B01MT9Z9QB) 
 
 _[Image no longer available]_
 
-**2\.** [**Arduino UNO**](https://www.amazon.in/gp/product/B00H1HR576/ref=ppx_yo_dt_b_asin_title_o02_s00?ie=UTF8&psc=1)**:**
+**2\.** [**Arduino UNO**](https://www.amazon.in/Development-Board-ATmega328P-ATmega16U2-Arduino/dp/B00H1HR576)**:**
 
 _[Image no longer available]_
 
-**3\.** [**L298 motor drive**](https://www.amazon.in/Robodo-Electronics-Motor-Driver-Module/dp/B00N4KWYDE/ref=sr_1_1?keywords=3.+l298+motor+driver&qid=1582955114&s=industrial&sr=1-1)
+**3\.** [**L298 motor drive**](https://www.amazon.in/Robodo-Electronics-Motor-Driver-Module/dp/B00N4KWYDE?s=bazaar)
 
 _[Image no longer available]_
 
-**4.** [**Hc-05 bluetooth module**](https://www.amazon.in/ePro-Labs-WLC-0002-Bluetooth-Module/dp/B01AJVQQY8/ref=sr_1_4?keywords=Hc-05+bluetooth+module&qid=1582955140&s=industrial&sr=1-4)
+**4.** [**Hc-05 bluetooth module**](https://www.amazon.in/ePro-Labs-WLC-0002-Bluetooth-Module/dp/B01AJVQQY8?s=bazaar)
 
 _[Image no longer available]_
 

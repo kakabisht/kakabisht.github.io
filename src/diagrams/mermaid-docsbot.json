@@ -1,0 +1,10 @@
+{
+  "theme": "base",
+  "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif",
+  "themeVariables": {
+    "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif",
+    "fontSize": "14px",
+    "lineColor": "#64748b"
+  },
+  "flowchart": { "curve": "basis", "nodeSpacing": 35, "rankSpacing": 55, "wrappingWidth": 320 }
+}

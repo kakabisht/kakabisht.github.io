@@ -159,7 +159,7 @@
   }
 }
 
-/* diagrams drawn in a light and a dark version (see src/diagrams/) */
+/* diagrams (see src/diagrams/); some come in a light and a dark version */
 .prose .diagram {
   margin: 8px 0 24px;
 }

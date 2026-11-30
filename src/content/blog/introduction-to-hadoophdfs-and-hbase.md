@@ -154,7 +154,7 @@ HBase is a data model similar to Google’s big table designed to provide quick 
 
 _[Image no longer available]_
 
-_Credits: [https://www.yiibai.com/uploads/allimg/141225/1-1412250H30NV.jpg](https://www.yiibai.com/uploads/allimg/141225/1-1412250H30NV.jpg)_
+_Credits: [https://web.archive.org/web/20230429220806/https://www.yiibai.com/uploads/allimg/141225/1-1412250H30NV.jpg](https://web.archive.org/web/20230429220806/https://www.yiibai.com/uploads/allimg/141225/1-1412250H30NV.jpg)_
 
 #### Storage mechanism Mechanism in HBase?
 
@@ -209,4 +209,4 @@ Zookeeper is an open source project that provides services like maintaining conf
 #### _For more information on Hadoop,_
 
 1.  [7 real-life use cases of Hadoop](https://www.mrc-productivity.com/blog/2015/06/7-real-life-use-cases-of-hadoop/)
-2.  [12 Hadoop case studies](https://www.computerworld.com/article/3412201/12-hadoop-case-studies-in-the-enterprise.html)
+2.  [12 Hadoop case studies](https://web.archive.org/web/20210419050037/https://www.computerworld.com/article/3412201/12-hadoop-case-studies-in-the-enterprise.html)

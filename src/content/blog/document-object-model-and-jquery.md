@@ -124,7 +124,7 @@ There are many, many possible events!
 -   Drags
 -   Much More!
 
-For more information, [https://developer.mozilla.org/en-US/docs/Web/Events](https://developer.mozilla.org/en-US/docs/Web/Events)
+For more information, [https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Events](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Events)
 
 For example,
 
@@ -174,7 +174,7 @@ When jQuery was created, the more robust and convenient methods such as .querySe
 
 ##### So how do we get jQuery?
 
-1.Link a CDN hosted file (like we did for bootstrap), [https://code.jquery.com/](https://code.jquery.com/)
+1.Link a CDN hosted file (like we did for bootstrap), [https://releases.jquery.com/](https://releases.jquery.com/)
 
 ```
 <script

@@ -252,7 +252,7 @@ _Credits: [https://www.rff.com/state\_transition.png](/blogs/things-to-know-abou
 
 _[Image no longer available]_
 
-_Credits: [https://docs.staruml.io/~/files/v0/b/gitbook-28427.appspot.com/o/assets%2F-L9shwSMiocGHpSKcbss%2F-MICpv2W3FHxeed38k3m%2F-MICxAvMSYxvy5EHLMAo%2FBank%20ATM!State%20Model!Bank%20ATM!Bank%20ATM%20State%20Model\_21.png?alt=media&token=34d5dac0-6257-4921-82cd-d947569068d4](https://docs.staruml.io/~/files/v0/b/gitbook-28427.appspot.com/o/assets%2F-L9shwSMiocGHpSKcbss%2F-MICpv2W3FHxeed38k3m%2F-MICxAvMSYxvy5EHLMAo%2FBank%20ATM!State%20Model!Bank%20ATM!Bank%20ATM%20State%20Model_21.png?alt=media&token=34d5dac0-6257-4921-82cd-d947569068d4)_
+_Credits: [https://docs.staruml.io/~/files/v0/b/gitbook-28427.appspot.com/o/assets%2F-L9shwSMiocGHpSKcbss%2F-MICpv2W3FHxeed38k3m%2F-MICxAvMSYxvy5EHLMAo%2FBank%20ATM!State%20Model!Bank%20ATM!Bank%20ATM%20State%20Model\_21.png?alt=media&token=34d5dac0-6257-4921-82cd-d947569068d4](https://web.archive.org/web/20240429035635/https://docs.staruml.io/~/files/v0/b/gitbook-28427.appspot.com/o/assets%2F-L9shwSMiocGHpSKcbss%2F-MICpv2W3FHxeed38k3m%2F-MICxAvMSYxvy5EHLMAo%2FBank%20ATM!State%20Model!Bank%20ATM!Bank%20ATM%20State%20Model_21.png?alt=media&token=34d5dac0-6257-4921-82cd-d947569068d4)_
 
 State transition diagram represents the behaviour of a system by depicting its states and the events that cause the system to change state. Indicates what actions are taken as a consequence of a particular event.
 
@@ -306,7 +306,7 @@ Realisation is a relationship between two set of model elements. Where one repre
 
 _[Image no longer available]_
 
-_Credits: [https://docs.staruml.io/~/files/v0/b/gitbook-28427.appspot.com/o/assets%2F-L9shwSMiocGHpSKcbss%2F-MICfloroR-\_rpQ\_tmjE%2F-MICi2nwCTedxQZXrWJ4%2FComponents.png?alt=media&token=e97a6d98-02f2-4bfa-a7c2-d7809c7b660b](https://docs.staruml.io/~/files/v0/b/gitbook-28427.appspot.com/o/assets%2F-L9shwSMiocGHpSKcbss%2F-MICfloroR-_rpQ_tmjE%2F-MICi2nwCTedxQZXrWJ4%2FComponents.png?alt=media&token=e97a6d98-02f2-4bfa-a7c2-d7809c7b660b)_
+_Credits: [https://docs.staruml.io/~/files/v0/b/gitbook-28427.appspot.com/o/assets%2F-L9shwSMiocGHpSKcbss%2F-MICfloroR-\_rpQ\_tmjE%2F-MICi2nwCTedxQZXrWJ4%2FComponents.png?alt=media&token=e97a6d98-02f2-4bfa-a7c2-d7809c7b660b](https://web.archive.org/web/20240429035530/https://docs.staruml.io/~/files/v0/b/gitbook-28427.appspot.com/o/assets%2F-L9shwSMiocGHpSKcbss%2F-MICfloroR-_rpQ_tmjE%2F-MICi2nwCTedxQZXrWJ4%2FComponents.png?alt=media&token=e97a6d98-02f2-4bfa-a7c2-d7809c7b660b)_
 
 There are two types of Assembly connectors:
 

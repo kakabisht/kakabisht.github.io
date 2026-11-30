@@ -30,7 +30,7 @@ Since it doesn’t use a predefined schema that is enforced by a database engine
 
 ![](/blogs/introduction-to-columnar-value-data-store-along-with-use-cases/schemaless.webp)
 
-_Credits: [https://www.flyingmachinestudios.com/assets/images/posts/datomic/schCredits](https://www.flyingmachinestudios.com/assets/images/posts/datomic/schCredits): [https://www.flyingmachinestudios.com/assets/images/posts/datomic/schemaless.pngemaless.png](https://www.flyingmachinestudios.com/assets/images/posts/datomic/schemaless.pngemaless.png)_
+_Credits: [https://www.flyingmachinestudios.com/assets/images/posts/datomic/schemaless.png](https://web.archive.org/web/20240116050156/https://www.flyingmachinestudios.com/assets/images/posts/datomic/schemaless.png)_
 
 **_NoSQL databases are popular with developers because they do not require an upfront schema design; they are able to build code without waiting for a database to be designed and built._**
 
@@ -116,8 +116,8 @@ Cassandra explicitly chooses not to implement operations that require cross part
 
 #### _For more information on Apache Cassandra,_
 
-1.  [https://cassandra.apache.org/cassandra-basics/](https://cassandra.apache.org/cassandra-basics/)
-2.  [https://www.scylladb.com/resources/introduction-to-apache-cassandra/](https://www.scylladb.com/resources/introduction-to-apache-cassandra/)
+1.  [https://cassandra.apache.org/_/cassandra-basics.html](https://cassandra.apache.org/_/cassandra-basics.html)
+2.  [https://www.scylladb.com/learn/apache-cassandra/introduction-to-apache-cassandra/](https://www.scylladb.com/learn/apache-cassandra/introduction-to-apache-cassandra/)
 
 ### _B.Google Big table:_
 
@@ -125,7 +125,7 @@ BigTable is a distributed storage system that is structured as a large table. it
 
 _[Image no longer available: Bigtable storage model diagram]_
 
-_Credits: [https://cloud.google.com/bigtable/docs/overview](https://cloud.google.com/bigtable/docs/overview)_
+_Credits: [https://docs.cloud.google.com/bigtable/docs/overview](https://docs.cloud.google.com/bigtable/docs/overview)_
 
 **IT stores data in massively scalable tables, each of which is a sorted key/value map. The table is composed of _rows_, each of which typically describes a single entity, and _columns_, which contain individual values for each row. Each row/column intersection can contain multiple _cells_.**
 
@@ -190,7 +190,7 @@ _Credits: [https://i1.wp.com/theanalyticsjournal.com/wp-content/uploads/2017/09/
 #### for more information on google big table,
 
 1.  [https://database.guide](https://database.guide)
-2.  [https://cloud.google.com/bigtable/docs/overview](https://cloud.google.com/bigtable/docs/overview)
+2.  [https://docs.cloud.google.com/bigtable/docs/overview](https://docs.cloud.google.com/bigtable/docs/overview)
 
 **_Another example of columnar database is Hadoop, but to understand HBase you have to understand HDFS. It was a complete blog in itself,_**
 

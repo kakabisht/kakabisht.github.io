@@ -41,7 +41,7 @@ While our software for detecting phishing attacks is improving, phishing attacks
 
 _[Image no longer available]_
 
-_Credits: [https://now.symassets.com/content/dam/norton/global/images/non-product/misc/tlc/image2-common-type-of-phishing.png](https://now.symassets.com/content/dam/norton/global/images/non-product/misc/tlc/image2-common-type-of-phishing.png)_
+_Credits: [https://web.archive.org/web/20211023085059/https://now.symassets.com/content/dam/norton/global/images/non-product/misc/tlc/image2-common-type-of-phishing.png](https://web.archive.org/web/20211023085059/https://now.symassets.com/content/dam/norton/global/images/non-product/misc/tlc/image2-common-type-of-phishing.png)_
 
 Apart from these, there are Vishing(Smishing but for voice calls), Evil Twin phishing( create a fake WiFi network to duplicate an original WiFi network to extract information using the fake network.), Social Media Phishing, and Search Engine Phishing.
 
@@ -77,8 +77,8 @@ Having a reliable antivirus is the next best option. It will provide you with a 
 
 **For further information & stats on the phishing attacks,**
 
-1.  [https://www.tessian.com/blog/phishing-statistics-2020/](https://www.tessian.com/blog/phishing-statistics-2020/)
-2.  [https://hostingtribunal.com/blog/phishing-statistics/](https://hostingtribunal.com/blog/phishing-statistics/)
+1.  [https://web.archive.org/web/20211231155323/https://www.tessian.com/blog/phishing-statistics-2020/](https://web.archive.org/web/20211231155323/https://www.tessian.com/blog/phishing-statistics-2020/)
+2.  [https://web.archive.org/web/20211021075121/https://hostingtribunal.com/blog/phishing-statistics/](https://web.archive.org/web/20211021075121/https://hostingtribunal.com/blog/phishing-statistics/)
 
 **Papers Referred to understand Phishing attacks:**
 

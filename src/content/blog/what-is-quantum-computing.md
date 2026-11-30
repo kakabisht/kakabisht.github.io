@@ -35,7 +35,7 @@ Quantum computing is essentially harnessing and exploiting the laws of quantum m
 
 _[Image no longer available]_
 
-_Credits: [https://qt.eu/app/uploads/2018/11/entanglement.png](https://qt.eu/app/uploads/2018/11/entanglement.png)_
+_Credits: [https://web.archive.org/web/20201229154109/https://qt.eu//app/uploads/2018/11/entanglement.png](https://web.archive.org/web/20201229154109/https://qt.eu//app/uploads/2018/11/entanglement.png)_
 
 #### Q._How can these terms help in quantum computers?_
 
@@ -51,7 +51,7 @@ _Credits: [https://q-edu-lab.com/wp-content/uploads/2019/09/Bit-vs-qubit-states-
 
 _[Image no longer available]_
 
-_Credits: [https://qiskit.org/documentation/\_images/quantum\_interference.png](https://qiskit.org/documentation/_images/quantum_interference.png)_
+_Credits: [https://qiskit.org/documentation/\_images/quantum\_interference.png](https://web.archive.org/web/20211210150234/https://qiskit.org/documentation/_images/quantum_interference.png)_
 
 **Algorithms can use interference effects to make the wrong answers cancel out quickly and give us a high probability of measuring the right answer. This is the idea behind quantum computing.**
 
@@ -123,13 +123,13 @@ Its first argument is called the control and its second is called the target, co
 
 ![](/blogs/what-is-quantum-computing/image-2.webp)
 
-_Credits: [https://techcommunity.microsoft.com/t5/educator-developer-blog/quantum-gates-and-circuits-the-crash-course/ba-p/380463](https://techcommunity.microsoft.com/t5/educator-developer-blog/quantum-gates-and-circuits-the-crash-course/ba-p/380463)_
+_Credits: [https://techcommunity.microsoft.com/blog/educatordeveloperblog/quantum-gates-and-circuits-the-crash-course/380463](https://techcommunity.microsoft.com/blog/educatordeveloperblog/quantum-gates-and-circuits-the-crash-course/380463)_
 
 Another useful gate is the three-input/output Tofoli gate or controlled-controlled-NOT. It negates the third qubit if and only if the first two qubits are both 1
 
 ![](/blogs/what-is-quantum-computing/image-3.webp)
 
-_Credits: [https://techcommunity.microsoft.com/t5/educator-developer-blog/quantum-gates-and-circuits-the-crash-course/ba-p/380463](https://techcommunity.microsoft.com/t5/educator-developer-blog/quantum-gates-and-circuits-the-crash-course/ba-p/380463)_
+_Credits: [https://techcommunity.microsoft.com/blog/educatordeveloperblog/quantum-gates-and-circuits-the-crash-course/380463](https://techcommunity.microsoft.com/blog/educatordeveloperblog/quantum-gates-and-circuits-the-crash-course/380463)_
 
 #### _**Q.What do you mean by Quantum Circuits?**_
 
@@ -145,7 +145,7 @@ _The circuit represents a sequence of unitary operations on a quantum register r
 
 _[Image no longer available]_
 
-_Credits: [https://www.ibm.com/blogs/research/wp-content/uploads/2018/08/Quantum\_circuit\_compilation.png](https://www.ibm.com/blogs/research/wp-content/uploads/2018/08/Quantum_circuit_compilation.png)_
+_Credits: [https://www.ibm.com/blogs/research/wp-content/uploads/2018/08/Quantum\_circuit\_compilation.png](https://web.archive.org/web/20220402091259/https://www.ibm.com/blogs/research/wp-content/uploads/2018/08/Quantum_circuit_compilation.png)_
 
 #### Q.What are Applications of quantum computing?
 
@@ -172,7 +172,7 @@ I am still working on publishing my literature review, please reach out to me if
 
 1.  [https://arcb.csc.ncsu.edu/~mueller/qc/qc18-2/qc18/readings/quantum\_circuits\_part1.pdf](https://arcb.csc.ncsu.edu/~mueller/qc/qc18-2/qc18/readings/quantum_circuits_part1.pdf)
 2.  [https://web.eecs.utk.edu/~bmaclenn/Classes/494-UC/handouts/LNUC-III.C.2-5.pdf](https://web.eecs.utk.edu/~bmaclenn/Classes/494-UC/handouts/LNUC-III.C.2-5.pdf)
-3.  [https://docs.microsoft.com/en-us/azure/quantum/overview-qdk](https://docs.microsoft.com/en-us/azure/quantum/overview-qdk)
-4.  [https://docs.microsoft.com/en-us/learn/paths/quantum-computing-fundamentals/](https://docs.microsoft.com/en-us/learn/paths/quantum-computing-fundamentals/)
-5.  [**https://www.ibm.com/quantum-computing/learn/what-is-quantum-computing/**](https://www.ibm.com/quantum-computing/learn/what-is-quantum-computing/)
-6.  [https://phoenixnap.com/blog/what-is-quantum-computing-how-works](https://phoenixnap.com/blog/what-is-quantum-computing-how-works)
+3.  [https://learn.microsoft.com/en-us/azure/quantum/overview-qdk](https://learn.microsoft.com/en-us/azure/quantum/overview-qdk)
+4.  [https://learn.microsoft.com/en-us/learn/paths/quantum-computing-fundamentals/](https://learn.microsoft.com/en-us/learn/paths/quantum-computing-fundamentals/)
+5.  [**https://www.ibm.com/think/topics/quantum-computing**](https://www.ibm.com/think/topics/quantum-computing)
+6.  [https://web.archive.org/web/20211026022218/https://phoenixnap.com/blog/what-is-quantum-computing-how-works](https://web.archive.org/web/20211026022218/https://phoenixnap.com/blog/what-is-quantum-computing-how-works)

@@ -73,7 +73,7 @@ The attacker seeks to make a machine or network resource unavailable to its inte
 
 ![](/blogs/introduction-to-cyber-security/346ce-new2bdoc2b14-1.webp)
 
-_Credits: [https://www.pinterest.co.uk/pin/80853755788506712/](https://www.pinterest.co.uk/pin/80853755788506712/)_
+_Credits: [https://uk.pinterest.com/pin/80853755788506712/](https://uk.pinterest.com/pin/80853755788506712/)_
 
 ##### 2.Distributed denial-of-service attack (DDoS)
 
@@ -96,7 +96,7 @@ _Credits: [https://www.thousandeyes.com/blog/three-types-ddos-attacks](https://w
 **For more information on DOS/DDOS attack,**
 
 1.  [https://www.cloudflare.com/en-gb/learning/ddos/glossary/denial-of-service/](https://www.cloudflare.com/en-gb/learning/ddos/glossary/denial-of-service/)
-2.  [https://searchsecurity.techtarget.com/definition/distributed-denial-of-service-attack](https://searchsecurity.techtarget.com/definition/distributed-denial-of-service-attack)
+2.  [https://www.techtarget.com/news/distributed-denial-of-service-DDoS-attack/839004/](https://www.techtarget.com/news/distributed-denial-of-service-DDoS-attack/839004/)
 
 ##### 3.Brute force attack
 
@@ -171,7 +171,7 @@ _Credits:[https://1tskcg39n5iu1jl9xp2ze2ma-wpengine.netdna-ssl.com/wp-content/up
 
 **For more information on SQL injection,**
 
-1.  [https://www.veracode.com/security/sql-injection](https://www.veracode.com/security/sql-injection)
+1.  [https://web.archive.org/web/20220120035245/https://www.veracode.com/security/sql-injection](https://web.archive.org/web/20220120035245/https://www.veracode.com/security/sql-injection)
 
 ##### 7.PHISHING ATTACKS
 

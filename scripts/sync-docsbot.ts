@@ -1,5 +1,6 @@
 // Copies the docsbot documentation from the Docs-toolkit repository into
-// src/content/docsbot, where it is published under /docsbot.
+// src/content/docsbot, where it is published under /docsbot. Images in the docs
+// folder are copied to public/docsbot/, and the pages link to those copies.
 //
 //   npm run sync:docsbot                      # from GitHub (main)
 //   npm run sync:docsbot -- --from ../Docs-toolkit   # from a local clone
@@ -10,6 +11,7 @@ import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promise
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
+  ASSET_EXTENSIONS,
   buildSiteDocs,
   DOCSBOT_BRANCH,
   DOCSBOT_DOCS_DIR,
@@ -19,6 +21,13 @@ import {
 } from '../src/lib/docsbot.ts';
 
 const defaultDestination = fileURLToPath(new URL('../src/content/docsbot', import.meta.url));
+const defaultAssetDestination = fileURLToPath(new URL('../public/docsbot', import.meta.url));
+
+/** An image from the docs folder; path is relative to the docs folder. */
+export interface SourceAsset {
+  path: string;
+  data: Uint8Array;
+}
 
 async function listFiles(dir: string, root = dir): Promise<string[]> {
   const entries = await readdir(dir, { withFileTypes: true }).catch(
@@ -46,8 +55,51 @@ export async function readLocalDocs(repoRoot: string): Promise<SourceDoc[]> {
   );
 }
 
+/** Reads the images under docs/ from a local clone of the repository. */
+export async function readLocalAssets(repoRoot: string): Promise<SourceAsset[]> {
+  const docsDir = join(repoRoot, DOCSBOT_DOCS_DIR);
+  const files = (await listFiles(docsDir)).filter((f) => ASSET_EXTENSIONS.test(f));
+  return Promise.all(
+    files.map(async (path) => ({ path, data: await readFile(join(docsDir, path)) }))
+  );
+}
+
 /** Reads docs/**.md from GitHub. GITHUB_TOKEN, when set, raises the API rate limit. */
 export async function fetchGitHubDocs(fetchImpl: typeof fetch = fetch): Promise<SourceDoc[]> {
+  const paths = (await listGitHubDocs(fetchImpl)).filter((path) => /\.md$/i.test(path));
+  if (paths.length === 0) throw new Error(`no Markdown files under docs/ in ${DOCSBOT_REPO}`);
+
+  return Promise.all(
+    paths.map(async (path) => {
+      const response = await fetchRaw(fetchImpl, path);
+      return { path: path.slice(DOCSBOT_DOCS_DIR.length + 1), contents: await response.text() };
+    })
+  );
+}
+
+/** Reads the images under docs/ from GitHub. */
+export async function fetchGitHubAssets(fetchImpl: typeof fetch = fetch): Promise<SourceAsset[]> {
+  const paths = (await listGitHubDocs(fetchImpl)).filter((path) => ASSET_EXTENSIONS.test(path));
+  return Promise.all(
+    paths.map(async (path) => {
+      const response = await fetchRaw(fetchImpl, path);
+      return {
+        path: path.slice(DOCSBOT_DOCS_DIR.length + 1),
+        data: new Uint8Array(await response.arrayBuffer())
+      };
+    })
+  );
+}
+
+async function fetchRaw(fetchImpl: typeof fetch, path: string) {
+  const url = `https://raw.githubusercontent.com/${DOCSBOT_REPO}/${DOCSBOT_BRANCH}/${path}`;
+  const response = await fetchImpl(url);
+  if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
+  return response;
+}
+
+/** Lists the files under docs/ on GitHub, as repository paths. */
+async function listGitHubDocs(fetchImpl: typeof fetch): Promise<string[]> {
   const headers: Record<string, string> = { Accept: 'application/vnd.github+json' };
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 
@@ -61,19 +113,7 @@ export async function fetchGitHubDocs(fetchImpl: typeof fetch = fetch): Promise<
   if (tree.truncated) throw new Error('GitHub truncated the repository tree');
 
   const prefix = `${DOCSBOT_DOCS_DIR}/`;
-  const paths = tree.tree
-    .filter((e) => e.type === 'blob' && e.path.startsWith(prefix) && /\.md$/i.test(e.path))
-    .map((e) => e.path);
-  if (paths.length === 0) throw new Error(`no Markdown files under ${prefix} in ${DOCSBOT_REPO}`);
-
-  return Promise.all(
-    paths.map(async (path) => {
-      const url = `https://raw.githubusercontent.com/${DOCSBOT_REPO}/${DOCSBOT_BRANCH}/${path}`;
-      const response = await fetchImpl(url);
-      if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
-      return { path: path.slice(prefix.length), contents: await response.text() };
-    })
-  );
+  return tree.tree.filter((e) => e.type === 'blob' && e.path.startsWith(prefix)).map((e) => e.path);
 }
 
 /**
@@ -122,9 +162,29 @@ export async function writeSnapshot(docs: SiteDoc[], destination = defaultDestin
   return `docsbot docs updated (${docs.length} pages, ${added.length} added, ${edited.length} edited, ${removed.length} removed).`;
 }
 
-export async function syncDocsbot(options: { from?: string; destination?: string } = {}) {
-  const sources = options.from ? await readLocalDocs(options.from) : await fetchGitHubDocs();
-  return writeSnapshot(buildSiteDocs(sources), options.destination);
+/** Replaces the copied images in destination with assets. */
+export async function writeAssets(assets: SourceAsset[], destination = defaultAssetDestination) {
+  await rm(destination, { recursive: true, force: true });
+  for (const asset of assets) {
+    const target = join(destination, asset.path);
+    await mkdir(dirname(target), { recursive: true });
+    await writeFile(target, asset.data);
+  }
+  return assets.length;
+}
+
+export async function syncDocsbot(
+  options: { from?: string; destination?: string; assetDestination?: string } = {}
+) {
+  const [sources, assets] = options.from
+    ? await Promise.all([readLocalDocs(options.from), readLocalAssets(options.from)])
+    : await Promise.all([fetchGitHubDocs(), fetchGitHubAssets()]);
+  const summary = await writeSnapshot(
+    buildSiteDocs(sources, new Set(assets.map((a) => a.path))),
+    options.destination
+  );
+  const copied = await writeAssets(assets, options.assetDestination);
+  return copied ? `${summary} ${copied} image${copied === 1 ? '' : 's'} copied.` : summary;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

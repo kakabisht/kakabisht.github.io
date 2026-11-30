@@ -334,8 +334,8 @@ The final result is an interactive coffee shop and a local observability lab. It
 
 ### Project Resources
 
--   [GitHub repository](https://github.com/%3Cgithub-user%3E/coffee-shop-observability)
--   [Project README](https://github.com/%3Cgithub-user%3E/coffee-shop-observability/blob/main/README.md)
+-   [GitHub repository](https://github.com/kakabisht/Coffee-shop-observability)
+-   [Project README](https://github.com/kakabisht/Coffee-shop-observability/blob/main/README.md)
 
 The README contains the project setup instructions, dependency versions, Docker Compose configuration, and validation steps.
 

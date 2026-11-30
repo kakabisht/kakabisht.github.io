@@ -278,7 +278,7 @@ _[Image no longer available]_
 ##### _For more information on hashing,_
 
 1.  [http://cse.uaa.alaska.edu/~afkjm/csce311/fall2018/handouts/hashing-drozdek.pdf](http://cse.uaa.alaska.edu/~afkjm/csce311/fall2018/handouts/hashing-drozdek.pdf)
-2.  [https://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-006-introduction-to-algorithms-fall-2011/lecture-videos/MIT6\_006F11\_lec08.pdf](https://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-006-introduction-to-algorithms-fall-2011/lecture-videos/MIT6_006F11_lec08.pdf)
+2.  [https://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-006-introduction-to-algorithms-fall-2011/lecture-videos/MIT6\_006F11\_lec08.pdf](https://web.archive.org/web/20210416030933/https://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-006-introduction-to-algorithms-fall-2011/lecture-videos/MIT6_006F11_lec08.pdf)
 
 1.  **_GitHub Repository for code: [https://github.com/kakabisht/Data-structures](https://github.com/kakabisht/Data-structures)_**
 2.  **_Blog on Encryption and Decryption:_**[https://programmerprodigy.code.blog/2020/04/10/encryption-and-decryption/](/blogs/encryption-and-decryption/)

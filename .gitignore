@@ -37,3 +37,8 @@ hridyesh-dev-missing-content.md
 
 # WordPress import download cache
 .wordpress-import-cache/
+
+# docsbot reports
+docsbot-report.*
+docsbot.sarif
+docsbot-todo.json

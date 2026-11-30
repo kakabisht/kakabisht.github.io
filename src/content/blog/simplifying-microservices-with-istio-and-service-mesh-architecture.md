@@ -1180,7 +1180,7 @@ You can use the SigNoz UI to:
 -   Visualize trace duration and latency
 -   Correlate logs and spans
 
-> Refer to [SigNoz Installation Guide](https://signoz.io/docs) for setup instructions.
+> Refer to [SigNoz Installation Guide](https://signoz.io/docs/introduction/) for setup instructions.
 
 ## Optimization and Advanced Deployments
 

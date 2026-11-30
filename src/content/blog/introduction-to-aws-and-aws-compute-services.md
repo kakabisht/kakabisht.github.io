@@ -27,7 +27,7 @@ _AWS is a cost-effective solution for businesses as its a pay-as-you-go model._
 
 _[Image no longer available]_
 
-_Credits: [https://image.slidesharecdn.com/hsbcandawsday-awsfoundations-170709164032/95/hsbc-and-aws-day-aws-foundations-5-638.jpg?cb=1499618785](https://image.slidesharecdn.com/hsbcandawsday-awsfoundations-170709164032/95/hsbc-and-aws-day-aws-foundations-5-638.jpg?cb=1499618785)_
+_Credits: [https://web.archive.org/web/20200911233944/https://image.slidesharecdn.com/hsbcandawsday-awsfoundations-170709164032/95/hsbc-and-aws-day-aws-foundations-5-638.jpg?cb=1499618785](https://web.archive.org/web/20200911233944/https://image.slidesharecdn.com/hsbcandawsday-awsfoundations-170709164032/95/hsbc-and-aws-day-aws-foundations-5-638.jpg?cb=1499618785)_
 
 **Q.What do you mean by Compute?**
 
@@ -59,7 +59,7 @@ _Credits: [https://www.novelvox.com/wp-content/uploads/2020/05/Cloud-Computing-M
 
 _[Image no longer available]_
 
-_Credits: [https://www.smactechlabs.com/wp-content/uploads/2020/04/internet-network-1.jpg](https://www.smactechlabs.com/wp-content/uploads/2020/04/internet-network-1.jpg)_
+_Credits: [https://web.archive.org/web/20200903141015/https://www.smactechlabs.com/wp-content/uploads/2020/04/internet-network-1.jpg](https://web.archive.org/web/20200903141015/https://www.smactechlabs.com/wp-content/uploads/2020/04/internet-network-1.jpg)_
 
 **There are different cloud service models, Each type of cloud service, and deployment method, provides you with different levels of control, flexibility, and management.**
 
@@ -109,9 +109,9 @@ It holds everything an applications needs to run from within its container packa
 
 _[Image no longer available]_
 
-_Credits: [https://image.slidesharecdn.com/6-170607222654/95/backing-up-amazon-ec2-with-amazon-ebs-snapshots-june-2017-aws-online-tech-talks-6-638.jpg?cb=1496874517](https://image.slidesharecdn.com/6-170607222654/95/backing-up-amazon-ec2-with-amazon-ebs-snapshots-june-2017-aws-online-tech-talks-6-638.jpg?cb=1496874517)_
+_Credits: [https://web.archive.org/web/20240116032950/https://image.slidesharecdn.com/6-170607222654/95/backing-up-amazon-ec2-with-amazon-ebs-snapshots-june-2017-aws-online-tech-talks-6-638.jpg?cb=1496874517](https://web.archive.org/web/20240116032950/https://image.slidesharecdn.com/6-170607222654/95/backing-up-amazon-ec2-with-amazon-ebs-snapshots-june-2017-aws-online-tech-talks-6-638.jpg?cb=1496874517)_
 
-_For more information on EBS, [https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AmazonEBS.html](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AmazonEBS.html)_
+_For more information on EBS, [https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html](https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html)_
 
 **3.Elastic Container Registry(ECR):** Provides a secure location to store and manage your docker images.
 
@@ -188,7 +188,7 @@ _For more information, [https://docs.aws.amazon.com/batch/latest/userguide/what-
 
 _[Image no longer available]_
 
-_Credits: [https://i1.wp.com/davidveksler.com/files/2019/10/wordpress-architecture.png?ssl=1](https://i1.wp.com/davidveksler.com/files/2019/10/wordpress-architecture.png?ssl=1)_
+_Credits: [https://web.archive.org/web/20240116032921/https://i1.wp.com/davidveksler.com/files/2019/10/wordpress-architecture.png?ssl=1](https://web.archive.org/web/20240116032921/https://i1.wp.com/davidveksler.com/files/2019/10/wordpress-architecture.png?ssl=1)_
 
 _For more information, [https://lightsail.aws.amazon.com/ls/docs/en\_us/articles/what-is-amazon-lightsail](https://lightsail.aws.amazon.com/ls/docs/en_us/articles/what-is-amazon-lightsail)_
 

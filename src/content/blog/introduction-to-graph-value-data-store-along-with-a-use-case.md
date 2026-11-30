@@ -31,7 +31,7 @@ Since it doesn’t use a predefined schema that is enforced by a database engine
 
 ![](/blogs/introduction-to-graph-value-data-store-along-with-a-use-case/schemaless.webp)
 
-_Credits: [https://www.flyingmachinestudios.com/assets/images/posts/datomic/schCredits](https://www.flyingmachinestudios.com/assets/images/posts/datomic/schCredits): [https://www.flyingmachinestudios.com/assets/images/posts/datomic/schemaless.pngemaless.png](https://www.flyingmachinestudios.com/assets/images/posts/datomic/schemaless.pngemaless.png)_
+_Credits: [https://www.flyingmachinestudios.com/assets/images/posts/datomic/schemaless.png](https://web.archive.org/web/20240116050156/https://www.flyingmachinestudios.com/assets/images/posts/datomic/schemaless.png)_
 
 **_NoSQL databases are popular with developers because they do not require an upfront schema design; they are able to build code without waiting for a database to be designed and built._**
 

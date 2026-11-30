@@ -12,7 +12,7 @@ originalUrl: "https://programmerprodigy.code.blog/2020/08/15/front-end-web-devel
 
 ![](/blogs/front-end-web-development-with-react/react-1.webp)
 
-Hi, I took this course on [Front-End Web Development with React](https://www.coursera.org/learn/front-end-react/home/welcome) by The Hong Kong University of Science and Technology, so this is a gist of that course.
+Hi, I took this course on [Front-End Web Development with React](https://web.archive.org/web/20200810062715/https://www.coursera.org/learn/front-end-react/home/welcome) by The Hong Kong University of Science and Technology, so this is a gist of that course.
 
 Prerequisites would be HTML, CSS , Bootstrap and basic JS
 
@@ -31,7 +31,7 @@ Learning about **both client and server-side code** and understand how the full 
 _[Image no longer available]_
 
 1.  [https://www.laurencegellert.com/2012/08/what-is-a-full-stack-developer/](https://www.laurencegellert.com/2012/08/what-is-a-full-stack-developer/)
-2.  [https://www.andyshora.com/full-stack-developers.html](https://www.andyshora.com/full-stack-developers.html)
+2.  [https://web.archive.org/web/20200901074847/https://www.andyshora.com/full-stack-developers.html](https://web.archive.org/web/20200901074847/https://www.andyshora.com/full-stack-developers.html)
 
 ### Q. What is Node.js, NPM and Yarn?
 
@@ -55,7 +55,7 @@ _My version of Node and npm_
 
 ##### How to install Yarn
 
-Yarn is another package manager like NPM, but is better suited and faster to work with for React applications. So let us install yarn and use it for building our React applications.To install Yarn, you can find the instructions for your specific platform at [https://yarnpkg.com/en/docs/install](https://yarnpkg.com/en/docs/install).
+Yarn is another package manager like NPM, but is better suited and faster to work with for React applications. So let us install yarn and use it for building our React applications.To install Yarn, you can find the instructions for your specific platform at [https://classic.yarnpkg.com/en/docs/install](https://classic.yarnpkg.com/en/docs/install).
 
 ![](/blogs/front-end-web-development-with-react/image-11.webp)
 
@@ -327,7 +327,7 @@ For more Information,
 
 1.  [https://github.com/facebook/create-react-](https://www.netguru.com/blog/imperative-vs-declarative)[app](https://www.netguru.com/blog/imperative-vs-declarative)
 2.  [https://reactstrap.github.io](https://reactstrap.github.io/)[/](https://reactstrap.github.io/)
-3.  [https://reactjs.org/docs/introducing-jsx.](https://reactjs.org/docs/introducing-jsx.html)[html](https://reactjs.org/docs/introducing-jsx.html)
+3.  [https://reactjs.org/docs/introducing-jsx.](https://legacy.reactjs.org/docs/introducing-jsx.html)[html](https://legacy.reactjs.org/docs/introducing-jsx.html)
 
 ## React Components :
 
@@ -355,7 +355,7 @@ Now, the arrow function is used, if you want to pass some information or paramet
 
 So for example, if several components have a shared state and any change to the state needs to be automatically seen by all these components, then it is better to move the state to one of the ancestors, common ancestor of all these components, and ensure that any state changes will be sent back up to that common ancestor. Any changes to data in one component may need to be reflected to another component, and this is where by lifting the state up it makes it more convenient for you to handle this. When you have an array of items, you could easily lay them out as list in your react components. Lists and the way you handle them is very similar to JavaScript.
 
-[For More](https://reactjs.org/docs/components-and-props.html) [information](https://reactjs.org/docs/components-and-props.html)
+[For More](https://legacy.reactjs.org/docs/components-and-props.html) [information](https://legacy.reactjs.org/docs/components-and-props.html)
 
 #### Life cycle of the component:
 
@@ -375,7 +375,7 @@ When a component is being updated, there are several lifecycle methods associate
 
 ![](/blogs/front-end-web-development-with-react/a1129-iu.webp)
 
-[For more information](https://reactjs.org/docs/state-and-lifecycle.html)
+[For more information](https://legacy.reactjs.org/docs/state-and-lifecycle.html)
 
 ## Container Components
 
@@ -389,7 +389,7 @@ So, if you view your React application as consisting of these two kinds, then im
 For more information,
 
 1.  [Presentational and Container Components](https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0)
-2.  [Presentational and Container Components (Redux Perspective)](https://redux.js.org/basics/usage-with-react)
+2.  [Presentational and Container Components (Redux Perspective)](https://redux.js.org/tutorials/fundamentals/part-5-ui-react)
 
 #### Q.When to use Functional components or Class based components?
 
@@ -412,7 +412,7 @@ function Home(props) {
 For more information,
 
 1.  [React Component Patterns](https://levelup.gitconnected.com/react-component-patterns-ab1f09be2c82)
-2.  [Functional Stateless Components in React](https://javascriptplayground.com/functional-stateless-components-react/)
+2.  [Functional Stateless Components in React](https://www.jackfranklin.co.uk/blog/functional-stateless-components-react/)
 
 ## React Virtual DOM
 
@@ -464,9 +464,9 @@ _[Image no longer available]_
 
 For more information,
 
-1.  [React Router Documentation](https://github.com/ReactTraining/react-router)
+1.  [React Router Documentation](https://github.com/remix-run/react-router)
 2.  [React Router Dom Documentation](https://reacttraining.com/react-router/web/guides/philosophy)
-3.  [React Router DOM: set-up, essential components, & parameterized routes](https://blog.logrocket.com/react-router-dom-set-up-essential-components-parameterized-routes-505dc93642f1)
+3.  [React Router DOM: set-up, essential components, & parameterized routes](https://blog.logrocket.com/react-router-dom-tutorial-examples/)
 4.  [Basic intro to React Router v4](https://medium.com/@thejasonfile/basic-intro-to-react-router-v4-a08ae1ba5c42)
 5.  [A Simple React Router v4 Tutorial](https://medium.com/@pshrmn/a-simple-react-router-v4-tutorial-7f23ff27adf)
 
@@ -631,14 +631,14 @@ Now, since we are using this inside reactstrap. Reactstrap already uses ref for 
 
 For more information,
 
-1.  [Controlled Components](https://reactjs.org/docs/forms.html)
-2.  [reactstrap Form](https://reactstrap.github.io/components/form/)
+1.  [Controlled Components](https://legacy.reactjs.org/docs/forms.html)
+2.  [reactstrap Form](https://web.archive.org/web/20200716034748/http://reactstrap.github.io:80/components/form/)
 3.  [Controlled / Uncontrolled React Components](https://www.viget.com/articles/controlling-components-react/)
 4.  [Controlled and Uncontrolled Input Values in React](https://medium.com/@peter.yun.kim/controlled-and-uncontrolled-input-values-in-react-907119cc98d4)
-5.  [Controlled and uncontrolled form inputs in React don’t have to be complicated](https://goshakkk.name/controlled-vs-uncontrolled-inputs-react/)
+5.  [Controlled and uncontrolled form inputs in React don’t have to be complicated](https://goshacmd.com/controlled-vs-uncontrolled-inputs-react/)
 6.  [How to Work with Forms, Inputs and Events in React](https://medium.com/capital-one-developers/how-to-work-with-forms-inputs-and-events-in-react-c337171b923b)
 7.  [Some Thoughts On Forms in React](https://medium.com/javascript-inside/some-thoughts-on-forms-in-react-9ca2d9078c20)
-8.  [Instant form field validation with React’s controlled inputs](https://goshakkk.name/instant-form-fields-validation-react/)
+8.  [Instant form field validation with React’s controlled inputs](https://goshacmd.com/instant-form-fields-validation-react/)
 
 **For GitHub repository, [https://github.com/kakabisht/React\_Course\_assignments](https://github.com/kakabisht/React_Course_assignments)**
 

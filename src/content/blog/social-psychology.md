@@ -10,7 +10,7 @@ imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2020/10/03/social-psychology/"
 ---
 
-[Learned by Wesleyan University](https://www.coursera.org/learn/social-psychology/home/welcome), this course was just phenomenal. Professor Scott Plous has explained this course so beautifully,
+[Learned by Wesleyan University](https://www.coursera.org/learn/social-psychology), this course was just phenomenal. Professor Scott Plous has explained this course so beautifully,
 
 _[Image no longer available]_
 
@@ -54,7 +54,7 @@ But social perceptions and social expectations affect more than the person who h
 
 “The self-fulfilling prophecy is, in the beginning, a false definition of the situation, evoking a new behavior which makes the originally false conception come true \[thereby perpetuating\] a reign of error.
 
-For example, We consider the Pygmalion effect. [https://www.wisegeek.com/what-is-the-pygmalion-effect.htm](https://www.wisegeek.com/what-is-the-pygmalion-effect.htm)
+For example, We consider the Pygmalion effect. [https://web.archive.org/web/20210124070929/https://www.wisegeek.com/what-is-the-pygmalion-effect.htm](https://web.archive.org/web/20210124070929/https://www.wisegeek.com/what-is-the-pygmalion-effect.htm)
 
 ![](/blogs/social-psychology/image-57ed63c5.webp)
 
@@ -235,7 +235,7 @@ For instance, research suggests that people are more likely to do something when
 
 **_Engaging people in a dialogue also leads to greater compliance with a request, presumably because dialogue resembles friendship more than a monologue does. The idea is to talk with people rather than at people_**
 
-[http://socialpsychonline.com/2015/11/donation-psychology-even-a-penny-will-help/](http://socialpsychonline.com/2015/11/donation-psychology-even-a-penny-will-help/)
+[https://web.archive.org/web/20201027031552/http://socialpsychonline.com/2015/11/donation-psychology-even-a-penny-will-help/](https://web.archive.org/web/20201027031552/http://socialpsychonline.com/2015/11/donation-psychology-even-a-penny-will-help/)
 
 ![](/blogs/social-psychology/image-fc63de94.webp)
 
@@ -348,7 +348,7 @@ As soon as people start categorizing and focusing on groups—whether they’re 
 
 You really need positive intergroup contact. But there’s another reason, and that is that intergroup biases don’t always feel like they’re biases, either because they operate outside our awareness or they don’t seem like they’re harming anyone, so they are very slow to change. An example thesis can be found on football below,
 
-[http://socialpsychonline.com/2015/07/helping-friends-and-foes-why-we-help-sometimes-and-not-others/](http://socialpsychonline.com/2015/07/helping-friends-and-foes-why-we-help-sometimes-and-not-others/)
+[https://web.archive.org/web/20210212192935/http://socialpsychonline.com/2015/07/helping-friends-and-foes-why-we-help-sometimes-and-not-others/](https://web.archive.org/web/20210212192935/http://socialpsychonline.com/2015/07/helping-friends-and-foes-why-we-help-sometimes-and-not-others/)
 
 ### 23.By Stander effect :
 

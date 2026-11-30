@@ -79,7 +79,7 @@ Amazon Lex can integrate into other messaging platforms using channels. All netw
 
 **For more information on various machine learning general use case solutions refer to,**
 
-1.  [https://aws.amazon.com/machine-learning/](https://aws.amazon.com/machine-learning/)
+1.  [https://aws.amazon.com/ai/machine-learning/](https://aws.amazon.com/ai/machine-learning/)
 
 **If you don’t prefer Low code solution, you should try looking into Sagemaker.** They are good for computing and deploying your ML models, as you get AWS compute servers.
 

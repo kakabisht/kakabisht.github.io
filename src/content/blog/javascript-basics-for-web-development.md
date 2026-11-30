@@ -32,7 +32,7 @@ You can try most of these commands in console part of the browser, click the lef
 
 For more information,
 
-1.  [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data\_structures](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures)
+1.  [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data\_structures](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures)
 2.  [https://www.w3schools.com/js/js\_datatypes.asp](https://www.w3schools.com/js/js_datatypes.asp)
 
 **3.clear()**: To clean your web console
@@ -298,7 +298,7 @@ var carInfo = {
 For more information on objects,
 
 1.  [https://www.w3schools.com/js/js\_objects.asp](https://www.w3schools.com/js/js_objects.asp)
-2.  [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working\_with\_Objects](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_Objects)
+2.  [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working\_with\_Objects](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects)
 3.  [https://duckduckgo.com/?q=this+keyword+in+javacript&t=canonical&atb=v225-7&ia=web](https://duckduckgo.com/?q=this+keyword+in+javacript&t=canonical&atb=v225-7&ia=web)
 
 To summaries the importance of HTML+CSS+JS,
@@ -315,4 +315,4 @@ Now that we have understood at least basics of HTML + CSS +JS, here is a short s
 
 **_GitHub Link to check the basic source code : [https://github.com/kakabisht/Web-Dev-Blog-UI](https://github.com/kakabisht/Web-Dev-Blog-UI)_**.
 
-**For more reference from a JavaScript developer perspective:** [https://www.toptal.com/javascript#hiring-guide](https://www.toptal.com/javascript#hiring-guide)
+**For more reference from a JavaScript developer perspective:** [https://www.toptal.com/developers/javascript#hiring-guide](https://www.toptal.com/developers/javascript#hiring-guide)

@@ -485,22 +485,24 @@ self.assertIs(recent\_question.was\_published\_recently(), True)
 
 5.Django test client : $ python manage.py shell
 
-\>>>from django.test.utils  import setup\_test\_environment  
-\>>>setup\_test\_environment()  
-\>>>from django.test import Client  
-\>>>client=Client()  
-\>>>response=client.get('/')  
-Not Found  
-\>>>response.status\_code  
-404  
-\>>>from django.urls import reverse  
-\>>>response=client.get(reverse('polls:index'))  
-\>>>response.status\_code  
-200  
-\>>>response.content  
-b'\\n    <ul>\\n    \\n        <li><a href="/polls/1/">What's up?</a></li>\\n    \\n    </ul>\\n\\n'  
-\>>>response.context\['latest\_question\_list'\]  
-<QuerySet \[,Question:What's up?\]>
+```pycon
+>>> from django.test.utils  import setup_test_environment
+>>> setup_test_environment()
+>>> from django.test import Client
+>>> client=Client()
+>>> response=client.get('/')
+Not Found
+>>> response.status_code
+404
+>>> from django.urls import reverse
+>>> response=client.get(reverse('polls:index'))
+>>> response.status_code
+200
+>>> response.content
+b'\n    <ul>\n    \n        <li><a href="/polls/1/">What's up?</a></li>\n    \n    </ul>\n\n'
+>>> response.context['latest_question_list']
+<QuerySet [,Question:What's up?]>
+```
 
 6.Improving our view:open polls/views.py
 

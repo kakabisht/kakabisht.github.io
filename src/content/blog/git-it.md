@@ -331,7 +331,7 @@ then we call git commit to complete the resolve, along with git log to see the c
 
 GitHub is a web-based Git repository hosting service. On top of the version control functionality of Git, GitHub includes extra features like bug tracking, wikis, and task management. GitHub lets us share and access repositories on the web and copy or clone them to our local computer, so we can work on them. GitHub is a popular choice with a robust feature set, but it’s not the only one. Other services that provide similar functionality are Bit-bucket, and Git-Lab.
 
-Follow the workflow at [https://github.com/join](https://github.com/join) to set up a free account, username, and password. After that, [these steps](https://help.github.com/articles/create-a-repo/) will help you create a brand new repository on GitHub.
+Follow the workflow at [https://github.com/join](https://github.com/join) to set up a free account, username, and password. After that, [these steps](https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories) will help you create a brand new repository on GitHub.
 
 #### 1.Workflow on GitHub,
 
@@ -343,8 +343,8 @@ Follow the workflow at [https://github.com/join](https://github.com/join) to set
 
 This can be useful for keeping your local workspace up to date.
 
--   [https://help.github.com/en/articles/caching-your-github-password-in-git](https://help.github.com/en/articles/caching-your-github-password-in-git)
--   [https://help.github.com/en/articles/generating-an-ssh-key](https://help.github.com/en/articles/generating-an-ssh-key)  
+-   [https://docs.github.com/en/get-started/git-basics/caching-your-github-credentials-in-git](https://docs.github.com/en/get-started/git-basics/caching-your-github-credentials-in-git)
+-   [https://docs.github.com/en/authentication/connecting-to-github-with-ssh](https://docs.github.com/en/authentication/connecting-to-github-with-ssh)  
 
 When we call a git clone to get a local copy of a remote repository, Git sets up that remote repository with the default origin name
 
@@ -413,8 +413,8 @@ example : If we were working on the main branch and so was our co-worker, he mig
 
 Merge conflicts are not uncommon when working in a team of developers, or on Open Source Software. Fortunately, GitHub has some good documentation on how to handle them when they happen:
 
-1.  [https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/about-merge-conflicts](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/about-merge-conflicts)
-2.  [https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/resolving-a-merge-conflict-using-the-command-line](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/resolving-a-merge-conflict-using-the-command-line)
+1.  [https://docs.github.com/en/pull-requests/reference/merge-conflicts](https://docs.github.com/en/pull-requests/reference/merge-conflicts)
+2.  [https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/resolving-a-merge-conflict-using-the-command-line](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/resolving-a-merge-conflict-using-the-command-line)
 
 #### 4.Collaboration
 
@@ -464,7 +464,7 @@ Style guide : pep8 for python, for more info go through these.
 Now some resources from which I gained my knowledge,
 
 1.  [https://git-scm.com/doc](https://git-scm.com/doc)
-2.  [https://www.coursera.org/learn/introduction-git-github/home/welcome](https://www.coursera.org/learn/introduction-git-github/home/welcome)
+2.  [https://www.coursera.org/learn/introduction-git-github](https://www.coursera.org/learn/introduction-git-github)
 
 ![](/blogs/git-it/git-questions.webp)
 

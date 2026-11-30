@@ -1,0 +1,16 @@
+# docsbot (https://hridyesh.dev/docsbot/) settings for this site. Run: docsbot check
+#
+# Posts in src/content/blog/ are published at /blogs/<slug>/ by
+# src/pages/blogs/[slug].astro, which docsbot can't read.
+routes:
+  blog: /blogs
+
+check:
+  rules:
+    # /blogs lists every post, but it is an .astro page, so docsbot sees no links to them
+    page-orphan: off
+
+links:
+  exclude_urls:
+    - ^https://(www\.)?linkedin\.com/ # answers 999 to automated requests
+    - ^http://localhost

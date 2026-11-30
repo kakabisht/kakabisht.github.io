@@ -143,7 +143,7 @@ docker inspect [container_id]
 
 ##### 4.Publish:
 
-To push images to your private registry hosted by [Google Container Registry](https://cloud.google.com/container-registry/), you need to tag the images with a registry name. The format is `[hostname]/[project-id]/[image]:[tag]`.
+To push images to your private registry hosted by [Google Container Registry](https://web.archive.org/web/20201227140840/https://cloud.google.com/container-registry/), you need to tag the images with a registry name. The format is `[hostname]/[project-id]/[image]:[tag]`.
 
 **For Google Container Registry:**
 
@@ -170,10 +170,10 @@ _[Image no longer available]_
 
 For more information,
 
-1.  [https://docs.docker.com/engine/reference/builder/#known-issues-run](https://docs.docker.com/engine/reference/builder/#known-issues-run)
+1.  [https://docs.docker.com/reference/dockerfile#known-issues-run](https://docs.docker.com/reference/dockerfile#known-issues-run)
 2.  [https://hub.docker.com/\_/node](https://hub.docker.com/_/node)
-3.  [https://docs.docker.com/engine/reference/commandline/inspect/#examples](https://docs.docker.com/engine/reference/commandline/inspect/#examples)
-4.  [https://docs.docker.com/engine/reference/commandline/exec/](https://docs.docker.com/engine/reference/commandline/exec/)
+3.  [https://docs.docker.com/reference/cli/docker/inspect/#examples](https://docs.docker.com/reference/cli/docker/inspect/#examples)
+4.  [https://docs.docker.com/reference/cli/docker/container/exec/](https://docs.docker.com/reference/cli/docker/container/exec/)
 
 **Docker containers can be directly used in Kubernetes, which allows them to be run in the Kubernetes Engine with ease.**
 
@@ -189,7 +189,7 @@ Google Kubernetes Engine provides a managed environment for deploying, managing,
 
 1.  [https://cloud.google.com/kubernetes-engine/](https://cloud.google.com/kubernetes-engine/)
 2.  [https://cloud.google.com/compute](https://cloud.google.com/compute)
-3.  [https://cloud.google.com/kubernetes-engine/docs/concepts/cluster-architecture](https://cloud.google.com/kubernetes-engine/docs/concepts/cluster-architecture)
+3.  [https://docs.cloud.google.com/kubernetes-engine/docs/concepts/cluster-architecture](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/cluster-architecture)
 
 ### Cluster orchestration with Google Kubernetes Engine:
 
@@ -260,10 +260,10 @@ gcloud container clusters delete [CLUSTER-NAME]
 
 **For more information,**
 
-1.  [https://cloud.google.com/kubernetes-engine/docs/concepts/cluster-architecture](https://cloud.google.com/kubernetes-engine/docs/concepts/cluster-architecture)
+1.  [https://docs.cloud.google.com/kubernetes-engine/docs/concepts/cluster-architecture](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/cluster-architecture)
 2.  [https://kubernetes.io/docs/concepts/workloads/controllers/deployment/](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
 3.  [https://kubernetes.io/docs/concepts/services-networking/service/](https://kubernetes.io/docs/concepts/services-networking/service/)
-4.  [https://cloud.google.com/kubernetes-engine/docs/how-to/deleting-a-cluster](https://cloud.google.com/kubernetes-engine/docs/how-to/deleting-a-cluster)
+4.  [https://docs.cloud.google.com/kubernetes-engine/docs/how-to/deleting-a-cluster](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/deleting-a-cluster)
 
 ##### Quick Kubernetes Demo
 
@@ -307,7 +307,7 @@ At the core of Kubernetes is the Pod. Pods represent and hold a collection of on
 
 ![fb02d86798243fcb.png](/blogs/google-kubernetes-engine-basics/image-b1f6cfa1.webp)
 
-Pods also have [Volumes](http://kubernetes.io/docs/user-guide/volumes/). Volumes are data disks that live as long as the pods live, and can be used by the containers in that pod. Pods provide a shared namespace for their contents which means that the two containers inside of our example pod can communicate with each other, and they also share the attached volumes.
+Pods also have [Volumes](https://kubernetes.io/docs/concepts/storage/volumes/). Volumes are data disks that live as long as the pods live, and can be used by the containers in that pod. Pods provide a shared namespace for their contents which means that the two containers inside of our example pod can communicate with each other, and they also share the attached volumes.
 
 #### 1.Creating Pods
 
@@ -481,8 +481,8 @@ curl -k https://<EXTERNAL-IP>
 For more information,
 
 1.  [https://kubernetes.io/docs/concepts/workloads/pods/](https://kubernetes.io/docs/concepts/workloads/pods/)
-2.  [http://kubernetes.io/docs/user-guide/services/](http://kubernetes.io/docs/user-guide/services/)
-3.  [http://kubernetes.io/docs/user-guide/deployments/#what-is-a-deployment](http://kubernetes.io/docs/user-guide/deployments/#what-is-a-deployment)
+2.  [https://web.archive.org/web/20170205112325/https://kubernetes.io/docs/user-guide/services/](https://web.archive.org/web/20170205112325/https://kubernetes.io/docs/user-guide/services/)
+3.  [https://web.archive.org/web/20170714050732/https://kubernetes.io/docs/user-guide/deployments/#what-is-a-deployment](https://web.archive.org/web/20170714050732/https://kubernetes.io/docs/user-guide/deployments/#what-is-a-deployment)
 
 _[Image no longer available]_
 
@@ -1370,7 +1370,7 @@ Now that your images are building automatically, you need to deploy them to the 
 
 ### Install the spin CLI for managing Spinnaker
 
-[spin](https://www.spinnaker.io/guides/spin/cli/) is a command-line utility for managing Spinnaker’s applications and pipelines.
+[spin](https://web.archive.org/web/20190923102653/https://www.spinnaker.io/guides/spin/cli/) is a command-line utility for managing Spinnaker’s applications and pipelines.
 
 1.  Download the 1.14.0 version of `spin`:
 
@@ -1491,8 +1491,8 @@ git push --tags
 
 **For more information,**
 
-1.  [https://spinnaker.io/reference/providers/kubernetes/](https://spinnaker.io/reference/providers/kubernetes/)
-2.  [https://spinnaker.io/concepts/](https://spinnaker.io/concepts/)
+1.  [https://spinnaker.io/docs/reference/providers/kubernetes/](https://spinnaker.io/docs/reference/providers/kubernetes/)
+2.  [https://web.archive.org/web/20201206085659/https://spinnaker.io/concepts/](https://web.archive.org/web/20201206085659/https://spinnaker.io/concepts/)
 3.  [https://cloud.google.com/solutions/continuous-delivery-toolchain-spinnaker-cloud](https://cloud.google.com/solutions/continuous-delivery-toolchain-spinnaker-cloud)
 
 **For basics of Google cloud services covered in in the Cloud Engineering Track:**

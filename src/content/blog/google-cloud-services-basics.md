@@ -39,7 +39,7 @@ You can create a Virtual machine from cloud console or from the cloud shell.
 
 **For more information,**
 
-1.  [https://cloud.google.com/compute/docs/instances/](https://cloud.google.com/compute/docs/instances/)
+1.  [https://docs.cloud.google.com/compute/docs/instances](https://docs.cloud.google.com/compute/docs/instances)
 
 ### Virtual Private Cloud (VPC):
 
@@ -55,7 +55,7 @@ You can configure custom firewall rule and explore the network and security admi
 
 For more information,
 
-1.  [https://cloud.google.com/vpc/docs/vpc](https://cloud.google.com/vpc/docs/vpc)
+1.  [https://docs.cloud.google.com/vpc/docs/vpc](https://docs.cloud.google.com/vpc/docs/vpc)
 
 ### Network and Load Balancing:
 
@@ -63,13 +63,13 @@ For more information,
 
 To simulate serving from a cluster of machines, create a simple cluster of Nginx web servers to serve static content using,
 
-1.[**Instance templates**](https://cloud.google.com/compute/docs/instance-templates) :
+1.[**Instance templates**](https://docs.cloud.google.com/compute/docs/instance-templates) :
 
 An instance template is a resource that you can use to create Virtual Machine (VM) instances and managed instance groups (MIGs).
 
 Instance templates define the machine type, boot disk image or container image, labels, and other instance properties. Use instance templates any time you want to quickly create VM instances based off of a preexisting configuration.
 
-2.[**Managed instance groups**](https://cloud.google.com/compute/docs/instance-groups/):
+2.[**Managed instance groups**](https://docs.cloud.google.com/compute/docs/instance-groups):
 
 Can operate apps on multiple identical VMs. You can make your workloads scalable and highly available by taking advantage of automated MIG services, including auto-scaling, auto-healing, regional (multiple zones) deployment, and automatic updating.
 
@@ -112,8 +112,8 @@ Requests are always routed to the instance group that is closest to the user, if
 
 **For more information,**
 
-1.  [https://cloud.google.com/load-balancing/docs/load-balancing-overview#a\_closer\_look\_at\_cloud\_load\_balancers](https://cloud.google.com/load-balancing/docs/load-balancing-overview#a_closer_look_at_cloud_load_balancers)
-2.  [https://cloud.google.com/compute/docs/load-balancing/network/](https://cloud.google.com/compute/docs/load-balancing/network/)
+1.  [https://docs.cloud.google.com/load-balancing/docs/load-balancing-overview#a\_closer\_look\_at\_cloud\_load\_balancers](https://docs.cloud.google.com/load-balancing/docs/load-balancing-overview#a_closer_look_at_cloud_load_balancers)
+2.  [https://docs.cloud.google.com/load-balancing/docs/network/networklb-backend-service](https://docs.cloud.google.com/load-balancing/docs/network/networklb-backend-service)
 
 ### Cloud Storage:
 
@@ -133,7 +133,7 @@ You can add roles to users and restrict the utilization over cloud resources. Su
 
 **For more information,**
 
-1.[https://cloud.google.com/iam/docs/understanding-roles#primitive\_roles](https://cloud.google.com/iam/docs/understanding-roles#primitive_roles)
+1.[https://docs.cloud.google.com/iam/docs/roles-permissions#primitive\_roles](https://docs.cloud.google.com/iam/docs/roles-permissions#primitive_roles)
 
 ### Cloud Monitoring:
 
@@ -181,7 +181,7 @@ sudo apt-get install google-fluentd
 
 **For more information,**
 
-1.  [https://cloud.google.com/monitoring/agent](https://cloud.google.com/monitoring/agent)
+1.  [https://docs.cloud.google.com/monitoring/agent](https://docs.cloud.google.com/monitoring/agent)
 
 ##### 2.Create an uptime check:
 
@@ -199,7 +199,7 @@ _[Image no longer available]_
 
 **For more information,**
 
-1.  [https://cloud.google.com/monitoring/alerts/](https://cloud.google.com/monitoring/alerts/)
+1.  [https://docs.cloud.google.com/monitoring/alerts](https://docs.cloud.google.com/monitoring/alerts)
 
 ### Cloud Functions:
 
@@ -221,7 +221,7 @@ Events occur whether or not you choose to respond to them. You create a response
 
 **For more information**
 
-1.  [https://cloud.google.com/functions/docs/concepts/events-triggers](https://cloud.google.com/functions/docs/concepts/events-triggers)
+1.  [https://docs.cloud.google.com/run/docs/function-triggers](https://docs.cloud.google.com/run/docs/function-triggers)
 
 **2.Serverless:**
 
@@ -254,7 +254,7 @@ _[Image no longer available]_
 
 **For more information,**
 
-1.[https://developers.google.com/pubsub/overview](https://developers.google.com/pubsub/overview)
+1.[https://web.archive.org/web/20140922075611/https://developers.google.com/pubsub/overview](https://web.archive.org/web/20140922075611/https://developers.google.com/pubsub/overview)
 
 #### Firewall Rules:
 
@@ -334,7 +334,7 @@ _[Image no longer available]_
 
 **For more information,**
 
-1.  [https://cloud.google.com/deployment-manager/docs/create-advanced-http-load-balanced-deployment](https://cloud.google.com/deployment-manager/docs/create-advanced-http-load-balanced-deployment)
+1.  [https://docs.cloud.google.com/deployment-manager/docs/create-advanced-http-load-balanced-deployment](https://docs.cloud.google.com/deployment-manager/docs/create-advanced-http-load-balanced-deployment)
 
 ### Apache Bench :
 

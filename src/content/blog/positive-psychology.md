@@ -48,7 +48,7 @@ Two real life examples are
 
 _**Both the tables are of equal length and breadth**_
 
-A video to understand positive psychology, [https://www.ted.com/talks/martin\_seligman\_on\_the\_state\_of\_psychology](https://www.ted.com/talks/martin_seligman_on_the_state_of_psychology)
+A video to understand positive psychology, [https://www.ted.com/talks/martin\_seligman\_on\_the\_state\_of\_psychology](https://www.ted.com/talks/martin_seligman_the_new_era_of_positive_psychology)
 
 ### Things we think will make us happy\*
 
@@ -64,7 +64,7 @@ A research done by **Kahneman & Deaton (2010)** displayed that after $75000/year
 
 ![](/blogs/positive-psychology/image-56.webp)
 
-3.2. Perfect Body:  weight loss may not make you feel any happier, Jackson et al. (2014), [Psychological changes following weight loss in overweight and obese adults: A prospective cohort study.](http://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0104552&type=printable)
+3.2. Perfect Body:  weight loss may not make you feel any happier, Jackson et al. (2014), [Psychological changes following weight loss in overweight and obese adults: A prospective cohort study.](https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0104552&type=printable)
 
 ![](/blogs/positive-psychology/image-57.webp)
 
@@ -114,7 +114,7 @@ _**Now our mind does not refer to logical reference point, but it tends to refer
 
 That’s the fact that our minds are built to get used to stuff. We just have these minds that adapt over time and habituate. Again, since we think in terms of vision, we can see this really well in a situation of Perceptual Adaptation.
 
-1.  **Di Tella et al. (2010).** [Happiness adaptation to income and to status in an individual panel.](http://www.people.hbs.edu/rditella/papers/JEBOHappinessAdaptation.pdf) _This paper tells us that we adapt to earning more money (although we don’t adapt to increases in social status as quickly)_
+1.  **Di Tella et al. (2010).** [Happiness adaptation to income and to status in an individual panel.](https://web.archive.org/web/20180712223328/http://www.people.hbs.edu:80/rditella/papers/JEBOHappinessAdaptation.pdf) _This paper tells us that we adapt to earning more money (although we don’t adapt to increases in social status as quickly)_
 
 _This phenomena of Hedonic Adaptation. This is this process of becoming accustomed to both positive stuff and negative stuff, such that the effects you get from that emotionally don’t work as well over time. This is the thing that makes a lot of the awesome stuff we see not as awesome._
 
@@ -122,7 +122,7 @@ _This phenomena of Hedonic Adaptation. This is this process of becoming accustom
 
 Psychologist, Dan Gilbert, with his fantastic book called Stumbling Into Happiness, where he notes that wonderful things are especially wonderful the first time they happen. But they’re wonderful and this wanes with repetition. But the subsequent moments, you just get used to them.
 
-Dan Gilbert’s [TED Talk – The surprising science of happiness](https://www.ted.com/talks/dan_gilbert_asks_why_are_we_happy)
+Dan Gilbert’s [TED Talk – The surprising science of happiness](https://www.ted.com/talks/dan_gilbert_the_surprising_science_of_happiness)
 
 ##### 4 Th feature:
 
@@ -181,7 +181,7 @@ It is the case that you can enjoy something in the here and now, but we have thi
 
 That actually doing the habit of negative visualization, thinking about what things would have been if they didn’t go that way, can cause you to kind of break out of your hedonistic adaptation because you realize, wow I really do enjoy these things, and you’re kind of back at the top of the curve
 
-Koo et al. (2008). [It’s a wonderful life: Mentally subtracting positive events improves people’s effective states, contrary to their effective forecasts.](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2746912/?utm_source=List&utm_campaign=3a7e720154-WBW+(MailChimp)&utm_medium=email&utm_term=0_5b568bad0b-3a7e720154-42565081) This paper tells us thinking about how something good in your life might not have happened actually makes you happier
+Koo et al. (2008). [It’s a wonderful life: Mentally subtracting positive events improves people’s effective states, contrary to their effective forecasts.](https://pmc.ncbi.nlm.nih.gov/articles/PMC2746912/?utm_source=List&utm_campaign=3a7e720154-WBW+(MailChimp)&utm_medium=email&utm_term=0_5b568bad0b-3a7e720154-42565081) This paper tells us thinking about how something good in your life might not have happened actually makes you happier
 
 ##### 3 rd Strategy
 
@@ -202,7 +202,7 @@ Is that it’s affecting all kinds of things that it shouldn’t affect. Writing
 In addition to just writing these five things down, if some of the things you’re grateful for are other people, what if you actually told them? What if you actually shared like, look here, I’m really thankful for you, this means something to me, with other people.
 
 1.  **Barton et al. (2015).** [Linking financial distress to marital quality: The intermediary roles of demand/withdraw and spousal gratitude expressions.](https://gratefulness.org/content/uploads/2015/11/UofG-Study.pdf)This paper tells us being grateful can help us through difficult times (as seen in the case of marriage)
-2.  **Grant & Gino (2010).** [A little thanks goes a long way: Explaining why gratitude expressions motivate prosocial behavior.](https://www.ncbi.nlm.nih.gov/pubmed/20515249) _This paper tells us receiving gratitude makes us feel valued and motivates us to be more generous_
+2.  **Grant & Gino (2010).** [A little thanks goes a long way: Explaining why gratitude expressions motivate prosocial behavior.](https://pubmed.ncbi.nlm.nih.gov/20515249/) _This paper tells us receiving gratitude makes us feel valued and motivates us to be more generous_
 
 ##### 5 Th strategy
 
@@ -216,7 +216,7 @@ _[Image no longer available]_
 
 Well, the idea of concretely re-experiencing is find a way to go back and re-experience what your old reference point was like before. Like if you were at some crappy job before Google, literally go back to that place and remind yourself what it was like. Like re-experience the bad thing before or if you were just unemployed before that, like take some time to like concretely use your imagination and think about what this was like. Or do the kind of version we talked about before, like take eight minutes and like replay what your life was like back then and write down what it felt like. And all of a sudden that will switch your reference point.
 
-**Nelson et al. (2009).** [Enhancing the Television-Viewing Experience through Commercial Interruptions.](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.595.7861&rep=rep1&type=pdf) This paper tells us that commercials actually make watching TV more positive
+**Nelson et al. (2009).** [Enhancing the Television-Viewing Experience through Commercial Interruptions.](https://web.archive.org/web/20210309184728/http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.595.7861&rep=rep1&type=pdf) This paper tells us that commercials actually make watching TV more positive
 
 ##### 2.Stop technique
 
@@ -230,7 +230,7 @@ Turns out another reason that gratitude works so well, is it stops our social co
 
 If you can force yourself to have an interruption in the good times, to stop it and then come back to it later, what you find is that you’re actually setting your reference point in a very positive way.
 
-**Nelson & Meyvis (2008).** [Interrupted consumption: Adaptation and the disruption of hedonistic experience.](http://pages.stern.nyu.edu/~lnelson0/Nelson%20and%20Meyvis.pdf) This paper tells us that despite not wanting them, breaks actually make us enjoy positive experiences more
+**Nelson & Meyvis (2008).** [Interrupted consumption: Adaptation and the disruption of hedonistic experience.](https://web.archive.org/web/20200923145801/http://pages.stern.nyu.edu/~lnelson0/Nelson%20and%20Meyvis.pdf) This paper tells us that despite not wanting them, breaks actually make us enjoy positive experiences more
 
 It means you should be splitting the awesome things that you love most in life. So every time you face a delicious thing, a wonderful thing, a wonderful event, and so on. You could just cruise through that whole thing and not notice or you could split it and pause, and come back to it. And the key is that every time you do that, you’re going to bump out of your hedonistic adaptation curve, you’re going to get a good reference point, and you’re going to enjoy it more.
 
@@ -323,7 +323,7 @@ But that’s what you get. You get this idea that being rich in some sense is be
 
 People that prioritize time over money, people that say they’re more, are happier on average than the folks who end up prioritizing money over time
 
-1.  **Whillans et al. (2016).** [Valuing time over money is associated with greater happiness.](http://ubc-emotionlab.ca/wp-content/uploads/2011/12/Whillans-Weidman-Dunn-2016-Valuing-Time-Over-Money-Increases-Happiness.pdf) _This paper tells us that prioritizing time over money – as a stable preference – makes you happier_.
+1.  **Whillans et al. (2016).** [Valuing time over money is associated with greater happiness.](https://web.archive.org/web/20210125172107/http://ubc-emotionlab.ca/wp-content/uploads/2011/12/Whillans-Weidman-Dunn-2016-Valuing-Time-Over-Money-Increases-Happiness.pdf) _This paper tells us that prioritizing time over money – as a stable preference – makes you happier_.
 2.  **Hershfield et al. (2016)**. [People who choose time over money are happier.](http://journals.sagepub.com/doi/pdf/10.1177/1948550616649239)_As the title suggests, this paper tells us those that choose time over money are happier – the paper also reveals that the majority of people choose money over time_.
 
 ##### 7.Mind control:
@@ -344,13 +344,13 @@ All this goes to see that what this default network seems to be doing is all the
 
 ![](/blogs/positive-psychology/image-958eedaa.webp)
 
-**Mason et al. (2007).** [Wandering minds: The default network and stimulus-independent thought.](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1821121/) _This paper tells us our brains are wired to wander – mind-wandering is associated with activity in the brain’s default network which is the cortical region active when the brain is at rest_
+**Mason et al. (2007).** [Wandering minds: The default network and stimulus-independent thought.](https://pmc.ncbi.nlm.nih.gov/articles/PMC1821121/) _This paper tells us our brains are wired to wander – mind-wandering is associated with activity in the brain’s default network which is the cortical region active when the brain is at rest_
 
 One of those sorts of ways is amazingly meditation seems to be building in brain tissue and kind of strengthening our brains over time. Finally, there’s lots of evidence, new evidence suggesting that meditation can actually help you increase the things that we also see can increase happiness. Things like social connection and kindness and so on.
 
-1.  **Brewer et al. (2011).** [Meditation experience is associated with differences in default mode network activity and connectivity.](https://www.ncbi.nlm.nih.gov/pubmed/22114193) _This paper tells us meditation stops mind-wandering_
-2.  **Fredrickson et al. (2008).** [Open hearts build lives: positive emotions, induced through loving-kindness meditation, build consequential personal resources](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3156028/). _This paper tells us that meditation makes you happier_
-3.  **Hölzel et al. (2011).** [Mindfulness practice leads to increases in regional brain gray matter density.](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3004979/?__hstc=133243537.972fdd7a7debc8575bac5a80cf7e1683.1478390400069.1478390400070.1478390400071.1&__hssc=133243537.1.1478390400072&__hsfp=1773666937) _This paper tells us meditation increases gray matter_
+1.  **Brewer et al. (2011).** [Meditation experience is associated with differences in default mode network activity and connectivity.](https://pubmed.ncbi.nlm.nih.gov/22114193/) _This paper tells us meditation stops mind-wandering_
+2.  **Fredrickson et al. (2008).** [Open hearts build lives: positive emotions, induced through loving-kindness meditation, build consequential personal resources](https://pmc.ncbi.nlm.nih.gov/articles/PMC3156028/). _This paper tells us that meditation makes you happier_
+3.  **Hölzel et al. (2011).** [Mindfulness practice leads to increases in regional brain gray matter density.](https://pmc.ncbi.nlm.nih.gov/articles/PMC3004979/?__hstc=133243537.972fdd7a7debc8575bac5a80cf7e1683.1478390400069.1478390400070.1478390400071.1&__hssc=133243537.1.1478390400072&__hsfp=1773666937) _This paper tells us meditation increases gray matter_
 
 #### Healthy practice:
 
@@ -391,7 +391,7 @@ In addition and I think even more important, you can do small things to promote 
 
 The point is that having others around you who are doing this stuff does two things. One is it promotes the positive habits, but also increases kindness, social connection, all this other stuff that we think matters a lot
 
-**Wansink et al. (2016).** [Slim by design: kitchen counter correlates of obesity.](https://www.ncbi.nlm.nih.gov/pubmed/26481966) _This paper tells us how environmental factors (specifically the types of food visible on the kitchen counter) influences eating habits and health – the presence of fruit on the counter was associated with lower BMI_.
+**Wansink et al. (2016).** [Slim by design: kitchen counter correlates of obesity.](https://pubmed.ncbi.nlm.nih.gov/26481966/) _This paper tells us how environmental factors (specifically the types of food visible on the kitchen counter) influences eating habits and health – the presence of fruit on the counter was associated with lower BMI_.
 
 ##### 2.Goal setting:
 
@@ -413,7 +413,7 @@ So, if I want to remember my keys, I think of some specific action I’m going t
 
 **A technique that researchers have come up with that they call WOOP, which is an acronym for Wish, Outcome, Obstacles, and Plan.**
 
-1.  **Duckworth et al. (2013).** [From fantasy to action: Mental contrasting with implementation intentions (MCII) improves academic performance in children.](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4106484/) _This paper tells us mental contrasting and implementation plans (via the WOOP technique) can help you achieve goals as seen in improved academic performance_
+1.  **Duckworth et al. (2013).** [From fantasy to action: Mental contrasting with implementation intentions (MCII) improves academic performance in children.](https://pmc.ncbi.nlm.nih.gov/articles/PMC4106484/) _This paper tells us mental contrasting and implementation plans (via the WOOP technique) can help you achieve goals as seen in improved academic performance_
 2.  **_Stadler et al. (2009)._** [Physical activity in women: Effects of a self-regulation intervention.](http://www.psych.nyu.edu/gollwitzer/09_Stadler_Oettingen_Gollwitzer_Physical_Activity_in_Wom.pdf) _This paper tells us self-regulation (via the WOOP technique) can help you stick to your exercise plan_
 
 _[Image no longer available]_

@@ -286,7 +286,7 @@ We are using inbuilt module of Stack and queue in our code, let me share the pse
 3.  End Loop
 4.  Pop out all the nodes from Stack\_Two and print it.
 
-For better understanding , [https://algorithms.tutorialhorizon.com/binary-tree-postorder-traversal-non-recursive-approach/](https://algorithms.tutorialhorizon.com/binary-tree-postorder-traversal-non-recursive-approach/)
+For better understanding , [https://tutorialhorizon.com/algorithms/binary-tree-postorder-traversal-non-recursive-approach/](https://tutorialhorizon.com/algorithms/binary-tree-postorder-traversal-non-recursive-approach/)
 
 ```cpp
 void BinaryTree ::nonrecursivepreorder(Node *currentnode)

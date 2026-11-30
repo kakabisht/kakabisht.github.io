@@ -30,6 +30,18 @@ You need:
 docsbot never edits your docs and sends nothing off your machine unless you configure it
 to, so it is safe to try on any repository.
 
+## How docsbot works
+
+docsbot is a single binary. The analysis commands read your docs and report on them. `convert`
+and `draft` write new files to a folder you review. The agent also reads your code and product
+context, and nothing it drafts reaches the docs until it passes a score gate and a person
+approves it.
+
+![How docsbot works. Docs feed four kinds of command inside docsbot: analyze (check, graph, audit and agent-ready), which produces findings, a graph, scores and llms.txt; convert, which produces Markdown and a report; draft, which produces a cited draft with flags; and the agent. The agent also reads the code, optionally at a Git ref, and product context over MCP, for example from docsbot mcp serve. It finds gaps, drafts and validates. A draft with blockers or a score under 80 does not pass. One that passes goes to human review: an approved new page is added with agent approve --publish, and for an existing page a person applies the diff.](/docsbot/images/how-docsbot-works.svg)
+
+This guide starts with `check`, the command most teams run first. [What to try next](#what-to-try-next)
+links to a guide for each of the others.
+
 ## 1. Install docsbot
 
 ```bash

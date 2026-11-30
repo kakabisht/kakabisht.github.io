@@ -14,7 +14,7 @@ I took Introduction to Artificial Intelligence class at my university given by [
 
 ![](/blogs/introduction-to-classification-along-with-prerequisites/classification-b.webp)
 
-_Credits: [https://cdn-images-1.medium.com/max/1600/0\*5XOGJ81j9aEJ8pSQ.png](https://cdn-images-1.medium.com/max/1600/0*5XOGJ81j9aEJ8pSQ.png)_
+_Credits: [https://cdn-images-1.medium.com/max/1600/0\*5XOGJ81j9aEJ8pSQ.png](https://cdn-images-1.medium.com/v2/resize:fit:1600/0*5XOGJ81j9aEJ8pSQ.png)_
 
 ### Things to know before learning Classification,
 
@@ -331,7 +331,7 @@ F1 score = 0.7735 %
 
 1.  [https://www.cs.toronto.edu/~urtasun/courses/CSC411\_Fall16/CSC411\_Fall16.html](https://www.cs.toronto.edu/~urtasun/courses/CSC411_Fall16/CSC411_Fall16.html)
 2.  [https://people.csail.mit.edu/dsontag/courses/ml12/](https://people.csail.mit.edu/dsontag/courses/ml12/)
-3.  [https://www.autonlab.org/resources/tutorials](https://www.autonlab.org/resources/tutorials)
+3.  [https://web.archive.org/web/20200922164248/https://www.autonlab.org/resources/tutorials](https://web.archive.org/web/20200922164248/https://www.autonlab.org/resources/tutorials)
 
 **Previous blog was related to regression** : [https://programmerprodigy.code.blog/2021/05/15/introduction-to-regression-along-with-prerequisites/](/blogs/introduction-to-regression-along-with-prerequisites/)
 

@@ -330,8 +330,8 @@ Problem reduces to coin-changing x–ck cents, which, by induction,is optimally 
 
 **Greedy algorithms is applied in the following algorithms,**
 
-1.  [Prim’s algorithm](https://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-046j-design-and-analysis-of-algorithms-spring-2015/lecture-notes/MIT6_046JS15_lec12.pdf)
-2.  [Kruskal’s algorithm](https://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-046j-design-and-analysis-of-algorithms-spring-2015/lecture-notes/MIT6_046JS15_lec12.pdf)
+1.  [Prim’s algorithm](https://web.archive.org/web/20160327084318/http://ocw.mit.edu:80/courses/electrical-engineering-and-computer-science/6-046j-design-and-analysis-of-algorithms-spring-2015/lecture-notes/MIT6_046JS15_lec12.pdf)
+2.  [Kruskal’s algorithm](https://web.archive.org/web/20160327084318/http://ocw.mit.edu:80/courses/electrical-engineering-and-computer-science/6-046j-design-and-analysis-of-algorithms-spring-2015/lecture-notes/MIT6_046JS15_lec12.pdf)
 3.  [Dijkstra’s algorithm](https://algotree.org/algorithms/single_source_shortest_path/)
 4.  Huffman trees
 5.  Job sequencing with deadlines/activity selection problem

@@ -176,7 +176,7 @@ Let’s say you are at top of a hill and you want to reach the bottom of the hil
 
 _[Image no longer available]_
 
-_Credits: [https://www.fromthegenesis.com/wp-content/uploads/2019/10/gd1510.png](https://www.fromthegenesis.com/wp-content/uploads/2019/10/gd1510.png)_
+_Credits: [https://web.archive.org/web/20231210003552/https://www.fromthegenesis.com/wp-content/uploads/2019/10/gd1510.png](https://web.archive.org/web/20231210003552/https://www.fromthegenesis.com/wp-content/uploads/2019/10/gd1510.png)_
 
 Depending on the amount of data, we make a trade-off between the accuracy of the parameter update and the time it takes to perform an update.
 

@@ -31,7 +31,7 @@ Since it doesn’t use a predefined schema that is enforced by a database engine
 
 ![](/blogs/introduction-to-key-value-data-store-along-with-use-cases/schemaless.webp)
 
-_Credits: [https://www.flyingmachinestudios.com/assets/images/posts/datomic/schCredits](https://www.flyingmachinestudios.com/assets/images/posts/datomic/schCredits): [https://www.flyingmachinestudios.com/assets/images/posts/datomic/schemaless.pngemaless.png](https://www.flyingmachinestudios.com/assets/images/posts/datomic/schemaless.pngemaless.png)_
+_Credits: [https://www.flyingmachinestudios.com/assets/images/posts/datomic/schemaless.png](https://web.archive.org/web/20240116050156/https://www.flyingmachinestudios.com/assets/images/posts/datomic/schemaless.png)_
 
 **_NoSQL databases are popular with developers because they do not require an upfront schema design; they are able to build code without waiting for a database to be designed and built._**
 
@@ -191,7 +191,7 @@ Through the use of the key management service, KMS, you are able to select eithe
 
 1.  [https://www.dynamodbguide.com/what-is-dynamo-db](https://www.dynamodbguide.com/what-is-dynamo-db)
 2.  [https://medium.com/@uditsharma/internals-of-dynamodb-b3b7912256ae](https://medium.com/@uditsharma/internals-of-dynamodb-b3b7912256ae)
-3.  [https://cloudacademy.com/blog/dynamodb-replication-and-partitioning-part-4/](https://cloudacademy.com/blog/dynamodb-replication-and-partitioning-part-4/)
+3.  [https://web.archive.org/web/20220117190847/https://cloudacademy.com/blog/dynamodb-replication-and-partitioning-part-4/](https://web.archive.org/web/20220117190847/https://cloudacademy.com/blog/dynamodb-replication-and-partitioning-part-4/)
 
 ### _B.Yahoo PNUTS:_
 

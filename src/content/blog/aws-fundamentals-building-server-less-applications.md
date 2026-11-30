@@ -307,6 +307,6 @@ _[Image no longer available]_
 14.  Now, this Send Message button allows us to send a message to the chatbot.
 15.  My chatbot is now available via my Facebook page.
 
-Examples and details about how to do this can be found in the [Lex Documentation](https://docs.aws.amazon.com/lex/latest/dg/example1.html).
+Examples and details about how to do this can be found in the [Lex Documentation](https://web.archive.org/web/20210127150151/https://docs.aws.amazon.com/lex/latest/dg/example1.html).
 
 Previous blog in the series was about migrating to cloud, [http://programmerprodigy.code.blog/2020/06/05/aws-fundamentals-migrating-to-the-cloud/](/blogs/aws-fundamentals-migrating-to-the-cloud/)

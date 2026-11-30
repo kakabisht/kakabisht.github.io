@@ -31,7 +31,7 @@ Since it doesn’t use a predefined schema that is enforced by a database engine
 
 ![](/blogs/introduction-to-document-value-data-store-along-with-use-case/schemaless.webp)
 
-_Credits: [https://www.flyingmachinestudios.com/assets/images/posts/datomic/schCredits](https://www.flyingmachinestudios.com/assets/images/posts/datomic/schCredits): [https://www.flyingmachinestudios.com/assets/images/posts/datomic/schemaless.pngemaless.png](https://www.flyingmachinestudios.com/assets/images/posts/datomic/schemaless.pngemaless.png)_
+_Credits: [https://www.flyingmachinestudios.com/assets/images/posts/datomic/schemaless.png](https://web.archive.org/web/20240116050156/https://www.flyingmachinestudios.com/assets/images/posts/datomic/schemaless.png)_
 
 **_NoSQL databases are popular with developers because they do not require an upfront schema design; they are able to build code without waiting for a database to be designed and built._**
 
@@ -97,7 +97,7 @@ A record in MongoDB is a document, which is a data structure composed of field a
 
 ![](/blogs/introduction-to-document-value-data-store-along-with-use-case/mongodb-for-dbas-bson.svg)
 
-_Credits: [http://crocodillon.com/images/blog/2013/mongodb-for-dbas\_\_bson.png](http://crocodillon.com/images/blog/2013/mongodb-for-dbas__bson.png)_
+_Credits: [http://crocodillon.com/images/blog/2013/mongodb-for-dbas\_\_bson.png](https://web.archive.org/web/20250505043359/http://crocodillon.com/images/blog/2013/mongodb-for-dbas__bson.png)_
 
 **Some documents created by internal MongoDB processes may have duplicate fields, but _no_ MongoDB process will _ever_ add duplicate fields to an existing user document.**
 
@@ -143,7 +143,7 @@ Use indexes to improve performance for common queries. Build indexes on fields t
 
 _[Image no longer available]_
 
-_Credits: [https://docs.mongodb.com/manual/images/index-for-sort.bakedsvg.svg](https://docs.mongodb.com/manual/images/index-for-sort.bakedsvg.svg)_
+_Credits: [https://web.archive.org/web/20210804062116/https://docs.mongodb.com/manual/images/index-for-sort.bakedsvg.svg](https://web.archive.org/web/20210804062116/https://docs.mongodb.com/manual/images/index-for-sort.bakedsvg.svg)_
 
 As you create indexes, consider the following behaviors of indexes:
 
@@ -153,13 +153,13 @@ As you create indexes, consider the following behaviors of indexes:
 
 #### _Replication?_
 
-Replication provides redundancy and increases [data availability](https://docs.mongodb.com/manual/reference/glossary/#std-term-high-availability). With multiple copies of data on different database servers, replication provides a level of fault tolerance against the loss of a single database server.
+Replication provides redundancy and increases [data availability](https://www.mongodb.com/docs/manual/reference/glossary/#std-term-high-availability). With multiple copies of data on different database servers, replication provides a level of fault tolerance against the loss of a single database server.
 
 In some cases, replication can provide increased read capacity as clients can send read operations to different servers. Maintaining copies of data in different data centers can increase data locality and availability for distributed applications. You can also maintain additional copies for dedicated purposes, such as disaster recovery, reporting, or backup.
 
 _[Image no longer available]_
 
-_Credits:[https://docs.mongodb.com/manual/images/replica-set-primary-with-secondary-and-arbiter.bakedsvg.svg](https://docs.mongodb.com/manual/images/replica-set-primary-with-secondary-and-arbiter.bakedsvg.svg)_
+_Credits:[https://web.archive.org/web/20210804062114/https://docs.mongodb.com/manual/images/replica-set-primary-with-secondary-and-arbiter.bakedsvg.svg](https://web.archive.org/web/20210804062114/https://docs.mongodb.com/manual/images/replica-set-primary-with-secondary-and-arbiter.bakedsvg.svg)_
 
 1.  The primary node receives all write operations and records all changes to its data sets in its operation log.
 2.  The secondaries replicate the primary’s oplog and apply the operations to their data sets such that the secondaries’ data sets reflect the primary’s data set.
@@ -175,10 +175,10 @@ To distribute data and application traffic in a sharded collection, MongoDB uses
 
 _[Image no longer available]_
 
-_Credits: [https://docs.mongodb.com/manual/images/sharded-cluster-production-architecture.bakedsvg.svg](https://docs.mongodb.com/manual/images/sharded-cluster-production-architecture.bakedsvg.svg)_
+_Credits: [https://web.archive.org/web/20210804061855/https://docs.mongodb.com/manual/images/sharded-cluster-production-architecture.bakedsvg.svg](https://web.archive.org/web/20210804061855/https://docs.mongodb.com/manual/images/sharded-cluster-production-architecture.bakedsvg.svg)_
 
 #### For more information on Mongo DB
 
-1.  [https://geekflare.com/mongodb-sharding-best-practices/](https://docs.mongodb.com/manual/)
+1.  [https://geekflare.com/mongodb-sharding-best-practices/](https://www.mongodb.com/docs/manual/)
 2.  [https://publish.illinois.edu/assured-cloudcomputing/files/2014/11/Gosh-MongoDB-Architecture.pdf](https://publish.illinois.edu/assured-cloudcomputing/files/2014/11/Gosh-MongoDB-Architecture.pdf)
 3.  [https://pepa.holla.cz/wp-content/uploads/2016/11/MongoDB\_Architecture\_Guide.pdf](https://pepa.holla.cz/wp-content/uploads/2016/11/MongoDB_Architecture_Guide.pdf)

@@ -38,7 +38,7 @@ There are three types of cloud data storage: object storage, file storage, and b
 
 _[Image no longer available]_
 
-_Credits: [https://www.emc.com/content/dam/uwaem/production-design-assets/en/sdsaemmodule/images/ecs-object-storage-parking-your-data-storage-models-compared.gif](https://www.emc.com/content/dam/uwaem/production-design-assets/en/sdsaemmodule/images/ecs-object-storage-parking-your-data-storage-models-compared.gif)_
+_Credits: [https://web.archive.org/web/20190326101724/https://www.emc.com/content/dam/uwaem/production-design-assets/en/sdsaemmodule/images/ecs-object-storage-parking-your-data-storage-models-compared.gif](https://web.archive.org/web/20190326101724/https://www.emc.com/content/dam/uwaem/production-design-assets/en/sdsaemmodule/images/ecs-object-storage-parking-your-data-storage-models-compared.gif)_
 
 **A. Block Storage**: It breaks up data into blocks and then stores those blocks as separate pieces, each with a unique identifier.
 
@@ -62,7 +62,7 @@ _Credits: [https://www.emc.com/content/dam/uwaem/production-design-assets/en/sds
 
 ![](/blogs/introduction-to-cloud-storage/bed78-iu.png)
 
-_Credits: [https://miro.medium.com/max/880/1\*5S0qCBfI8Lc58eKARxFAyQ.png](https://miro.medium.com/max/880/1*5S0qCBfI8Lc58eKARxFAyQ.png)_
+_Credits: [https://miro.medium.com/max/880/1\*5S0qCBfI8Lc58eKARxFAyQ.png](https://miro.medium.com/v2/resize:fit:880/1*5S0qCBfI8Lc58eKARxFAyQ.png)_
 
 **_How to create an EBS Volume?_**
 
@@ -77,9 +77,9 @@ _Credits: [https://bogotobogo.com/DevOps/AWS/images/EBS\_Backed\_Image\_Creation
 
 **_For more information on on Block Storage,_**
 
-1.  [https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AmazonEBS.html](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AmazonEBS.html)
+1.  [https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html](https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html)
 2.  [https://aws.amazon.com/ebs/?ebs-whats-new.sort-by=item.additionalFields.postDateTime&ebs-whats-new.sort-order=desc](https://aws.amazon.com/ebs/?ebs-whats-new.sort-by=item.additionalFields.postDateTime&ebs-whats-new.sort-order=desc)
-3.  [https://in.pcmag.com/storage/42372/ssd-vs-hdd-whats-the-difference](https://in.pcmag.com/storage/42372/ssd-vs-hdd-whats-the-difference)
+3.  [https://web.archive.org/web/20210224120715/https://in.pcmag.com/storage/42372/ssd-vs-hdd-whats-the-difference](https://web.archive.org/web/20210224120715/https://in.pcmag.com/storage/42372/ssd-vs-hdd-whats-the-difference)
 
 **_B.Object Storage_**: Data that does not conform to, or cannot be organized easily into, a traditional relational database with rows and columns.
 
@@ -91,7 +91,7 @@ _**S3 is a regional service and so when uploading data you as the customer are r
 
 _[Image no longer available]_
 
-_Credits: [https://image.slidesharecdn.com/commonworkloadsontheawscloud-150327005120-conversion-gate01/95/common-workloads-on-the-aws-cloud-12-638.jpg?cb=1427690175](https://image.slidesharecdn.com/commonworkloadsontheawscloud-150327005120-conversion-gate01/95/common-workloads-on-the-aws-cloud-12-638.jpg?cb=1427690175)_
+_Credits: [https://web.archive.org/web/20200917050937/https://image.slidesharecdn.com/commonworkloadsontheawscloud-150327005120-conversion-gate01/95/common-workloads-on-the-aws-cloud-12-638.jpg?cb=1427690175](https://web.archive.org/web/20200917050937/https://image.slidesharecdn.com/commonworkloadsontheawscloud-150327005120-conversion-gate01/95/common-workloads-on-the-aws-cloud-12-638.jpg?cb=1427690175)_
 
 **_How to store objects in S3,_**
 
@@ -159,7 +159,7 @@ _Credits: [https://blocksandfiles.com/wp-content/uploads/2020/11/AWS-archive-tie
 
 **_For more information on Object Storage,_**
 
-1.  [https://aws.amazon.com/what-is-cloud-object-storage/](https://aws.amazon.com/what-is-cloud-object-storage/)
+1.  [https://aws.amazon.com/what-is/object-storage/](https://aws.amazon.com/what-is/object-storage/)
 2.  [https://aws.amazon.com/s3/](https://aws.amazon.com/s3/)
 3.  [https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingObjects.html](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingObjects.html)
 
@@ -195,7 +195,7 @@ _Credits: [https://d1.awsstatic.com/r2018/b/EFS/product-page-diagram-Amazon-EFS-
 
 _[Image no longer available]_
 
-_Credits: [https://image.slidesharecdn.com/5-170425003714/95/choosing-the-right-cloud-storage-for-media-and-entertainment-workloads-april-2017-aws-online-tech-talks-27-638.jpg?cb=1493080723](https://image.slidesharecdn.com/5-170425003714/95/choosing-the-right-cloud-storage-for-media-and-entertainment-workloads-april-2017-aws-online-tech-talks-27-638.jpg?cb=1493080723)_
+_Credits: [https://web.archive.org/web/20200917073243/https://image.slidesharecdn.com/5-170425003714/95/choosing-the-right-cloud-storage-for-media-and-entertainment-workloads-april-2017-aws-online-tech-talks-27-638.jpg?cb=1493080723](https://web.archive.org/web/20200917073243/https://image.slidesharecdn.com/5-170425003714/95/choosing-the-right-cloud-storage-for-media-and-entertainment-workloads-april-2017-aws-online-tech-talks-27-638.jpg?cb=1493080723)_
 
 ### _AWS Cloud Storage for Disaster Recovery_
 
@@ -242,7 +242,7 @@ Some of these security features, which can help you maintain a level of data pro
 
 _[Image no longer available]_
 
-_Credits: [https://image.slidesharecdn.com/aws-security-fundamentals-0923-1beef3da-0459-4147-a5a4-fb6541bd6c0e-976015146-190918173203/95/aws-cloud-security-fundamentals-24-638.jpg?cb=1568827942](https://image.slidesharecdn.com/aws-security-fundamentals-0923-1beef3da-0459-4147-a5a4-fb6541bd6c0e-976015146-190918173203/95/aws-cloud-security-fundamentals-24-638.jpg?cb=1568827942)_
+_Credits: [https://web.archive.org/web/20240115152617/https://image.slidesharecdn.com/aws-security-fundamentals-0923-1beef3da-0459-4147-a5a4-fb6541bd6c0e-976015146-190918173203/95/aws-cloud-security-fundamentals-24-638.jpg?cb=1568827942](https://web.archive.org/web/20240115152617/https://image.slidesharecdn.com/aws-security-fundamentals-0923-1beef3da-0459-4147-a5a4-fb6541bd6c0e-976015146-190918173203/95/aws-cloud-security-fundamentals-24-638.jpg?cb=1568827942)_
 
 #### _S3 as a data backup Solution_?
 
@@ -268,7 +268,7 @@ _Credits: [https://d1.awsstatic.com/Image\_Thumbs/webinar-slides-thumb/April%202
 
 1.  [https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/plan-for-disaster-recovery-dr.html](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/plan-for-disaster-recovery-dr.html)
 2.  [https://aws.amazon.com/blogs/database/implementing-a-disaster-recovery-strategy-with-amazon-rds/](https://aws.amazon.com/blogs/database/implementing-a-disaster-recovery-strategy-with-amazon-rds/)
-3.  [https://docs.aws.amazon.com/prescriptive-guidance/latest/backup-recovery/on-premises-to-aws.html](https://docs.aws.amazon.com/prescriptive-guidance/latest/backup-recovery/on-premises-to-aws.html)
+3.  [https://web.archive.org/web/20220719184627/https://docs.aws.amazon.com/prescriptive-guidance/latest/backup-recovery/on-premises-to-aws.html](https://web.archive.org/web/20220719184627/https://docs.aws.amazon.com/prescriptive-guidance/latest/backup-recovery/on-premises-to-aws.html)
 
 _For more information, [https://awseducate.instructure.com/courses/197/pages/aws-cloud-computing-fundamentals?module\_item\_id=9215](https://awseducate.instructure.com/courses/197/pages/aws-cloud-computing-fundamentals?module_item_id=9215)_
 

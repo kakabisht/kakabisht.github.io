@@ -185,4 +185,4 @@ For more information about how to get started with technical writing, refer:
 -   [Tech writing course by Google](https://developers.google.com/tech-writing/overview)
 -   [Docs as Ecosystem](https://www.amazon.in/Docs-as-Ecosystem-Community-Approach-Engineering-Documentation/dp/1484293274) book by Alejandra Quetzalli(my GSoD mentor)
 
-I made a presentation a few months back while preparing for a [talk about technical writing](https://www.slideshare.net/slideshows/techwriting101/266269093) to a tech community.
+I made a presentation a few months back while preparing for a [talk about technical writing](https://www.slideshare.net/slideshow/techwriting101/266269093) to a tech community.

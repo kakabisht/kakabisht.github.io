@@ -567,7 +567,7 @@ Useful links to further learn from,
 
 1.  [https://www.w3schools.com/](https://www.w3schools.com/)
 2.  [https://developer.mozilla.org/en-US/](https://developer.mozilla.org/en-US/)
-3.  [https://www.slideshare.net/100002045683871/intro-to-web-dev-235572016?qid=42ae46b7-594a-4b3f-b192-c42d5e769d67&v=&b=&from\_search=4](https://www.slideshare.net/100002045683871/intro-to-web-dev-235572016?qid=42ae46b7-594a-4b3f-b192-c42d5e769d67&v=&b=&from_search=4)
+3.  [https://www.slideshare.net/100002045683871/intro-to-web-dev-235572016?qid=42ae46b7-594a-4b3f-b192-c42d5e769d67&v=&b=&from\_search=4](https://www.slideshare.net/slideshow/intro-to-web-dev-235572016/235572016)
 4.  [https://getbootstrap.com/docs/3.3/https://getbootstrap.com/docs/3.3/](https://getbootstrap.com/docs/3.3/)
 
 **_Next Blog contains JavaScript :_** [https://programmerprodigy.code.blog/2020/06/24/javascript-basics-for-web-development/](/blogs/javascript-basics-for-web-development/)

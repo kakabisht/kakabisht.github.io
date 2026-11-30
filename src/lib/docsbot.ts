@@ -16,6 +16,9 @@ export interface SourceDoc {
   contents: string;
 }
 
+/** Images in the docs folder are copied to the site (public/docsbot/) and linked there. */
+export const ASSET_EXTENSIONS = /\.(png|jpe?g|gif|svg|webp|avif)$/i;
+
 /** A file to write into the site's content collection. */
 export interface SiteDoc {
   /** Path relative to the content folder, for example "solutions/check.md" or "index.md". */
@@ -45,10 +48,16 @@ export function siteFileFor(docPath: string): string {
 /**
  * Rewrites one link target found in docPath.
  * - links to pages that are published become site routes, keeping the #anchor
+ * - links to images in the docs folder that are copied to the site become /docsbot/<path>
  * - links to anything else in the repository (code, config, unpublished pages) go to GitHub
  * - external links, mail links and same-page anchors are left alone
  */
-export function rewriteTarget(target: string, docPath: string, published: Set<string>): string {
+export function rewriteTarget(
+  target: string,
+  docPath: string,
+  published: Set<string>,
+  assets: Set<string> = new Set()
+): string {
   if (/^[a-z][a-z0-9+.-]*:/i.test(target) || target.startsWith('#') || target.startsWith('//')) {
     return target;
   }
@@ -69,6 +78,7 @@ export function rewriteTarget(target: string, docPath: string, published: Set<st
   if (repoPath.startsWith(docsPrefix)) {
     const inDocs = repoPath.slice(docsPrefix.length);
     if (published.has(inDocs)) return routeFor(inDocs) + hash;
+    if (assets.has(inDocs)) return `${DOCSBOT_BASE}/${inDocs}${hash}`;
     // a folder link that has a published index page
     for (const index of ['README.md', 'index.md']) {
       const candidate = posix.join(inDocs, index);
@@ -83,11 +93,16 @@ const referenceLink = /^(\s{0,3}\[[^\]\n]+\]:\s*)(<[^>\n]+>|\S+)(.*)$/;
 const fence = /^\s{0,3}(`{3,}|~{3,})/;
 
 /** Rewrites every Markdown link in a page, leaving fenced code and inline code alone. */
-export function rewriteLinks(markdown: string, docPath: string, published: Set<string>): string {
+export function rewriteLinks(
+  markdown: string,
+  docPath: string,
+  published: Set<string>,
+  assets: Set<string> = new Set()
+): string {
   const rewrite = (raw: string) => {
     const angled = raw.startsWith('<') && raw.endsWith('>');
     const target = angled ? raw.slice(1, -1) : raw;
-    const next = rewriteTarget(target, docPath, published);
+    const next = rewriteTarget(target, docPath, published, assets);
     return angled ? `<${next}>` : next;
   };
 
@@ -156,9 +171,9 @@ export function isDraft(markdown: string): boolean {
 
 /**
  * Builds the site's content files from the repository's docs. Drafts are skipped,
- * links are rewritten, and each page gets a title, a description and its source path.
+ * links are rewritten (image links to the copies in assets, paths relative to docs/), and each page gets a title, a description and its source path.
  */
-export function buildSiteDocs(sources: SourceDoc[]): SiteDoc[] {
+export function buildSiteDocs(sources: SourceDoc[], assets: Set<string> = new Set()): SiteDoc[] {
   const docs = sources
     .filter((doc) => doc.path.toLowerCase().endsWith('.md') && !isDraft(doc.contents))
     .sort((a, b) => a.path.localeCompare(b.path));
@@ -177,7 +192,7 @@ export function buildSiteDocs(sources: SourceDoc[]): SiteDoc[] {
       '---',
       ''
     ].join('\n');
-    const rewritten = rewriteLinks(body, doc.path, published).replace(/^\n+/, '');
+    const rewritten = rewriteLinks(body, doc.path, published, assets).replace(/^\n+/, '');
     return {
       file: siteFileFor(doc.path),
       contents: `${frontMatter}\n${rewritten.replace(/\s*$/, '\n')}`

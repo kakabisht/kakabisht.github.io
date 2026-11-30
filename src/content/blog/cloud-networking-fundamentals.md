@@ -67,8 +67,8 @@ _Credits: [https://docs.aws.amazon.com/vpc/latest/peering/images/update-route-ta
 
 **For more information about Subnets,**
 
-1.  [https://docs.aws.amazon.com/vpc/latest/userguide/VPC\_Subnets.html](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Subnets.html)
-2.  [https://docs.aws.amazon.com/vpc/latest/userguide/working-with-vpcs.html](https://docs.aws.amazon.com/vpc/latest/userguide/working-with-vpcs.html)
+1.  [https://docs.aws.amazon.com/vpc/latest/userguide/VPC\_Subnets.html](https://docs.aws.amazon.com/vpc/latest/userguide/how-it-works.html)
+2.  [https://docs.aws.amazon.com/vpc/latest/userguide/create-vpc.html](https://docs.aws.amazon.com/vpc/latest/userguide/create-vpc.html)
 3.  [https://docs.aws.amazon.com/vpc/latest/userguide/default-vpc.html](https://docs.aws.amazon.com/vpc/latest/userguide/default-vpc.html)
 
 #### Q. _What do you mean by VPC Peering?_
@@ -139,8 +139,8 @@ _Credits: [http://programmerprodigycode.wordpress.com/wp-content/uploads/2021/03
 
 **For more information about Security Groups,**
 
-1.  [https://docs.aws.amazon.com/vpc/latest/userguide/VPC\_SecurityGroups.html](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html)
-2.  [https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/default-custom-security-groups.html](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/default-custom-security-groups.html)
+1.  [https://docs.aws.amazon.com/vpc/latest/userguide/VPC\_SecurityGroups.html](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html)
+2.  [https://docs.aws.amazon.com/vpc/latest/userguide/default-security-group.html](https://docs.aws.amazon.com/vpc/latest/userguide/default-security-group.html)
 
 #### Q. What do you mean by Nat Gateway?
 
@@ -167,7 +167,7 @@ _Credits: [https://packetswitch.co.uk/content/images/2020/06/Ghost-3-x-NAT-Gatew
 **For more information about NAT Gateway,**
 
 1.  [https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html)
-2.  [https://aws.amazon.com/premiumsupport/knowledge-center/nat-gateway-vpc-private-subnet/](https://aws.amazon.com/premiumsupport/knowledge-center/nat-gateway-vpc-private-subnet/)
+2.  [https://repost.aws/knowledge-center/nat-gateway-vpc-private-subnet](https://repost.aws/knowledge-center/nat-gateway-vpc-private-subnet)
 
 #### Q. _What do you mean by Bastion Hosts?_
 
@@ -177,7 +177,7 @@ Consider a scenario where you might have EC2 instances sitting in a private subn
 
 _[Image no longer available]_
 
-_Credits: [https://blog.ippon.tech/content/images/2020/11/Topology.png](https://blog.ippon.tech/content/images/2020/11/Topology.png)_
+_Credits: [https://web.archive.org/web/20221112084923/https://blog.ippon.tech/content/images/2020/11/Topology.png](https://web.archive.org/web/20221112084923/https://blog.ippon.tech/content/images/2020/11/Topology.png)_
 
 Using this as a jump server and connect from the bastion host through to our instances in private subnet using SSH.
 
@@ -198,8 +198,8 @@ _Credits: [http://justsomestuff.co.uk/theblog/wp-content/uploads/2017/01/VPC-bas
 
 **For more information about bastion hosts,**
 
-1.  [https://docs.aws.amazon.com/quickstart/latest/linux-bastion/overview.html](https://docs.aws.amazon.com/quickstart/latest/linux-bastion/overview.html)
-2.  [https://docs.aws.amazon.com/quickstart/latest/linux-bastion/architecture.html](https://docs.aws.amazon.com/quickstart/latest/linux-bastion/architecture.html)
+1.  [https://web.archive.org/web/20191215080216/https://docs.aws.amazon.com/quickstart/latest/linux-bastion/overview.html](https://web.archive.org/web/20191215080216/https://docs.aws.amazon.com/quickstart/latest/linux-bastion/overview.html)
+2.  [https://web.archive.org/web/20201112021111/https://docs.aws.amazon.com/quickstart/latest/linux-bastion/architecture.html](https://web.archive.org/web/20201112021111/https://docs.aws.amazon.com/quickstart/latest/linux-bastion/architecture.html)
 
 ### Q. _How to connect to on-premises networks_?
 

@@ -10,7 +10,7 @@ imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2020/06/03/aws-fundamentals-addressing-security-risk/"
 ---
 
-Hello, this is course 2 in AWS Fundamentals. It majorly focuses on security and organizations. The link for the course is, [https://www.coursera.org/learn/aws-fundamentals-addressing-security-risk/home/welcome](https://www.coursera.org/learn/aws-fundamentals-addressing-security-risk/home/welcome)
+Hello, this is course 2 in AWS Fundamentals. It majorly focuses on security and organizations. The link for the course is, [https://web.archive.org/web/20220313104623/https://www.coursera.org/learn/aws-fundamentals-addressing-security-risk/home/welcome](https://web.archive.org/web/20220313104623/https://www.coursera.org/learn/aws-fundamentals-addressing-security-risk/home/welcome)
 
 Some of the topics have been covered in the previous blog, still I will try to explain them in brief.
 
@@ -302,7 +302,7 @@ Amazon Simple Storage Service (Amazon S3) is an object storage service that offe
 
 #### 2.Amazon S3 Glacier :
 
-Amazon S3 Glacier is a secure, durable, and extremely low-cost cloud storage service for data archiving and long-term backup. It is designed to deliver 99.999999999% durability, and provides comprehensive security and compliance capabilities that can help meet even the most stringent regulatory requirements.  More information on Amazon S3 Glacier can be found at: [https://aws.amazon.com/glacier/](https://aws.amazon.com/glacier/) 
+Amazon S3 Glacier is a secure, durable, and extremely low-cost cloud storage service for data archiving and long-term backup. It is designed to deliver 99.999999999% durability, and provides comprehensive security and compliance capabilities that can help meet even the most stringent regulatory requirements.  More information on Amazon S3 Glacier can be found at: [https://aws.amazon.com/s3/storage-classes/glacier/](https://aws.amazon.com/s3/storage-classes/glacier/) 
 
 #### 3.Amazon Relational Database Service (Amazon RDS) :
 
@@ -322,7 +322,7 @@ Amazon Time-stream is a fast, scalable, fully managed time series database servi
 
 Amazon QLDB is a fully managed ledger database that provides a transparent, immutable, and cryptographic verifiable transaction log ‎owned by a central trusted authority. Amazon QLDB tracks each and every application data change and maintains a complete and verifiable history of changes over time.
 
-Amazon QLDB is a new class of database that eliminates the need to engage in the complex development effort of building your own ledger-like applications. With QLDB, your data’s change history is immutable – it cannot be altered or deleted – and using cryptography, you can easily verify that there have been no unintended modifications to your application’s data.  Details about Amazon QLDB can be found at: [https://aws.amazon.com/qldb/](https://aws.amazon.com/qldb/)
+Amazon QLDB is a new class of database that eliminates the need to engage in the complex development effort of building your own ledger-like applications. With QLDB, your data’s change history is immutable – it cannot be altered or deleted – and using cryptography, you can easily verify that there have been no unintended modifications to your application’s data.  Details about Amazon QLDB can be found at: [https://web.archive.org/web/20201231095047/https://aws.amazon.com/qldb/](https://web.archive.org/web/20201231095047/https://aws.amazon.com/qldb/)
 
 #### 7.Amazon Elastic Block Store :
 
@@ -350,7 +350,7 @@ Snowball is a petabyte-scale data transport solution that uses devices designed 
 
 #### 2.AWS Snowmobile :
 
-AWS Snowmobile is an Exabyte-scale data transfer service used to move extremely large amounts of data to AWS. You can transfer up to 100PB per Snowmobile, a 45-foot long ruggedized shipping container, pulled by a semi-trailer truck. Snowmobile makes it easy to move massive volumes of data to the cloud, including video libraries, image repositories, or even a complete data center migration. Transferring data with Snowmobile is more secure, fast and cost effective.  Information about how to get started with AWS Snowmobile can be found at: [https://aws.amazon.com/snowmobile/](https://aws.amazon.com/snowmobile/) 
+AWS Snowmobile is an Exabyte-scale data transfer service used to move extremely large amounts of data to AWS. You can transfer up to 100PB per Snowmobile, a 45-foot long ruggedized shipping container, pulled by a semi-trailer truck. Snowmobile makes it easy to move massive volumes of data to the cloud, including video libraries, image repositories, or even a complete data center migration. Transferring data with Snowmobile is more secure, fast and cost effective.  Information about how to get started with AWS Snowmobile can be found at: [https://web.archive.org/web/20201217182210/https://aws.amazon.com/snowmobile/](https://web.archive.org/web/20201217182210/https://aws.amazon.com/snowmobile/) 
 
 ![](/blogs/aws-fundamentals-addressing-security-risk/image-1.webp)
 
@@ -408,7 +408,7 @@ Recommendations for S3 Storage Bucket .
 
 A bucket policy is a resource-based AWS Identity and Access Management policy, which means that you designate access permissions for the bucket and the objects in it. It is recommend to enable default encryption on the bucket itself. This means that all objects in that bucket will be encrypted, and that encryption can be centrally managed at the bucket level. Objects will be encrypted using server-side encryption with either Amazon S3 managed keys, that’s SSE-S3, or AWS KMS, or Key Management Service managed keys, SSE-KMS.
 
-When you use server-side encryption, Amazon S3 encrypts an object before saving it to disk in its data centers and decrypts it when you download the objects.  More details on using Encryption with Amazon S3 can be found at: [https://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-encryption.html](https://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-encryption.html)
+When you use server-side encryption, Amazon S3 encrypts an object before saving it to disk in its data centers and decrypts it when you download the objects.  More details on using Encryption with Amazon S3 can be found at: [https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-encryption.html](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-encryption.html)
 
 ### 4.Amazon Macie :
 
@@ -458,7 +458,7 @@ AWS will be responsible for protecting the hypervisor and EC2 instance isolation
     2.  Now, if you choose to run your application in Docker containers, there are several container management and orchestration services available. You’ll maintain control over the container environment, the operating system, and the underlying EC2 instance when using Amazon ECS and EKS. However, you have control over the container environment.
     3.  ECS, EKS, and Fargate let you use IAM roles to control requests from the application running on containers to other AWS services.
 
-1.  For more information on securing EC2 instances please see: [https://aws.amazon.com/answers/security/aws-securing-ec2-instances/](https://aws.amazon.com/answers/security/aws-securing-ec2-instances/)
+1.  For more information on securing EC2 instances please see: [https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html)
 2.  This white paper provides an overview of security when using Lambda: [https://d1.awsstatic.com/whitepapers/Overview-AWS-Lambda-Security.pdf](https://d1.awsstatic.com/whitepapers/Overview-AWS-Lambda-Security.pdf)
 3.  More details on Amazon ECS can be found at: [https://aws.amazon.com/ecs/features/](https://aws.amazon.com/ecs/features/)
 

@@ -127,7 +127,7 @@ Custom RDD can be also implemented (by overriding functions)
 
 _[Image no longer available]_
 
-_Credits: [https://cdn2.hubspot.net/hubfs/5041972/Imported\_Blog\_Media/fig-1-apache-spark-process-flow-4.png](https://cdn2.hubspot.net/hubfs/5041972/Imported_Blog_Media/fig-1-apache-spark-process-flow-4.png)_
+_Credits: [https://cdn2.hubspot.net/hubfs/5041972/Imported\_Blog\_Media/fig-1-apache-spark-process-flow-4.png](https://web.archive.org/web/20240121155649/https://cdn2.hubspot.net/hubfs/5041972/Imported_Blog_Media/fig-1-apache-spark-process-flow-4.png)_
 
 1.  Transformations: These are functions that accept the existing RDDs as input and outputs one or more RDDs. However, the data in the existing RD in Spark does not change as it is immutable.
     1.  These transformation are executed when they are invoked or called. Every time transformation are applied, a new RDD is created.
@@ -262,7 +262,7 @@ _Credits: [https://spark.apache.org/docs/latest/img/ml-PipelineModel.png](/blogs
 
 _[Image no longer available]_
 
-_Credits: [https://docs.microsoft.com/en-us/sql/big-data-cluster/media/big-data-cluster-overview/ai-ml-spark.png?view=sql-server-ver15](https://docs.microsoft.com/en-us/sql/big-data-cluster/media/big-data-cluster-overview/ai-ml-spark.png?view=sql-server-ver15)_
+_Credits: [https://web.archive.org/web/20220121123037/https://docs.microsoft.com/en-us/sql/big-data-cluster/media/big-data-cluster-overview/ai-ml-spark.png?view=sql-server-ver15](https://web.archive.org/web/20220121123037/https://docs.microsoft.com/en-us/sql/big-data-cluster/media/big-data-cluster-overview/ai-ml-spark.png?view=sql-server-ver15)_
 
 **Machine learning Pipelines componenets**:
 

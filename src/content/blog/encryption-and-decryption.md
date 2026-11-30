@@ -384,7 +384,7 @@ _[Image no longer available]_
 
 **For further information , you can check**
 
-1.  **[https://www.commonlounge.com/discussion/d95616beecc148daaa23f35178691c35](https://www.commonlounge.com/discussion/d95616beecc148daaa23f35178691c35)**
+1.  **[https://web.archive.org/web/20200813141713/https://www.commonlounge.com/discussion/d95616beecc148daaa23f35178691c35](https://web.archive.org/web/20200813141713/https://www.commonlounge.com/discussion/d95616beecc148daaa23f35178691c35)**
 2.  [https://www.youtube.com/watch?v=HiKuC96b5cw](https://www.youtube.com/watch?v=HiKuC96b5cw)
 3.  [https://www.youtube.com/watch?v=QYPqWGOMKdg](https://www.youtube.com/watch?v=QYPqWGOMKdg)
 
@@ -459,10 +459,10 @@ Resources Used:
 1.  [https://www.geeksforgeeks.org/blowfish-algorithm-with-examples/](https://www.geeksforgeeks.org/blowfish-algorithm-with-examples/)
 2.  [https://medium.com/codeclan/what-are-encryption-keys-and-how-do-they-work-cc48c3053bd6](https://medium.com/codeclan/what-are-encryption-keys-and-how-do-they-work-cc48c3053bd6)
 3.  /[https://www.comparitech.com/blog/information-security/what-is-aes-encryption/](https://www.comparitech.com/blog/information-security/what-is-aes-encryption/)
-4.  [https://docs.microsoft.com/en-us/dotnet/api/system.security.cryptography.aes?view=netframework-4.8](https://docs.microsoft.com/en-us/dotnet/api/system.security.cryptography.aes?view=netframework-4.8)
+4.  [https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.aes?view=netframework-4.8](https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.aes?view=netframework-4.8)
 5.  [https://www.programming-algorithms.net/](https://www.programming-algorithms.net/)
-6.  [https://docs.microsoft.com/en-us/dotnet/standard/security/generating-keys-for-encryption-and-decryption](https://docs.microsoft.com/en-us/dotnet/standard/security/generating-keys-for-encryption-and-decryption)
-7.  [https://docs.microsoft.com/en-us/dotnet/standard/security/decrypting-data](https://docs.microsoft.com/en-us/dotnet/standard/security/decrypting-data)
+6.  [https://learn.microsoft.com/en-us/dotnet/standard/security/generating-keys-for-encryption-and-decryption](https://learn.microsoft.com/en-us/dotnet/standard/security/generating-keys-for-encryption-and-decryption)
+7.  [https://learn.microsoft.com/en-us/dotnet/standard/security/decrypting-data](https://learn.microsoft.com/en-us/dotnet/standard/security/decrypting-data)
 8.  [https://mkyong.com/java/jce-encryption-data-encryption-standard-des-tutorial/](https://mkyong.com/java/jce-encryption-data-encryption-standard-des-tutorial/)
 
 Github Code :[https://github.com/kakabisht/Encrytion-Decryption](https://github.com/kakabisht/Encrytion-Decryption)

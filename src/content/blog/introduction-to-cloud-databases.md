@@ -22,7 +22,7 @@ Data is raw information. For example, your daily consumption of coffee. It is ra
 
 _[Image no longer available]_
 
-_Credits: [http://www.e-cartouche.ch/content\_reg/cartouche/webservice/en/image/wms.jpg](http://www.e-cartouche.ch/content_reg/cartouche/webservice/en/image/wms.jpg)_
+_Credits: [http://www.e-cartouche.ch/content\_reg/cartouche/webservice/en/image/wms.jpg](https://wayback.archive-it.org/19945/20240703140909/http://e-cartouche.ethz.ch/content_reg/cartouche/webservice/en/image/wms.jpg)_
 
 **What do you mean by Big Data?**
 
@@ -45,7 +45,7 @@ _Credits: [https://www.ibmbigdatahub.com/sites/default/files/infographic\_file/4
 
 **For more information on Big Data,**
 
-1.  [https://aws.amazon.com/big-data/what-is-big-data/](https://aws.amazon.com/big-data/what-is-big-data/)
+1.  [https://aws.amazon.com/what-is/big-data/](https://aws.amazon.com/what-is/big-data/)
 
 **What do you mean by a database?**
 

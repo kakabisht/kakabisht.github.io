@@ -290,7 +290,7 @@ SwaggerHub allows you to version your APIS. This helps you manage different iter
 
 To learn more about Swagger, refer the following:
 
--   [https://swagger.io/docs/specification/about/](https://swagger.io/docs/specification/about/)
+-   [https://swagger.io/docs/specification/v3_0/about/](https://swagger.io/docs/specification/v3_0/about/)
 
 ### Swagger vs OpenAPI
 

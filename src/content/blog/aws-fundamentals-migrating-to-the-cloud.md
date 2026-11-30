@@ -10,7 +10,7 @@ imageAlt: ""
 originalUrl: "https://programmerprodigy.code.blog/2020/06/05/aws-fundamentals-migrating-to-the-cloud/"
 ---
 
-Hi, so this is part 3 in AWS Fundamentals part. This time we will be focusing on migrating to the AWS Cloud, all the information has been learned from this course, [https://www.coursera.org/learn/aws-fundamentals-cloud-migration/home/welcome](https://www.coursera.org/learn/aws-fundamentals-cloud-migration/home/welcome) and AWS docs.
+Hi, so this is part 3 in AWS Fundamentals part. This time we will be focusing on migrating to the AWS Cloud, all the information has been learned from this course, [https://web.archive.org/web/20220313072216/https://www.coursera.org/learn/aws-fundamentals-cloud-migration/home/welcome](https://web.archive.org/web/20220313072216/https://www.coursera.org/learn/aws-fundamentals-cloud-migration/home/welcome) and AWS docs.
 
 ### Q.What is Migration ?
 
@@ -93,7 +93,7 @@ _[Image no longer available: Phases of the cloud migration process]_
 For further information,
 
 1.  [https://aws.amazon.com/blogs/enterprise-strategy/6-strategies-for-migrating-applications-to-the-cloud/](https://aws.amazon.com/blogs/enterprise-strategy/6-strategies-for-migrating-applications-to-the-cloud/)
-2.  [https://aws.amazon.com/cloud-migration/how-to-migrate/](https://aws.amazon.com/cloud-migration/how-to-migrate/)
+2.  [https://aws.amazon.com/migration-and-modernization/](https://aws.amazon.com/migration-and-modernization/)
 
 ## Scaling :
 
@@ -252,9 +252,9 @@ S3 is an object storage system that was intentionally built with a minimal featu
 Though S3 is a natively internet based service, meaning that access is provided through internet accessible endpoints, it does not mean that there’s any loss or compromise on how secure your data is. Through access control lists, bucket policies, encryption options and additional security features, you have full and granular control on how you grant access to objects in your buckets. In terms of migration, S3 is unique in that it can be used not only to store objects for your applications to utilize after migration, but can also be a great location to store images, backups, database dumps and other components that are used while migrating.
 
 1.  [A​mason Elastic File System (Amazon EFS)](https://docs.aws.amazon.com/efs/latest/ug/how-it-works.html)
-2.  [Amazon Elastic Block Store (Amazon EBS)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AmazonEBS.html)
-3.  [A​mason EBS Volume Types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSVolumeTypes.html)
-4.  [A​mason Simple Storage Service (Amazon S3)](https://docs.aws.amazon.com/AmazonS3/latest/dev/Introduction.html)
+2.  [Amazon Elastic Block Store (Amazon EBS)](https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html)
+3.  [A​mason EBS Volume Types](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html)
+4.  [A​mason Simple Storage Service (Amazon S3)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html)
 
 _[Image no longer available]_
 
@@ -264,9 +264,9 @@ AWS Snowball is a physical device that can be connected directly to your network
 
 But what if you have a lot of data to move? Not gigabytes or terabytes, or even petabytes, but exabytes of data? the answer is AWS Snowmobile, this storage on wheels service holds up to 100 petabytes of data.
 
-1.  [A​WS Storage Gateway](https://docs.aws.amazon.com/storagegateway/latest/userguide/WhatIsStorageGateway.html)
-2.  [A​WS Snowball](https://docs.aws.amazon.com/snowball/latest/ug/snowball-transfer-client.html)
-3.  [A​WS Snowball FAQs](https://aws.amazon.com/snowmobile/faqs/)
+1.  [A​WS Storage Gateway](https://web.archive.org/web/20210122070632/https://docs.aws.amazon.com/storagegateway/latest/userguide/WhatIsStorageGateway.html)
+2.  [A​WS Snowball](https://web.archive.org/web/20220315174214/https://docs.aws.amazon.com/snowball/latest/ug/snowball-transfer-client.html)
+3.  [A​WS Snowball FAQs](https://web.archive.org/web/20201231175025/https://aws.amazon.com/snowmobile/faqs/)
 
 _[Image no longer available]_
 
@@ -282,7 +282,7 @@ AWS Storage Gateway utilizes a VM image in your on-prem environment that securel
 
 DataSync is a data transfer service that simplifies, automates, and accelerates moving and replicating data between on-prem storage systems and AWS storage services over the internet or AWS Direct Connect. This may sound somewhat similar to Storage Gateway but the major differences are that DataSync primarily is utilized to transfer from an NFS source and the destination can be the EFS. Similar to Storage Gateway, DataSync uses an agent which is a virtual machine that is used to read or write data from on-prem storage systems.
 
-For more information, [A​WS DataSync](https://docs.aws.amazon.com/datasync/latest/userguide/how-datasync-works.html)
+For more information, [A​WS DataSync](https://docs.aws.amazon.com/datasync/latest/userguide/how-datasync-transfer-works.html)
 
 ![](/blogs/aws-fundamentals-migrating-to-the-cloud/image-7b64b885.webp)
 
@@ -423,7 +423,7 @@ _[Image no longer available]_
 
 ### Migration Delivery Partners :
 
-[Migration Delivery Partners](https://aws.amazon.com/migration/partner-solutions/) help customers through every stage of migration, accelerating results by providing personnel, tools, and education in the form of professional services. These partners either are, or have a relationship with, an AWS audited Managed Service Provider to help you with ongoing support of AWS workloads.
+[Migration Delivery Partners](https://aws.amazon.com/migration-and-modernization/partners/) help customers through every stage of migration, accelerating results by providing personnel, tools, and education in the form of professional services. These partners either are, or have a relationship with, an AWS audited Managed Service Provider to help you with ongoing support of AWS workloads.
 
 Previous Part in the series was regarding Security in AWS, [http://programmerprodigy.code.blog/2020/06/03/aws-fundamentals-addressing-security-risk/](/blogs/aws-fundamentals-addressing-security-risk/)
 

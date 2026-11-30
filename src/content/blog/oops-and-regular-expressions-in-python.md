@@ -147,8 +147,8 @@ Well we can use a larger base class and inherit from it to derived class and mod
 
 For more information,
 
-1.  [https://www.jeffknupp.com/blog/2014/06/18/improve-your-python-python-classes-and-object-oriented-programming/](https://www.jeffknupp.com/blog/2014/06/18/improve-your-python-python-classes-and-object-oriented-programming/)
-2.  [https://developer.mozilla.org/en-US/Learn/Python/Quickly\_Learn\_Object\_Oriented\_Programming](https://developer.mozilla.org/en-US/Learn/Python/Quickly_Learn_Object_Oriented_Programming)
+1.  [https://www.jeffknupp.com/blog/2014/06/18/improve-your-python-python-classes-and-object-oriented-programming/](https://web.archive.org/web/20201111193235/https://www.jeffknupp.com/blog/2014/06/18/improve-your-python-python-classes-and-object-oriented-programming/)
+2.  [https://developer.mozilla.org/en-US/Learn/Python/Quickly\_Learn\_Object\_Oriented\_Programming](https://web.archive.org/web/20150908064824/https://developer.mozilla.org/en-US/Learn/Python/Quickly_Learn_Object_Oriented_Programming)
 3.  [https://docs.python.org/3/tutorial/classes.html](https://docs.python.org/3/tutorial/classes.html)
 
 Now with this basic knowledge, you can make a mini python project you can check it at [https://github.com/kakabisht/Python\_Mini\_Projects](https://github.com/kakabisht/Python_Mini_Projects)

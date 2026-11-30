@@ -75,7 +75,7 @@ The **`filter()`** method **creates a new array** with all elements that pass th
 
 A common pattern in React is for a component to return multiple elements. Fragments let you group a list of children without adding extra nodes to the DOM.
 
-1.  [https://reactjs.org/docs/fragments.html](https://reactjs.org/docs/fragments.html)
+1.  [https://legacy.reactjs.org/docs/fragments.html](https://legacy.reactjs.org/docs/fragments.html)
 
 ### 7.Back quotes:
 

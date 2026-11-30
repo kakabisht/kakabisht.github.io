@@ -42,7 +42,7 @@ _[Image no longer available]_
 
 ![Image result for stack memory](/blogs/intro-into-8-basic-data-structures/3c996-1eruy02ysmso4tbjm7mrhjg.webp)
 
-_[Credits : https://heartbeat.fritz.ai/memory-management-in-swift-heaps-stacks-baa755abe16a](https://heartbeat.fritz.ai/memory-management-in-swift-heaps-stacks-baa755abe16a)_
+_[Credits : https://fritz.ai/memory-management-in-swift-heaps-stacks/](https://fritz.ai/memory-management-in-swift-heaps-stacks/)_
 
 ### Q.How are variables stored in memory ?
 
@@ -264,7 +264,7 @@ We can implement all the tree in array, but the array approach is not scalable a
 
 ![](/blogs/intro-into-8-basic-data-structures/d4659-iu.webp)
 
-_Credits: [https://leetcode.com/problems/validate-binary-search-tree/Figures/145\_transverse.png](https://leetcode.com/problems/validate-binary-search-tree/Figures/145_transverse.png)_
+_Credits: [https://leetcode.com/problems/validate-binary-search-tree/Figures/145\_transverse.png](https://assets.leetcode.com/static_assets/media/original_images/145_transverse.png)_
 
 **Applications of Trees:**
 
@@ -298,7 +298,7 @@ _Credits: [https://leetcode.com/problems/validate-binary-search-tree/Figures/145
 
 ![](/blogs/intro-into-8-basic-data-structures/image-48.webp)
 
-_Credits: [https://bournetocode.com/projects/AQA\_A\_Theory/pages/img/graphMatrixList.png](https://bournetocode.com/projects/AQA_A_Theory/pages/img/graphMatrixList.png)_
+_Credits: [https://bournetocode.com/projects/AQA\_A\_Theory/pages/img/graphMatrixList.png](https://web.archive.org/web/20220627071104/https://bournetocode.com/projects/AQA_A_Theory/pages/img/graphMatrixList.png)_
 
 **_1.Edge List:_**
 
@@ -365,7 +365,7 @@ To search for a specific element, we will look at just a specific position. The 
 
 ![](/blogs/intro-into-8-basic-data-structures/7b6e8-iu.webp)
 
-_Credits: [https://cdn-images-1.medium.com/max/1200/1\*88wdGX8QKZDrGPEFkFuYrw.jpeg](https://cdn-images-1.medium.com/max/1200/1*88wdGX8QKZDrGPEFkFuYrw.jpeg)_
+_Credits: [https://cdn-images-1.medium.com/max/1200/1\*88wdGX8QKZDrGPEFkFuYrw.jpeg](https://cdn-images-1.medium.com/v2/resize:fit:1200/1*88wdGX8QKZDrGPEFkFuYrw.jpeg)_
 
 **Few of different hashing functions:**
 

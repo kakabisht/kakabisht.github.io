@@ -111,7 +111,7 @@ _Credits: [https://media.amazonwebservices.com/blog/2016/phd\_scheduled\_changes
 
 For more information about AWS Personal Dashboard,
 
-1.  [https://docs.aws.amazon.com/health/latest/ug/getting-started-phd.html](https://docs.aws.amazon.com/health/latest/ug/getting-started-phd.html)
+1.  [https://docs.aws.amazon.com/health/latest/ug/getting-started-health-dashboard.html](https://docs.aws.amazon.com/health/latest/ug/getting-started-health-dashboard.html)
 2.  [https://aws.amazon.com/blogs/aws/new-aws-personal-health-dashboard-status-you-can-relate-to/](https://aws.amazon.com/blogs/aws/new-aws-personal-health-dashboard-status-you-can-relate-to/)
 
 ## _AWS services used to secure cloud_
@@ -258,7 +258,7 @@ _Credits: [https://awscloudsecvirtualevent.com/images/how-waf-works.png](https:/
 
 **_For more information about AWS Web Application Firewall,_**
 
-1.  [https://docs.aws.amazon.com/whitepapers/latest/architecting-hipaa-security-and-compliance-on-aws/aws-waf-web-application-firewall.html](https://docs.aws.amazon.com/whitepapers/latest/architecting-hipaa-security-and-compliance-on-aws/aws-waf-web-application-firewall.html)
+1.  [https://docs.aws.amazon.com/whitepapers/latest/architecting-hipaa-security-and-compliance-on-aws/architecting-hipaa-security-and-compliance-on-aws.html](https://docs.aws.amazon.com/whitepapers/latest/architecting-hipaa-security-and-compliance-on-aws/architecting-hipaa-security-and-compliance-on-aws.html)
 2.  [https://aws.amazon.com/waf/](https://aws.amazon.com/waf/)
 
 ### 3\. AWS Firewall Manager:
@@ -269,11 +269,11 @@ It allows you to protect your vulnerable resources across all of your AWS accoun
 
 _[Image no longer available]_
 
-_Credits: [https://image.slidesharecdn.com/2018-0521-sid-slide-deck-87bf5ca4-ccc7-4acc-902d-4d533caa4456-141051593-180604201731/95/introducing-aws-firewall-manager-aws-online-tech-talks-19-638.jpg?cb=1528143468](https://image.slidesharecdn.com/2018-0521-sid-slide-deck-87bf5ca4-ccc7-4acc-902d-4d533caa4456-141051593-180604201731/95/introducing-aws-firewall-manager-aws-online-tech-talks-19-638.jpg?cb=1528143468)_
+_Credits: [https://web.archive.org/web/20200917094641/https://image.slidesharecdn.com/2018-0521-sid-slide-deck-87bf5ca4-ccc7-4acc-902d-4d533caa4456-141051593-180604201731/95/introducing-aws-firewall-manager-aws-online-tech-talks-19-638.jpg?cb=1528143468](https://web.archive.org/web/20200917094641/https://image.slidesharecdn.com/2018-0521-sid-slide-deck-87bf5ca4-ccc7-4acc-902d-4d533caa4456-141051593-180604201731/95/introducing-aws-firewall-manager-aws-online-tech-talks-19-638.jpg?cb=1528143468)_
 
 **_For more information about AWS Firewall Manager,_**
 
-1.  [https://docs.aws.amazon.com/firewall-manager/index.html](https://docs.aws.amazon.com/firewall-manager/index.html)
+1.  [https://docs.aws.amazon.com/firewall-manager/](https://docs.aws.amazon.com/firewall-manager/)
 2.  [https://aws.amazon.com/firewall-manager/](https://aws.amazon.com/firewall-manager/)
 3.  [https://aws.amazon.com/about-aws/whats-new/2021/04/aws-firewall-manager-supports-centralized-deployment-new-aws-waf-bot-control/](https://aws.amazon.com/about-aws/whats-new/2021/04/aws-firewall-manager-supports-centralized-deployment-new-aws-waf-bot-control/)
 
@@ -289,11 +289,11 @@ AWS Shield Standard is free to everyone, and it offers DDoS protection against s
 
 _[Image no longer available]_
 
-_Credits:[https://image.slidesharecdn.com/route53shieldwebinar2017-1-170216195948/95/dns-ddos-mitigation-using-amazon-route-53-and-aws-shield-27-638.jpg?cb=1487275396](https://image.slidesharecdn.com/route53shieldwebinar2017-1-170216195948/95/dns-ddos-mitigation-using-amazon-route-53-and-aws-shield-27-638.jpg?cb=1487275396)_
+_Credits:[https://web.archive.org/web/20200917101620/https://image.slidesharecdn.com/route53shieldwebinar2017-1-170216195948/95/dns-ddos-mitigation-using-amazon-route-53-and-aws-shield-27-638.jpg?cb=1487275396](https://web.archive.org/web/20200917101620/https://image.slidesharecdn.com/route53shieldwebinar2017-1-170216195948/95/dns-ddos-mitigation-using-amazon-route-53-and-aws-shield-27-638.jpg?cb=1487275396)_
 
 **_For more information about AWS Shield,_**
 
-1.  [https://docs.aws.amazon.com/shield/index.html](https://docs.aws.amazon.com/shield/index.html)
+1.  [https://docs.aws.amazon.com/shield/](https://docs.aws.amazon.com/shield/)
 2.  [https://aws.amazon.com/shield/?whats-new-cards.sort-by=item.additionalFields.postDateTime&whats-new-cards.sort-order=desc](https://aws.amazon.com/shield/?whats-new-cards.sort-by=item.additionalFields.postDateTime&whats-new-cards.sort-order=desc)
 3.  [https://aws.amazon.com/shield/features/](https://aws.amazon.com/shield/features/)
 

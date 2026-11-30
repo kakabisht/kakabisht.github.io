@@ -1557,7 +1557,7 @@ admin.site.register(models.Movie,MovieAdmin)
 For more information,
 
 1.  [https://docs.djangoproject.com/en/3.0/](https://docs.djangoproject.com/en/3.0/)
-2.  [https://developer.mozilla.org/en-US/docs/Learn/Server-side/Django/Introduction](https://developer.mozilla.org/en-US/docs/Learn/Server-side/Django/Introduction)
+2.  [https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/Django/Introduction](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/Django/Introduction)
 
 For checking out actual code for all these examples, check my GitHub repositories
 

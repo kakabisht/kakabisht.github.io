@@ -115,7 +115,7 @@ They help in reducing redundancy in use cases and complexity within a use case. 
 
 _[Image no longer available]_
 
-_credits: [https://juristr.com/blog/assets/imgs/583px-Restaurant\_Model.png](https://juristr.com/blog/assets/imgs/583px-Restaurant_Model.png)_
+_credits: [https://juristr.com/blog/assets/imgs/583px-Restaurant\_Model.png](https://web.archive.org/web/20220103160622/https://juristr.com/blog/assets/imgs/583px-Restaurant_Model.png)_
 
 1.  Includes: A base use case is dependent on the included use case(s); without it/them the base use case is incomplete as the included use case(s) represent sub-sequences of the interaction that **may happen always OR sometimes**. 
 2.  Extends: The extending use case is dependent on the base use case; it literally extends the behaviour described by the base use case. The base use case should be a fully functional use case in its own right (‘include’s included of course) without the extending use case’s **additional functionality.**

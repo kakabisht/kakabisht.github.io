@@ -12,7 +12,7 @@ originalUrl: "https://programmerprodigy.code.blog/2020/10/22/basics-of-graphs/"
 
 ![](/blogs/basics-of-graphs/graph.webp)
 
-I took this course, [Algorithms on Graphs](https://www.coursera.org/learn/algorithms-on-graphs/home/welcome) by University of California San Diego & National Research University Higher School of Economics. It had wonderful explanations of basics of graphs.
+I took this course, [Algorithms on Graphs](https://www.coursera.org/learn/algorithms-on-graphs) by University of California San Diego & National Research University Higher School of Economics. It had wonderful explanations of basics of graphs.
 
 **_Q.What is a Graph?_**
 
@@ -684,8 +684,6 @@ _[Image no longer available]_
 
 **In a graph with only positive edge weights, Dijkstra’s algorithm with a priority queue / set implementation runs faster in O ((E+V) log V) than Bellman-Ford O (E.V).**
 
-#####   
-
 ### _TOPOLOGICAL SORT_:
 
 **_AOV network:_**    A directed graph in which the vertices represent activities or tasks and the edges represent the precedence is called an AOV network. There should be no cycles in an AOV network i.e there should be atleast one activity which does not have a predecessor(start activity). 
@@ -737,7 +735,7 @@ topologicalSort()
 ### _References_
 
 1.  [Research papers of Daniel Kane](https://cseweb.ucsd.edu/~dakane/)
-2.  [Research papers from Princeton](https://www.cs.princeton.edu/~rs/AlgsDS07/11UndirectedGraphs.pdf)
+2.  [Research papers from Princeton](https://web.archive.org/web/20210225091050/https://www.cs.princeton.edu/~rs/AlgsDS07/11UndirectedGraphs.pdf)
 3.  [Research papers from the University of Washington](https://courses.cs.washington.edu/courses/cse326/03wi/)
 4.  Reference from [AlgoTree](https://algotree.org/algorithms/), [Khan Academy](https://www.khanacademy.org/computing/computer-science/algorithms/graph-representation/a/representing-graphs) and Stackoverflow
 5.  [GitHub repository](https://github.com/kakabisht/Data-structures) for code

@@ -45,7 +45,7 @@ Which in simple terms mean , we need to first verify if that block belongs to co
 Proof-of-work is essentially one-CPU-one-vote. The majority  
 decision is represented by the longest chain, which has the greatest proof-of-work effort invested in it. If a majority of CPU power is controlled by honest nodes, the honest chain will grow the fastest and outpace any competing chains.
 
-[_[Image no longer available: Block n]_](https://cointelegraph.com/explained/proof-of-work-explained)
+[_[Image no longer available: Block n]_](https://web.archive.org/web/20200504040208/https://cointelegraph.com/explained/proof-of-work-explained)
 
 5\. Network :
 

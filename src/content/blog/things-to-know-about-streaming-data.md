@@ -146,5 +146,5 @@ When specific metrics surpass predefined criteria, real-time analytics apps gene
 1.  [https://programmerprodigy.code.blog/2021/09/10/basics\_event-driven\_architecture/](/blogs/basics_event-driven_architecture/)
 2.  [https://telecom.altanai.com/2013/08/02/what-is-webrtc/](https://telecom.altanai.com/2013/08/02/what-is-webrtc/)
 3.  [https://github.com/ravsau/aws-exam-prep/issues/10](https://github.com/ravsau/aws-exam-prep/issues/10)
-4.  [https://www.confluent.io/learn/batch-vs-real-time-data-processing/](https://www.confluent.io/learn/batch-vs-real-time-data-processing/)
-5.  [https://aws.amazon.com/solutions/case-studies/netflix-kinesis-data-streams/](https://aws.amazon.com/solutions/case-studies/netflix-kinesis-data-streams/)
+4.  [https://web.archive.org/web/20230206230512/https://www.confluent.io/learn/batch-vs-real-time-data-processing/](https://web.archive.org/web/20230206230512/https://www.confluent.io/learn/batch-vs-real-time-data-processing/)
+5.  [https://aws.amazon.com/solutions/case-studies/innovators/netflix/](https://aws.amazon.com/solutions/case-studies/innovators/netflix/)

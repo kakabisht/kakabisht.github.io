@@ -272,7 +272,7 @@ GitHub code :[https://github.com/kakabisht/Data-structures](https://github.com/k
 
 Source of study :
 
-1.  [https://www.answers.com/Q/Algorithm\_for\_addition\_of\_two\_polynomials\_using\_linked\_list](https://www.answers.com/Q/Algorithm_for_addition_of_two_polynomials_using_linked_list)
+1.  [https://www.answers.com/Q/Algorithm\_for\_addition\_of\_two\_polynomials\_using\_linked\_list](https://www.answers.com/computers/Algorithm_for_addition_of_two_polynomials_using_linked_list)
 
 Types of List : [https://programmerprodigy.code.blog/2020/04/25/types-of-lists/](/blogs/types-of-lists/)
 
