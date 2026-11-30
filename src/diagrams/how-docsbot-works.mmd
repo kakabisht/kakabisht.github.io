@@ -1,0 +1,21 @@
+flowchart TB
+    D["Docs"]
+    C["Code<br/>+ optional Git ref"]
+    M["MCP context<br/>e.g. docsbot mcp serve"]
+
+    subgraph BOT[" "]
+        AN["Analyze<br/>check · graph<br/>audit · agent-ready"]
+        CV["convert"]
+        DR["draft"]
+        AG["agent<br/>gaps → draft → validate"]
+    end
+
+    D --> AN --> R["Findings, graph, scores,<br/>llms.txt"]
+    D --> CV --> MD["Markdown + report"]
+    D --> DR --> CD["Cited draft + flags"]
+    D & C & M --> AG
+    AG --> G{"No blockers and<br/>score ≥ 80?"}
+    G -->|No| X["Does not pass"]
+    G -->|Yes| H{"Human review"}
+    H -->|Approved: new page| P["agent approve --publish"]
+    H -->|Approved: existing page| F["Person applies diff"]

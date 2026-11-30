@@ -1,0 +1,31 @@
+{
+  "theme": "base",
+  "flowchart": {
+    "curve": "basis",
+    "padding": 12,
+    "nodeSpacing": 22,
+    "rankSpacing": 44,
+    "htmlLabels": true,
+    "subGraphTitleMargin": {
+      "top": 0,
+      "bottom": 0
+    }
+  },
+  "themeVariables": {
+    "fontFamily": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif",
+    "fontSize": "17px",
+    "background": "transparent",
+    "primaryColor": "#20211e",
+    "primaryTextColor": "#efeee8",
+    "primaryBorderColor": "#b9c58d",
+    "lineColor": "#a7a79e",
+    "secondaryColor": "#20211e",
+    "tertiaryColor": "#292a26",
+    "clusterBkg": "#292a26",
+    "clusterBorder": "#b9c58d",
+    "titleColor": "#efeee8",
+    "edgeLabelBackground": "#171815",
+    "textColor": "#efeee8",
+    "nodeTextColor": "#efeee8"
+  }
+}

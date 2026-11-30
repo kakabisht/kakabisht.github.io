@@ -158,3 +158,29 @@
     white-space: normal;
   }
 }
+
+/* diagrams drawn in a light and a dark version (see src/diagrams/) */
+.prose .diagram {
+  margin: 8px 0 24px;
+}
+
+.prose .diagram a {
+  display: block;
+}
+
+.prose .diagram img {
+  width: 100%;
+  margin: 0;
+}
+
+.prose .diagram figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+:root[data-theme='dark'] .prose .diagram-light,
+:root:not([data-theme='dark']) .prose .diagram-dark {
+  display: none;
+}
