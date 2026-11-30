@@ -1,0 +1,4017 @@
+---
+// The Daily Grind: an interactive coffee shop that shows how OpenTelemetry follows an order.
+// The demo replays public/projects/daily-grind/fixtures.json, recorded from a local run of
+// https://github.com/kakabisht/Coffee-shop-observability. Screenshots live next to it in images/.
+import '@fontsource-variable/fraunces';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import Layout from '../../../layouts/Layout.astro';
+
+const BASE = '/projects/daily-grind';
+const REPO = 'https://github.com/kakabisht/Coffee-shop-observability';
+const POST = '/blogs/building-a-coffee-shop-observability-lab-with-opentelemetry/';
+
+interface Span {
+  spanId: string;
+  parentSpanId?: string;
+  name: string;
+  service: string;
+  startMs: number;
+  durationMs: number;
+}
+interface RecordedOrder {
+  scenario: string;
+  drink: string;
+  size: string;
+  traceId: string;
+  trace: Span[];
+}
+const fixtures: {
+  recordedAt: string;
+  orders: RecordedOrder[];
+  metrics: { scrapedAt: string };
+} = JSON.parse(
+  readFileSync(join(process.cwd(), 'public', 'projects', 'daily-grind', 'fixtures.json'), 'utf8')
+);
+
+// The hero shows one recorded order as a trace waterfall: real spans, not an illustration.
+const sample = fixtures.orders.find((o) => o.scenario === 'normal') ?? fixtures.orders[0];
+const SHOWN = [
+  'POST /orders',
+  'order.create',
+  'order.process',
+  'POST /reserve',
+  'inventory.reserve',
+  'POST /prepare',
+  'barista.prepare'
+];
+const byId = new Map(sample.trace.map((s) => [s.spanId, s]));
+const shown = SHOWN.map((name) => sample.trace.find((s) => s.name === name)).filter(
+  (s): s is Span => Boolean(s)
+);
+const shownIds = new Set(shown.map((s) => s.spanId));
+const depth = (s: Span): number => {
+  let d = 0;
+  for (let p = byId.get(s.parentSpanId ?? ''); p; p = byId.get(p.parentSpanId ?? '')) {
+    if (shownIds.has(p.spanId)) d++;
+  }
+  return d;
+};
+const end = Math.max(...shown.map((s) => Math.max(0, s.startMs) + s.durationMs));
+const rows = shown.map((s) => ({
+  name: s.name,
+  service: s.service,
+  depth: depth(s),
+  left: (Math.max(0, s.startMs) / end) * 100,
+  width: Math.max((s.durationMs / end) * 100, 0.8),
+  ms: s.durationMs < 10 ? s.durationMs.toFixed(1) : Math.round(s.durationMs).toString()
+}));
+const drinkName = sample.drink.replace('_', ' ');
+const scrapedAt = fixtures.metrics.scrapedAt.replace('T', ' ').replace('+00:00', ' UTC');
+
+const shots = [
+  {
+    file: 'architecture.png',
+    full: 'architecture-1600.webp',
+    title: 'Architecture: self-managed stack and Dash0',
+    text: 'How the same instrumented application sends its signals to a self-managed open-source stack or to Dash0.',
+    alt: 'Architecture: the Order API, Inventory and Barista services share PostgreSQL and use the OpenTelemetry Python SDK. Option A, self-managed: the OpenTelemetry Collector routes traces to Jaeger, metrics to Prometheus and logs through Data Prepper to OpenSearch, the Pyroscope SDK sends profiles to Pyroscope, and Perses dashboards query all of them. Option B, Dash0: an eBPF profiler and the Collector send traces, metrics, logs and profiles to the managed Dash0 platform'
+  },
+  {
+    file: 'app.jpg',
+    title: 'The coffee shop application',
+    text: 'The customer app from the repository, where you browse the menu, place an order and track it.',
+    alt: 'The Daily Grind web app home page'
+  },
+  {
+    file: 'jaeger.jpg',
+    title: 'Jaeger: one order as a trace',
+    text: 'Search results for order-api: POST /orders. Each order is one trace of about 30 spans across the three services.',
+    alt: 'Jaeger trace view of an order across services'
+  },
+  {
+    file: 'prometheus.jpg',
+    title: 'Prometheus: order metrics',
+    text: 'A query for every coffee metric, graphed while orders came in.',
+    alt: 'Prometheus query of coffee shop metrics'
+  },
+  {
+    file: 'opensearch.jpg',
+    title: 'OpenSearch: logs by traceId',
+    text: 'A search of the coffee-shop-logs index. Every log record carries the traceId and spanId of the request that wrote it.',
+    alt: 'OpenSearch Dashboards log search filtered by trace'
+  },
+  {
+    file: 'pyroscope.jpg',
+    title: 'Pyroscope: CPU profile',
+    text: 'A CPU flame graph of barista-service, with the recipe calculation near the bottom of the stack.',
+    alt: 'Pyroscope flame graph of the barista service',
+    localOnly: true
+  },
+  {
+    file: 'perses.jpg',
+    title: 'Perses: dashboards',
+    text: 'One dashboard for scrape health, orders by scenario, preparation latency, barista profiles and recent logs.',
+    alt: 'Perses dashboard for the coffee shop'
+  }
+].map((shot) => {
+  const thumb = shot.file.replace(/\.(jpe?g|png)$/, '-640.webp');
+  return {
+    ...shot,
+    href: `${BASE}/images/${shot.file}`,
+    thumb: `${BASE}/images/${thumb}`,
+    view: `${BASE}/images/${shot.full ?? shot.file}`
+  };
+});
+
+const posts = [
+  ['Building the Daily Grind observability lab', POST],
+  [
+    'Your Telemetry Has Data. Does It Have Context?',
+    '/blogs/your-telemetry-has-data-does-it-have-context/'
+  ],
+  [
+    'Beyond the Collector: How the Open-Source Observability Stack Fits Together',
+    '/blogs/beyond-the-collector-how-the-open-source-observability-stack-fits-together/'
+  ],
+  [
+    'Understanding the OpenTelemetry Collector',
+    '/blogs/your-telemetry-doesnt-go-straight-to-the-backend/'
+  ],
+  [
+    'Understanding Observability with OpenTelemetry and Coffee',
+    '/blogs/understanding-observability-with-opentelemetry-and-coffee/'
+  ]
+];
+
+const description =
+  'An interactive coffee shop that shows how OpenTelemetry traces, metrics, and logs follow an order across three services.';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareSourceCode',
+  name: 'The Daily Grind',
+  description,
+  url: 'https://hridyesh.dev/projects/daily-grind/',
+  codeRepository: REPO,
+  programmingLanguage: 'Python',
+  author: { '@type': 'Person', name: 'Hridyesh Bisht', url: 'https://hridyesh.dev/' }
+};
+---
+
+<Layout
+  title="The Daily Grind"
+  description={description}
+  image={`${BASE}/og.jpg`}
+  imageAlt="The Daily Grind coffee shop app"
+  schema={schema}
+>
+  <div class="dg" id="dg" data-mode="loading">
+    <a class="dg-crumb" href="/projects">
+      ← Projects
+    </a>
+
+    <!-- 1. Hero -->
+    <section class="dg-hero" aria-labelledby="dg-title">
+      <div class="dg-hero-copy">
+        <p class="dg-eyebrow">Observability lab / 01</p>
+        <h1 id="dg-title">The Daily Grind.</h1>
+        <p class="dg-tagline">Every cup tells a story.</p>
+        <p class="dg-hero-lede">
+          A coffee shop built from three microservices. Order a coffee, follow its journey across
+          services, and explore the traces, metrics, logs, and profiles it leaves behind.
+        </p>
+        <div class="dg-cta">
+          <a class="dg-btn dg-btn-primary" href="#counter">
+            Try the demo
+          </a>
+          <a class="dg-btn" href="#architecture">
+            View architecture
+          </a>
+          <a class="dg-btn dg-btn-quiet" href={REPO} target="_blank" rel="noopener noreferrer">
+            GitHub repository ↗
+          </a>
+          <a class="dg-btn dg-btn-quiet" href={POST}>
+            Read the blog
+          </a>
+        </div>
+        <ul class="dg-facts" aria-label="At a glance">
+          <li>
+            <strong>3</strong> microservices
+          </li>
+          <li>PostgreSQL</li>
+          <li>OpenTelemetry</li>
+          <li>
+            <strong>4</strong> observability signals
+          </li>
+        </ul>
+      </div>
+
+      <figure class="dg-hero-trace">
+        <div class="dg-trace-head">
+          <span>Recorded trace sample</span>
+          <code title={sample.traceId}>{sample.traceId.slice(0, 16)}…</code>
+        </div>
+        <ol class="dg-waterfall">
+          {rows.map((row, i) => (
+            <li
+              class={`dg-row dg-svc-${row.service}`}
+              style={`--depth:${row.depth};--left:${row.left}%;--width:${row.width}%;--i:${i}`}
+            >
+              <span class="dg-row-label">
+                <span class="dg-row-name">{row.name}</span>
+                <span class="dg-row-svc">{row.service}</span>
+              </span>
+              <span class="dg-row-track" aria-hidden="true">
+                <span class="dg-row-bar" />
+              </span>
+              <span class="dg-row-ms">{row.ms} ms</span>
+            </li>
+          ))}
+        </ol>
+        <figcaption>
+          A real trace: one {`${sample.size} ${drinkName}`} ordered on the local stack (
+          {fixtures.recordedAt}), as Jaeger recorded it.
+        </figcaption>
+      </figure>
+    </section>
+
+    <nav class="dg-toc" aria-label="On this page">
+      <ul>
+        <li>
+          <a href="#counter">Coffee demo</a>
+        </li>
+        <li>
+          <a href="#developer">Developer mode</a>
+        </li>
+        <li>
+          <a href="#architecture">Architecture</a>
+        </li>
+        <li>
+          <a href="#signals">Four signals</a>
+        </li>
+        <li>
+          <a href="#stack">Observability stack</a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- 2. The coffee counter -->
+    <section id="counter" class="dg-section" aria-labelledby="counter-title">
+      <header class="dg-head">
+        <p class="dg-eyebrow">The coffee counter</p>
+        <h2 id="counter-title">Your coffee journey starts here.</h2>
+        <p class="dg-lede">Place an order and follow its journey through the system.</p>
+        <p class="dg-badge" id="data-badge">
+          <span class="dg-if-loading">Loading the recorded run…</span>
+          <span class="dg-if-recorded">
+            <strong>Recorded replay.</strong> Orders, logs and traces come from a local run on{' '}
+            {fixtures.recordedAt}. Nothing here is live.
+          </span>
+          <span class="dg-if-simulated">
+            <strong>Simulated.</strong> The recorded run didn’t load, so timings, traceIds, logs and
+            metrics are generated in your browser.
+          </span>
+        </p>
+      </header>
+
+      <div class="dg-counter">
+        <div class="scene">
+          <svg
+            viewBox="0 0 960 420"
+            role="group"
+            aria-label="Coffee shop scene. Each object is a button."
+          >
+            <!-- wall & floor -->
+            <rect width="960" height="420" fill="var(--sc-wall)" />
+            <rect y="330" width="960" height="90" fill="var(--sc-floor)" />
+
+            <!-- menu board -->
+            <g
+              class="hit"
+              data-action="order"
+              tabindex="0"
+              role="button"
+              aria-label="Menu board: order a coffee"
+            >
+              <rect
+                x="60"
+                y="18"
+                width="250"
+                height="170"
+                rx="8"
+                fill="var(--sc-board)"
+                stroke="var(--sc-wood-dark)"
+                stroke-width="8"
+              />
+              <text
+                x="185"
+                y="56"
+                text-anchor="middle"
+                fill="var(--sc-chalk)"
+                font-size="22"
+                font-weight="700"
+              >
+                MENU
+              </text>
+              <text x="90" y="90" fill="var(--sc-chalk)" font-size="15">
+                Espresso
+              </text>
+              <text x="280" y="90" text-anchor="end" fill="var(--sc-chalk)" font-size="15">
+                2.80
+              </text>
+              <text x="90" y="118" fill="var(--sc-chalk)" font-size="15">
+                Cappuccino
+              </text>
+              <text x="280" y="118" text-anchor="end" fill="var(--sc-chalk)" font-size="15">
+                4.20
+              </text>
+              <text x="90" y="146" fill="var(--sc-chalk)" font-size="15">
+                Cold brew
+              </text>
+              <text x="280" y="146" text-anchor="end" fill="var(--sc-chalk)" font-size="15">
+                4.40
+              </text>
+              <text
+                x="185"
+                y="174"
+                text-anchor="middle"
+                fill="var(--sc-chalk)"
+                font-size="11"
+                opacity="0.7"
+              >
+                tap to order
+              </text>
+              <rect class="glow" x="48" y="6" width="274" height="194" rx="12" />
+            </g>
+
+            <!-- telescope -->
+            <g
+              class="hit"
+              data-action="telescope"
+              tabindex="0"
+              role="button"
+              aria-label="Telescope: observability easter egg"
+            >
+              <rect
+                x="840"
+                y="70"
+                width="90"
+                height="120"
+                rx="6"
+                fill="var(--sc-surface)"
+                stroke="var(--sc-line)"
+                stroke-width="3"
+              />
+              <circle cx="885" cy="110" r="3" fill="var(--sc-muted)" />
+              <circle cx="870" cy="95" r="2" fill="var(--sc-muted)" />
+              <circle cx="905" cy="140" r="2" fill="var(--sc-muted)" />
+              <g transform="rotate(-28 860 250)">
+                <rect x="820" y="225" width="90" height="22" rx="6" fill="var(--sc-wood-dark)" />
+                <rect x="904" y="221" width="16" height="30" rx="4" fill="var(--sc-accent)" />
+              </g>
+              <line
+                x1="860"
+                y1="255"
+                x2="835"
+                y2="330"
+                stroke="var(--sc-wood-dark)"
+                stroke-width="5"
+              />
+              <line
+                x1="860"
+                y1="255"
+                x2="885"
+                y2="330"
+                stroke="var(--sc-wood-dark)"
+                stroke-width="5"
+              />
+              <rect class="glow" x="805" y="60" width="140" height="280" rx="12" />
+            </g>
+
+            <!-- counter -->
+            <rect x="40" y="250" width="760" height="100" fill="var(--sc-wood)" />
+            <rect x="30" y="240" width="780" height="16" rx="4" fill="var(--sc-wood-dark)" />
+
+            <!-- espresso machine (decor) -->
+            <g aria-hidden="true">
+              <rect x="350" y="150" width="120" height="90" rx="8" fill="var(--sc-muted)" />
+              <rect x="365" y="165" width="90" height="22" rx="4" fill="var(--sc-surface)" />
+              <text
+                x="410"
+                y="181"
+                text-anchor="middle"
+                font-size="11"
+                fill="var(--sc-ink)"
+                id="machine-label"
+              >
+                idle
+              </text>
+              <rect x="398" y="195" width="24" height="12" fill="var(--sc-ink)" />
+              <path
+                id="steam"
+                d="M405 145 q8 -12 0 -24 M418 145 q8 -12 0 -24"
+                stroke="var(--sc-muted)"
+                stroke-width="3"
+                fill="none"
+                opacity="0"
+              />
+            </g>
+
+            <!-- bell -->
+            <g
+              class="hit"
+              data-action="where"
+              tabindex="0"
+              role="button"
+              aria-label="Service bell: where is my coffee?"
+            >
+              <rect x="225" y="226" width="60" height="10" rx="3" fill="var(--sc-ink)" />
+              <path d="M232 226 a23 23 0 0 1 46 0 z" fill="#c9a24a" />
+              <circle cx="255" cy="200" r="4" fill="#c9a24a" />
+              <rect class="glow" x="214" y="186" width="82" height="58" rx="10" />
+            </g>
+
+            <!-- pickup counter -->
+            <g
+              class="hit"
+              data-action="pickup"
+              tabindex="0"
+              role="button"
+              aria-label="Pickup counter: get my coffee"
+            >
+              <rect
+                x="540"
+                y="200"
+                width="150"
+                height="40"
+                rx="4"
+                fill="var(--sc-surface)"
+                stroke="var(--sc-line)"
+                stroke-width="2"
+              />
+              <text
+                x="615"
+                y="225"
+                text-anchor="middle"
+                font-size="13"
+                font-weight="700"
+                fill="var(--sc-ink)"
+              >
+                PICKUP
+              </text>
+              <g id="cup" opacity="0">
+                <path
+                  d="M598 168 h34 l-4 30 h-26 z"
+                  fill="#f4efe6"
+                  stroke="var(--sc-wood-dark)"
+                  stroke-width="2"
+                />
+                <rect x="596" y="162" width="38" height="8" rx="3" fill="var(--sc-warm)" />
+              </g>
+              <rect class="glow" x="530" y="150" width="170" height="100" rx="10" />
+            </g>
+
+            <!-- laptop -->
+            <g
+              class="hit"
+              data-action="repo"
+              tabindex="0"
+              role="button"
+              aria-label="Laptop: open the GitHub repository"
+            >
+              <rect
+                x="80"
+                y="372"
+                width="130"
+                height="10"
+                rx="3"
+                fill="var(--sc-ink)"
+                transform="translate(0 -6)"
+              />
+              <rect x="92" y="300" width="106" height="66" rx="5" fill="var(--sc-ink)" />
+              <rect x="99" y="307" width="92" height="52" rx="2" fill="var(--sc-board)" />
+              <text
+                x="145"
+                y="338"
+                text-anchor="middle"
+                font-size="12"
+                fill="var(--sc-chalk)"
+                font-family="monospace"
+              >
+                git clone
+              </text>
+              <rect class="glow" x="72" y="290" width="146" height="94" rx="10" />
+            </g>
+
+            <!-- notebook -->
+            <g
+              class="hit"
+              data-action="notebook"
+              tabindex="0"
+              role="button"
+              aria-label="Notebook: read the blog posts"
+            >
+              <rect
+                x="300"
+                y="340"
+                width="110"
+                height="40"
+                rx="3"
+                fill="var(--sc-warm)"
+                transform="rotate(-6 355 360)"
+              />
+              <rect
+                x="306"
+                y="344"
+                width="98"
+                height="32"
+                rx="2"
+                fill="#f4efe6"
+                transform="rotate(-6 355 360)"
+              />
+              <text
+                x="355"
+                y="366"
+                text-anchor="middle"
+                font-size="12"
+                fill="#3b3a35"
+                transform="rotate(-6 355 360)"
+              >
+                notes
+              </text>
+              <rect class="glow" x="290" y="320" width="130" height="70" rx="10" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="actions" role="toolbar" aria-label="Coffee shop actions">
+          <button type="button" data-action="order" aria-pressed="false" class="dg-act-main">
+            Order a coffee
+          </button>
+          <button type="button" data-action="where" aria-pressed="false">
+            Where is my coffee?
+          </button>
+          <button type="button" data-action="pickup" aria-pressed="false">
+            Get my coffee
+          </button>
+          <button type="button" data-action="telescope">
+            Look closer
+          </button>
+          <span class="dg-tool-sep" aria-hidden="true"></span>
+          <button type="button" data-action="repo" aria-pressed="false" class="dg-act-minor">
+            GitHub repo
+          </button>
+          <button type="button" data-action="notebook" aria-pressed="false" class="dg-act-minor">
+            Blog posts
+          </button>
+        </div>
+
+        <div class="dg-counter-body">
+          <div class="panel" id="panel" aria-live="polite">
+            <p>
+              <strong>Welcome to the Daily Grind.</strong>
+            </p>
+            <p class="muted">
+              Click the menu board or press “Order a coffee” to start. Every order gets a traceId
+              that ties its logs and spans together.
+            </p>
+          </div>
+
+          <aside class="dg-ticket" aria-labelledby="ticket-title">
+            <h3 id="ticket-title">Order ticket</h3>
+            <div id="ticket-body">
+              <p class="dg-ticket-empty">
+                No order yet. When you order, its number, traceId and current stage appear here.
+              </p>
+            </div>
+            <p class="sr-only" id="order-live" aria-live="polite"></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Developer mode -->
+    <section id="developer" class="dg-section dg-dev" aria-labelledby="dev-title">
+      <div class="dg-dev-top">
+        <div>
+          <p class="dg-eyebrow">Under the counter</p>
+          <h2 id="dev-title">Developer mode</h2>
+          <p class="dg-lede">Explore different scenarios and investigate how the system behaves.</p>
+        </div>
+        <label class="dg-switch">
+          <input type="checkbox" id="devmode" role="switch" aria-controls="dev-panel" />
+          <span class="dg-switch-track" aria-hidden="true"></span>
+          <span>Developer mode</span>
+        </label>
+      </div>
+      <p class="dg-dev-note">
+        <span class="dg-chip">
+          <span class="dg-if-loading">Loading</span>
+          <span class="dg-if-recorded">Recorded replay</span>
+          <span class="dg-if-simulated">Simulated</span>
+        </span>
+        <span class="dg-if-recorded">
+          Your orders stay in this tab and reset when you reload. <code>GET /metrics</code> shows a
+          fixed snapshot from the recorded run.
+        </span>
+        <span class="dg-if-not-recorded">
+          Orders and metrics are generated in this tab and reset when you reload.
+        </span>
+      </p>
+
+      <div id="dev-panel" class="dg-dev-panel">
+        <p class="dg-dev-off" id="dev-off">
+          Turn on developer mode to choose the scenario for your next order and to read{' '}
+          <code>GET /metrics</code>.
+        </p>
+        <div class="dg-dev-grid" id="scenario-wrap" hidden>
+          <label class="dg-select">
+            Scenario
+            <select id="scenario">
+              <option value="random">random</option>
+              <option value="normal">normal</option>
+              <option value="slow_io">slow_io</option>
+              <option value="slow_cpu">slow_cpu</option>
+            </select>
+          </label>
+          <dl class="dg-scenarios">
+            <div>
+              <dt>random</dt>
+              <dd>Mostly normal; about 2 in 5 orders are slow.</dd>
+            </div>
+            <div>
+              <dt>normal</dt>
+              <dd>Every service answers quickly.</dd>
+            </div>
+            <div>
+              <dt>slow_io</dt>
+              <dd>
+                The barista waits on I/O: a long <code>barista.simulate_io_wait</code> span.
+              </dd>
+            </div>
+            <div>
+              <dt>slow_cpu</dt>
+              <dd>
+                The barista is busy on the CPU in <code>barista.recipe_calculation</code>.
+              </dd>
+            </div>
+          </dl>
+        </div>
+        <section id="metrics" class="dg-terminal" hidden aria-label="Metrics">
+          <div class="dg-terminal-bar">
+            <span class="dg-dots" aria-hidden="true">
+              <i></i>
+              <i></i>
+              <i></i>
+            </span>
+            <span>GET /metrics</span>
+          </div>
+          <p class="dg-terminal-note">
+            <span class="dg-if-recorded">
+              Recorded snapshot of the Collector’s Prometheus exporter, scraped {scrapedAt}. Orders
+              you place here aren’t added to it.
+            </span>
+            <span class="dg-if-simulated">
+              Generated in your browser, in Prometheus text format, from the orders placed on this
+              page. This is not output from an OpenTelemetry Collector.
+            </span>
+            <span class="dg-if-loading">Loading the recorded snapshot…</span>
+          </p>
+          <pre id="metrics-out"></pre>
+        </section>
+      </div>
+    </section>
+
+    <!-- 4. Architecture -->
+    <section id="architecture" class="dg-section" aria-labelledby="arch-title">
+      <header class="dg-head">
+        <p class="dg-eyebrow">Follow the request</p>
+        <h2 id="arch-title">One order. Three services. One distributed trace.</h2>
+        <p class="dg-lede">
+          The order travels through the services on the left. Every hop also leaves telemetry, which
+          takes its own path to the observability stack.
+        </p>
+      </header>
+
+      <div class="dg-lane">
+        <h3 class="dg-lane-title">Request path</h3>
+        <div class="dg-req" id="req">
+          <div class="dg-node dg-node-client">
+            <span class="dg-node-name">Customer browser</span>
+            <span class="dg-node-note">Places and tracks the order</span>
+          </div>
+          <div class="dg-link" data-edge="orders">
+            <span>POST /orders</span>
+          </div>
+          <div class="dg-node" data-node="order-api">
+            <span class="dg-node-name">order-api</span>
+            <span class="dg-node-note">Saves the order and runs the workflow</span>
+            <span class="dg-here">Your order is here</span>
+          </div>
+          <div class="dg-branch">
+            <div class="dg-branch-row">
+              <div class="dg-link" data-edge="reserve">
+                <span>
+                  1 · POST /reserve<span class="dg-from"> from order-api</span>
+                </span>
+              </div>
+              <div class="dg-node" data-node="inventory-service">
+                <span class="dg-node-name">inventory-service</span>
+                <span class="dg-node-note">Reserves the ingredients</span>
+                <span class="dg-here">Your order is here</span>
+              </div>
+            </div>
+            <div class="dg-branch-row">
+              <div class="dg-link" data-edge="prepare">
+                <span>
+                  2 · POST /prepare<span class="dg-from"> from order-api</span>
+                </span>
+              </div>
+              <div class="dg-node" data-node="barista-service">
+                <span class="dg-node-name">barista-service</span>
+                <span class="dg-node-note">Prepares the drink</span>
+                <span class="dg-here">Your order is here</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dg-db">
+          <span class="dg-db-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22">
+              <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
+              <path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path>
+            </svg>
+          </span>
+          <span>
+            <strong>PostgreSQL</strong> holds orders, status history and inventory. order-api and
+            inventory-service read and write it; it is the source of truth for what the customer
+            sees.
+          </span>
+        </div>
+      </div>
+
+      <div class="dg-lane dg-lane-dark">
+        <h3 class="dg-lane-title">Telemetry path</h3>
+        <div class="dg-tel">
+          <div class="dg-tbox dg-tel-src">
+            <span class="dg-tbox-name">order-api · inventory-service · barista-service</span>
+            <span class="dg-tbox-note">
+              OpenTelemetry Python SDK, with a logging bridge that adds the trace and span IDs to
+              every log record
+            </span>
+          </div>
+          <div class="dg-down dg-tel-otlp">
+            <span>OTLP: traces, metrics, logs</span>
+          </div>
+          <div class="dg-down dg-down-dashed dg-tel-sdk">
+            <span>Pyroscope SDK: profiles</span>
+          </div>
+          <div class="dg-tbox dg-tel-collector">
+            <span class="dg-tbox-name">OpenTelemetry Collector</span>
+            <span class="dg-tbox-note">Receives every signal and routes each to its backend</span>
+          </div>
+          <div class="dg-tel-skip" aria-hidden="true">
+            <span>Skips the Collector</span>
+          </div>
+
+          <div class="dg-pipe dg-tel-traces">
+            <span class="dg-sig">Traces</span>
+            <div class="dg-tbox">
+              <span class="dg-tbox-name">Jaeger</span>
+              <span class="dg-tbox-note">Trace search and UI</span>
+            </div>
+            <div class="dg-down dg-down-short">
+              <span>stored in</span>
+            </div>
+            <div class="dg-tbox">
+              <span class="dg-tbox-name">OpenSearch</span>
+            </div>
+          </div>
+          <div class="dg-pipe dg-tel-metrics">
+            <span class="dg-sig">Metrics</span>
+            <div class="dg-tbox">
+              <span class="dg-tbox-name">Prometheus exporter</span>
+              <span class="dg-tbox-note">
+                <code>:9464/metrics</code>
+              </span>
+            </div>
+            <div class="dg-down dg-down-short dg-up">
+              <span>scraped every 5 s</span>
+            </div>
+            <div class="dg-tbox">
+              <span class="dg-tbox-name">Prometheus</span>
+            </div>
+          </div>
+          <div class="dg-pipe dg-tel-logs">
+            <span class="dg-sig">Logs</span>
+            <div class="dg-tbox">
+              <span class="dg-tbox-name">Data Prepper</span>
+              <span class="dg-tbox-note">Log processing</span>
+            </div>
+            <div class="dg-down dg-down-short">
+              <span>indexes into</span>
+            </div>
+            <div class="dg-tbox">
+              <span class="dg-tbox-name">OpenSearch</span>
+            </div>
+          </div>
+          <div class="dg-pipe dg-tel-profiles">
+            <span class="dg-sig">Profiles</span>
+            <div class="dg-tbox">
+              <span class="dg-tbox-name">Pyroscope</span>
+              <span class="dg-tbox-note">CPU and memory profiles</span>
+            </div>
+          </div>
+
+          <div class="dg-tbox dg-tel-perses">
+            <span class="dg-tbox-name">Perses dashboards</span>
+            <span class="dg-tbox-note">
+              Read Jaeger, Prometheus, OpenSearch and Pyroscope in one place
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Four signals -->
+    <section id="signals" class="dg-section" aria-labelledby="signals-title">
+      <header class="dg-head">
+        <p class="dg-eyebrow">What the order leaves behind</p>
+        <h2 id="signals-title">Four signals, one cup.</h2>
+      </header>
+      <div class="dg-signals">
+        <article class="dg-signal dg-signal-traces">
+          <div class="dg-signal-top">
+            <span class="dg-signal-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 6h10M7 12h10M11 18h10"></path>
+              </svg>
+            </span>
+            <h3>Traces</h3>
+          </div>
+          <p>
+            Follow the path of an individual order across order-api, inventory-service, and
+            barista-service.
+          </p>
+          <p class="dg-signal-q">
+            <span>Investigate</span> Which service an order is waiting in, and which span is slow.
+          </p>
+          <p class="dg-signal-tool">
+            <span>Tool</span> Jaeger
+          </p>
+        </article>
+        <article class="dg-signal dg-signal-metrics">
+          <div class="dg-signal-top">
+            <span class="dg-signal-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path>
+              </svg>
+            </span>
+            <h3>Metrics</h3>
+          </div>
+          <p>Measure order counts and processing durations across the application.</p>
+          <p class="dg-signal-q">
+            <span>Investigate</span> How many orders came in, by drink and scenario, for example{' '}
+            <code>coffee_orders_total</code>.
+          </p>
+          <p class="dg-signal-tool">
+            <span>Tool</span> Prometheus
+          </p>
+        </article>
+        <article class="dg-signal dg-signal-logs">
+          <div class="dg-signal-top">
+            <span class="dg-signal-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"></path>
+              </svg>
+            </span>
+            <h3>Logs</h3>
+          </div>
+          <p>
+            Investigate what each service recorded during an order’s lifecycle. Use the shared
+            traceId to correlate logs with traces.
+          </p>
+          <p class="dg-signal-q">
+            <span>Investigate</span> Every log line for one order, by searching for its{' '}
+            <code>traceId</code>.
+          </p>
+          <p class="dg-signal-tool">
+            <span>Tool</span> OpenSearch via Data Prepper
+          </p>
+        </article>
+        <article class="dg-signal dg-signal-profiles">
+          <div class="dg-signal-top">
+            <span class="dg-signal-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 20h18M4 16h16M6 12h9M8 8h5"></path>
+              </svg>
+            </span>
+            <h3>Profiles</h3>
+          </div>
+          <p>
+            Understand where application execution time is spent, including the{' '}
+            <code>barista.recipe_calculation</code> operation.
+          </p>
+          <p class="dg-signal-q">
+            <span>Investigate</span> Which functions use the CPU when the barista is slow.
+          </p>
+          <p class="dg-signal-tool">
+            <span>Tool</span> Pyroscope
+          </p>
+          <p class="dg-local">Local stack only: the browser replay has no profiler.</p>
+        </article>
+      </div>
+      <p class="dg-signals-note">
+        The OpenTelemetry Collector ties the signals together, while Perses provides a unified
+        dashboard. Shared trace and span IDs link each trace to its log entries, and time links a
+        slow metric to the traces behind it.
+      </p>
+    </section>
+
+    <!-- 6. The real stack -->
+    <section id="stack" class="dg-section" aria-labelledby="stack-title">
+      <header class="dg-head">
+        <p class="dg-eyebrow">Back office</p>
+        <h2 id="stack-title">Behind the counter: the real observability stack.</h2>
+        <p class="dg-lede">
+          The browser demo simulates the ordering experience. The repository also includes a
+          self-managed observability stack that you can run locally and explore.
+        </p>
+      </header>
+
+      <div class="dg-envs">
+        <div class="dg-env">
+          <p class="dg-env-where">On this page</p>
+          <h3>Browser simulation</h3>
+          <ul>
+            <li>The interactive coffee counter</li>
+            <li>
+              <span class="dg-if-not-simulated">
+                Replays orders, logs and traces recorded from a local run on {fixtures.recordedAt}
+              </span>
+              <span class="dg-if-simulated">
+                The recorded run isn’t available, so orders are simulated
+              </span>
+            </li>
+            <li>Developer mode and scenario selection</li>
+            <li>
+              <span class="dg-if-recorded">
+                A fixed metrics snapshot; your orders reset on reload
+              </span>
+              <span class="dg-if-not-recorded">
+                Metrics are generated in the browser and reset on reload
+              </span>
+            </li>
+          </ul>
+        </div>
+        <div class="dg-env dg-env-dark">
+          <p class="dg-env-where">On your machine</p>
+          <h3>Self-managed observability stack</h3>
+          <ul>
+            <li>Docker Compose environment from the repository</li>
+            <li>OpenTelemetry Collector, Jaeger and Prometheus</li>
+            <li>OpenSearch and Data Prepper</li>
+            <li>Pyroscope and Perses</li>
+          </ul>
+        </div>
+      </div>
+
+      <ul class="dg-gallery">
+        {shots.map((shot) => (
+          <li>
+            <a
+              class="dg-shot"
+              href={shot.href}
+              data-view={shot.view}
+              data-title={shot.title}
+              data-text={shot.text}
+            >
+              <span class="dg-shot-frame">
+                <img
+                  src={shot.thumb}
+                  alt={shot.alt}
+                  width="640"
+                  height="400"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <span class="dg-shot-text">
+                <span class="dg-shot-title">{shot.title}</span>
+                <span class="dg-shot-desc">{shot.text}</span>
+                {shot.localOnly && (
+                  <span class="dg-local">Local stack only, not in the browser replay</span>
+                )}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- 7. Explore further -->
+    <section id="explore" class="dg-explore" aria-labelledby="explore-title">
+      <div class="dg-explore-main">
+        <p class="dg-eyebrow">Explore further</p>
+        <h2 id="explore-title">Curious about what happens behind the cup?</h2>
+        <p>
+          Explore the implementation, read the walkthrough, or run the observability stack locally.
+        </p>
+        <div class="dg-cta">
+          <a class="dg-btn dg-btn-primary" href={REPO} target="_blank" rel="noopener noreferrer">
+            GitHub repository ↗
+          </a>
+          <a class="dg-btn" href={POST}>
+            Read the walkthrough
+          </a>
+          <a
+            class="dg-btn dg-btn-quiet"
+            href={`${REPO}#architecture`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Architecture docs ↗
+          </a>
+          <a
+            class="dg-btn dg-btn-quiet"
+            href={`${REPO}#run-locally`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Run it locally ↗
+          </a>
+        </div>
+        <p class="dg-explore-warn">
+          Run the stack on your own machine only: the Compose setup has local credentials and an
+          unauthenticated OpenSearch.
+        </p>
+      </div>
+      <div class="dg-explore-posts">
+        <h3>Related reading</h3>
+        <ul>
+          {posts.map(([title, url]) => (
+            <li>
+              <a href={url}>{title}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <dialog id="egg" class="dg-dialog dg-inspect" aria-labelledby="egg-title">
+    <div class="dg-viewer-bar">
+      <h2 id="egg-title">Look closer: one trace</h2>
+      <form method="dialog">
+        <button class="dg-close" aria-label="Close">
+          ×
+        </button>
+      </form>
+    </div>
+    <div id="inspect"></div>
+    <div class="dg-inspect-actions">
+      <form method="dialog">
+        <button class="dg-btn dg-btn-primary">Back to the counter</button>
+      </form>
+      <a class="dg-btn dg-btn-quiet" href="#signals" id="inspect-signals">
+        The four signals
+      </a>
+    </div>
+  </dialog>
+
+  <dialog id="viewer" class="dg-viewer" aria-labelledby="viewer-title">
+    <div class="dg-viewer-bar">
+      <h2 id="viewer-title"></h2>
+      <form method="dialog">
+        <button class="dg-close" aria-label="Close">
+          ×
+        </button>
+      </form>
+    </div>
+    <img id="viewer-img" src="data:," alt="" />
+    <p id="viewer-text"></p>
+    <a id="viewer-open" href="/" target="_blank" rel="noopener noreferrer">
+      Open the original ↗
+    </a>
+  </dialog>
+  <script is:inline>
+    (() => {
+      const DRINKS = {
+        espresso: { name: 'Espresso', price: 2.8 },
+        cappuccino: { name: 'Cappuccino', price: 4.2 },
+        cold_brew: { name: 'Cold brew', price: 4.4 }
+      };
+      const SIZES = { small: 0.8, medium: 1.0, large: 1.25 };
+      const STATUS = {
+        received: 'We received your order.',
+        checking_inventory: 'The team is checking your ingredients.',
+        ingredients_reserved: 'Your ingredients are ready for the barista.',
+        preparing: 'Your coffee is being prepared.',
+        ready: 'Your coffee is ready for pickup. Enjoy!'
+      };
+      const ORDER = Object.keys(STATUS);
+
+      // Timelines in ms after the order. Replaced by fixtures.json when present.
+      let TIMELINES = {
+        normal: { checking_inventory: 150, ingredients_reserved: 420, preparing: 520, ready: 1650 },
+        slow_io: {
+          checking_inventory: 150,
+          ingredients_reserved: 430,
+          preparing: 530,
+          ready: 3150
+        },
+        slow_cpu: {
+          checking_inventory: 150,
+          ingredients_reserved: 410,
+          preparing: 520,
+          ready: 4200
+        }
+      };
+      const SPEED = 2; // stretch time so the stages are visible
+      const MIN_STAGE = 600; // display ms per stage; real early stages last only a few ms
+      let FIX = null; // the recorded run, when fixtures.json is present
+
+      const $ = (id) => document.getElementById(id);
+      const panel = $('panel');
+      const hex = (n) =>
+        Array.from(crypto.getRandomValues(new Uint8Array(n)), (b) =>
+          b.toString(16).padStart(2, '0')
+        ).join('');
+      const esc = (s) =>
+        String(s).replace(
+          /[&<>"]/g,
+          (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]
+        );
+      const money = (n) => n.toFixed(2);
+
+      // The order ticket and the architecture diagram show where the current order is.
+      const STAGE_LABEL = {
+        received: 'Received',
+        checking_inventory: 'Checking inventory',
+        ingredients_reserved: 'Ingredients reserved',
+        preparing: 'Preparing',
+        ready: 'Ready'
+      };
+      const STAGE_SERVICE = {
+        received: 'order-api',
+        checking_inventory: 'inventory-service',
+        ingredients_reserved: 'inventory-service',
+        preparing: 'barista-service',
+        ready: 'order-api'
+      };
+      const announce = (msg) => {
+        $('order-live').textContent = msg;
+      };
+
+      function setActiveService(service) {
+        const req = $('req');
+        if (service) req.dataset.active = service;
+        else delete req.dataset.active;
+        req
+          .querySelectorAll('[data-node]')
+          .forEach((n) => n.classList.toggle('is-active', n.dataset.node === service));
+      }
+
+      function renderTicket() {
+        const el = $('ticket-body');
+        if (!order) return;
+        const o = order;
+        const collected = o.status === 'collected';
+        const stage = collected ? 'ready' : o.status;
+        const at = ORDER.indexOf(stage);
+        const state = collected ? 'collected' : o.status === 'ready' ? 'ready' : 'working';
+        const stateText = {
+          collected: 'Collected',
+          ready: 'Ready for pickup',
+          working: 'In progress'
+        }[state];
+        const steps = ORDER.map((s, i) => {
+          const cls = i < at || (i === at && s === 'ready') ? 'done' : i === at ? 'now' : 'todo';
+          const mark = { done: 'Done', now: 'Now', todo: 'Next' }[cls];
+          return `<li class="${cls}"${i === at ? ' aria-current="step"' : ''}><span class="dg-step-mark" aria-hidden="true"></span><span class="dg-step-name">${STAGE_LABEL[s]}<span class="sr-only">, ${mark}</span></span><span class="dg-step-svc">${STAGE_SERVICE[s]}</span></li>`;
+        }).join('');
+        const recorded = o.rec
+          ? `<div><dt>Recorded</dt><dd>order #${esc(o.rec.orderId)}</dd></div>`
+          : '';
+        el.innerHTML = `<p class="dg-state dg-state-${state}"><span class="dg-state-dot" aria-hidden="true"></span>${stateText}</p>
+            <dl class="dg-ticket-meta">
+              <div><dt>Order</dt><dd>#${o.id} · ${o.size} ${DRINKS[o.drink].name.toLowerCase()}</dd></div>
+              <div><dt>traceId</dt><dd><code class="dg-trace-id">${o.traceId}</code><span class="dg-trace-src">${o.rec ? 'Recorded in Jaeger during the local run' : 'Generated in your browser; not in any Jaeger'}</span></dd></div>
+              <div><dt>Stage</dt><dd><code>${collected ? 'collected' : o.status}</code></dd></div>
+              <div><dt>Service</dt><dd>${collected || o.status === 'ready' ? 'Pickup counter' : STAGE_SERVICE[o.status]}</dd></div>
+              ${recorded}
+            </dl>
+            <ol class="dg-stages" aria-label="Order stages">${steps}</ol>`;
+        setActiveService(collected || o.status === 'ready' ? null : STAGE_SERVICE[o.status]);
+      }
+
+      let order = null;
+      let nextId = 1;
+      const selection = { drink: 'cappuccino', size: 'medium' };
+      const metrics = { orders: {}, status: {}, prep: {}, durations: [], prepDurations: [] };
+      const BUCKETS = [0.5, 1, 2.5, 5, 10];
+
+      // Two modes. "recorded": fixtures.json replays orders, traces, logs and a metrics snapshot
+      // from a local run. "simulated": it didn't load, so everything is generated in the browser.
+      // The page shows text for the current mode through .dg[data-mode] (see .dg-if-* styles).
+      const root = $('dg');
+      function setMode(mode) {
+        root.dataset.mode = mode;
+        renderMetrics();
+      }
+      fetch('/projects/daily-grind/fixtures.json')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((f) => {
+          if (f && f.timelines && Array.isArray(f.orders) && f.orders.length && f.metrics) {
+            FIX = f;
+            TIMELINES = f.timelines;
+            setMode('recorded');
+          } else {
+            setMode('simulated');
+          }
+        })
+        .catch(() => setMode('simulated'));
+
+      function pickScenario() {
+        const chosen = $('devmode').checked ? $('scenario').value : 'random';
+        if (chosen !== 'random') return chosen;
+        const r = Math.random();
+        return r < 0.2 ? 'slow_io' : r < 0.4 ? 'slow_cpu' : 'normal';
+      }
+
+      function inc(map, key, by = 1) {
+        map[key] = (map[key] || 0) + by;
+      }
+
+      function renderOrderForm() {
+        const drinkBtns = Object.entries(DRINKS)
+          .map(
+            ([id, d]) =>
+              `<button type="button" data-drink="${id}" aria-pressed="${selection.drink === id}">${d.name}<br><span class="muted">from ${money(d.price * SIZES.small)}</span></button>`
+          )
+          .join('');
+        const sizeBtns = Object.keys(SIZES)
+          .map(
+            (s) =>
+              `<button type="button" data-size="${s}" aria-pressed="${selection.size === s}">${s}<br><span class="muted">${money(DRINKS[selection.drink].price * SIZES[s])}</span></button>`
+          )
+          .join('');
+        panel.innerHTML = `<p><strong>What can I get you?</strong></p>
+            <div class="grid" role="group" aria-label="Drink">${drinkBtns}</div>
+            <div class="grid" role="group" aria-label="Size">${sizeBtns}</div>
+            <button type="button" class="primary" id="place">Place order · ${money(DRINKS[selection.drink].price * SIZES[selection.size])}</button>`;
+        panel.querySelectorAll('[data-drink]').forEach((b) =>
+          b.addEventListener('click', () => {
+            selection.drink = b.dataset.drink;
+            renderOrderForm();
+          })
+        );
+        panel.querySelectorAll('[data-size]').forEach((b) =>
+          b.addEventListener('click', () => {
+            selection.size = b.dataset.size;
+            renderOrderForm();
+          })
+        );
+        $('place').addEventListener('click', placeOrder);
+      }
+
+      function placeOrder() {
+        if (order && order.status !== 'ready' && order.status !== 'collected') {
+          panel.innerHTML = `<p>Order #${order.id} is still on its way. Ring the bell to see where it is.</p>`;
+          return;
+        }
+        const scenario = pickScenario();
+        const t0 = Date.now();
+        const runs = FIX ? FIX.orders.filter((o) => o.scenario === scenario) : [];
+        const rec = runs.length ? runs[Math.floor(Math.random() * runs.length)] : null;
+        // tl: recorded ms after the order for each status. sched: when this page shows it.
+        const tl = rec
+          ? Object.fromEntries(rec.history.map((h) => [h.status, h.atMs]))
+          : { received: 0, ...(TIMELINES[scenario] || TIMELINES.normal) };
+        const sched = { received: 0 };
+        let prev = 0;
+        for (const s of ORDER.slice(1)) prev = sched[s] = Math.max(tl[s] * SPEED, prev + MIN_STAGE);
+        order = {
+          id: nextId++,
+          ...selection,
+          price: DRINKS[selection.drink].price * SIZES[selection.size],
+          scenario,
+          rec,
+          tl,
+          sched,
+          traceId: rec ? rec.traceId : hex(16),
+          spans: { order: hex(8), process: hex(8), inventory: hex(8), barista: hex(8) },
+          t0,
+          status: 'received',
+          history: [{ status: 'received', at: t0 }],
+          timers: []
+        };
+        inc(metrics.orders, `drink="${order.drink}",scenario="${scenario}",size="${order.size}"`);
+        inc(metrics.status, `status="received"`);
+        for (const s of ORDER.slice(1)) {
+          order.timers.push(setTimeout(() => advance(order, s), sched[s]));
+        }
+        machine('brewing…', true);
+        const replay = rec
+          ? `<p class="muted">This replays recorded order ${esc(rec.orderId)}, a ${esc(rec.size)} ${esc(rec.drink.replace('_', ' '))} with the <code>${scenario}</code> scenario. Its logs and trace are what the real stack produced.</p>`
+          : `<p class="muted">The recorded run isn’t loaded, so this order follows a simulated timeline and its traceId was generated in your browser. No Jaeger has it.</p>`;
+        panel.innerHTML = `<p><strong>Order #${order.id}: ${order.size} ${DRINKS[order.drink].name.toLowerCase()}, ${money(order.price)}.</strong></p>
+            <p class="muted">traceId <code>${order.traceId}</code></p>
+            ${replay}
+            <p>${STATUS.received} Ring the bell to ask where it is, or wait at the pickup counter.</p>`;
+        renderMetrics();
+        renderTicket();
+        announce(`Order #${order.id} received.`);
+      }
+
+      function advance(o, status) {
+        o.status = status;
+        o.history.push({ status, at: Date.now() });
+        inc(metrics.status, `status="${status}"`);
+        if (status === 'ready') {
+          metrics.durations.push(o.tl.ready / 1000);
+          metrics.prepDurations.push((o.tl.ready - o.tl.preparing) / 1000);
+          inc(metrics.prep, `drink="${o.drink}",result="success",scenario="${o.scenario}"`);
+          machine('ready', false);
+          $('cup').setAttribute('opacity', '1');
+        }
+        renderMetrics();
+        if (o === order) {
+          renderTicket();
+          announce(`Order #${o.id}: ${STAGE_LABEL[status].toLowerCase()}.`);
+        }
+      }
+
+      function machine(label, steam) {
+        $('machine-label').textContent = label;
+        $('steam').setAttribute('opacity', steam ? '0.8' : '0');
+      }
+
+      // Where the order is on the recorded clock (ms after it was placed).
+      function recNow(o) {
+        const elapsed = Date.now() - o.t0;
+        let i = ORDER.length - 1;
+        while (i > 0 && o.sched[ORDER[i]] > elapsed) i--;
+        const s = ORDER[i];
+        const next = ORDER[i + 1];
+        const now = o.tl[s] + (elapsed - o.sched[s]) / SPEED;
+        return next ? Math.min(now, o.tl[next] - 1) : Math.max(now, o.tl.ready);
+      }
+
+      const isTransport = (s) => / http (send|receive)$/.test(s.name);
+
+      function depthOf(o, s) {
+        const byId = (o.byId ||= Object.fromEntries(o.rec.trace.map((x) => [x.spanId, x])));
+        return s.parentSpanId && byId[s.parentSpanId] ? depthOf(o, byId[s.parentSpanId]) + 1 : 0;
+      }
+
+      // The innermost span still running: where the order is right now.
+      function openSpan(o, now) {
+        const open = o.rec.trace.filter(
+          (s) => !isTransport(s) && s.startMs <= now && now < s.startMs + s.durationMs
+        );
+        return open.sort((a, b) => depthOf(o, b) - depthOf(o, a) || b.startMs - a.startMs)[0];
+      }
+
+      function traceLines(o, now) {
+        const spans = o.rec.trace.filter((s) => !isTransport(s) && s.startMs <= now);
+        const ids = new Set(spans.map((s) => s.spanId));
+        const kids = {};
+        for (const s of spans) (kids[ids.has(s.parentSpanId) ? s.parentSpanId : ''] ||= []).push(s);
+        const lines = [];
+        const walk = (s, d) => {
+          const done = s.startMs + s.durationMs <= now;
+          const name = ('  '.repeat(d) + s.name).padEnd(40);
+          const time = done ? `${s.durationMs.toFixed(1)}ms` : 'running…';
+          lines.push(
+            `${name} ${String(s.service).padEnd(17)} +${String(Math.max(0, s.startMs)).padStart(4)}ms  ${time}`
+          );
+          (kids[s.spanId] || [])
+            .sort((a, b) => a.startMs - b.startMs)
+            .forEach((c) => walk(c, d + 1));
+        };
+        (kids[''] || []).sort((a, b) => a.startMs - b.startMs).forEach((s) => walk(s, 0));
+        return lines;
+      }
+
+      function logLines(o) {
+        if (o.rec) {
+          const now = recNow(o);
+          return o.rec.logs
+            .filter((l) => l.atMs !== null && l.atMs <= now)
+            .map((l) => {
+              const attrs = Object.entries(l.attributes || {})
+                .map(([k, v]) => ` ${k}=${v}`)
+                .join('');
+              return `+${String(l.atMs).padStart(4)}ms  ${String(l.severity).padEnd(5)} ${String(l.service).padEnd(17)} span=${l.spanId}  "${l.body}"${attrs}`;
+            });
+        }
+        const iso = (t) => new Date(t).toISOString();
+        const at = (s) => o.history.find((h) => h.status === s)?.at;
+        const lines = [];
+        const push = (t, svc, span, sev, msg, extra = '') =>
+          t &&
+          lines.push(
+            `${iso(t)}  ${sev.padEnd(7)} ${svc.padEnd(17)} span=${span}  "${msg}"${extra}`
+          );
+        push(
+          at('received'),
+          'order-api',
+          o.spans.order,
+          'INFO',
+          'Order received',
+          ` order_id=${o.id}`
+        );
+        push(
+          at('checking_inventory'),
+          'order-api',
+          o.spans.process,
+          'INFO',
+          'Checking inventory for order'
+        );
+        push(
+          at('checking_inventory') && at('checking_inventory') + 40,
+          'inventory-service',
+          o.spans.inventory,
+          'INFO',
+          'Ingredients reserved'
+        );
+        push(
+          at('preparing'),
+          'order-api',
+          o.spans.process,
+          'INFO',
+          'Barista started preparing order'
+        );
+        push(
+          at('preparing') && at('preparing') + 30,
+          'barista-service',
+          o.spans.barista,
+          'INFO',
+          'Coffee preparation started',
+          ` scenario=${o.scenario}`
+        );
+        push(
+          at('ready') && at('ready') - 20,
+          'barista-service',
+          o.spans.barista,
+          'INFO',
+          'Coffee prepared'
+        );
+        push(at('ready'), 'order-api', o.spans.process, 'INFO', 'Order ready for pickup');
+        return lines;
+      }
+
+      function where() {
+        if (!order) {
+          panel.innerHTML =
+            '<p>Ding! The barista looks up. “You haven’t ordered anything yet.”</p>';
+          return;
+        }
+        const o = order;
+        const lines = logLines(o);
+        panel.innerHTML = `<p><strong>Ding! Searching the logs for order #${o.id}…</strong></p>
+            <pre id="logq">${o.rec ? '' : '# Simulated: these log lines are generated in your browser, not read from OpenSearch.\n'}GET coffee-shop-logs-*/_search${o.rec ? '   (OpenSearch, recorded)' : ''}\n{ "query": { "match": { "traceId": "${o.traceId}" } } }\n\n</pre>
+            <div id="verdict"></div>`;
+        const now = o.rec ? recNow(o) : 0;
+        // answer for the moment the bell rang, not for when the log lines finish printing
+        const asked = { status: o.status, history: o.history.slice(), at: Date.now() };
+        const pre = $('logq');
+        let i = 0;
+        const tick = () => {
+          if (i < lines.length) {
+            pre.textContent += lines[i++] + '\n';
+            setTimeout(tick, 220);
+          } else {
+            pre.textContent += `\n${lines.length} hits`;
+            $('verdict').innerHTML = verdict(o, now, asked);
+            if (o.rec) {
+              const tp = document.createElement('pre');
+              tp.textContent =
+                `GET /api/v3/traces/${o.traceId}   (Jaeger, recorded)\n\n` +
+                traceLines(o, now).join('\n');
+              $('verdict').appendChild(tp);
+            }
+          }
+        };
+        setTimeout(tick, 300);
+      }
+
+      const span = (ms) => (ms < 1000 ? `${ms.toFixed(1)} ms` : `${(ms / 1000).toFixed(2)} s`);
+
+      function verdict(o, now, asked) {
+        const status = asked.status;
+        const steps = ORDER.map((s) => {
+          const done = asked.history.some((h) => h.status === s);
+          const cls = done ? (s === status && s !== 'ready' ? 'now' : 'done') : '';
+          return `<li class="${cls}">${s}</li>`;
+        }).join('');
+        let msg;
+        if (status === 'ready' || status === 'collected') {
+          msg =
+            status === 'collected'
+              ? 'You already picked this one up.'
+              : 'It’s ready. Head to the pickup counter.';
+        } else if (o.rec && openSpan(o, now)) {
+          const s = openSpan(o, now);
+          msg = `Last seen in <strong>${esc(s.service)}</strong>, inside span <code>${esc(s.name)}</code>, open for ${span(now - s.startMs)} of recorded time.`;
+          if (o.scenario === 'slow_io' && status === 'preparing')
+            msg +=
+              ' The barista is waiting on I/O: see the long <code>barista.simulate_io_wait</code> span below.';
+          if (o.scenario === 'slow_cpu' && status === 'preparing')
+            msg +=
+              ' The barista is busy on the CPU in <code>barista.recipe_calculation</code>, which is what the profile would show.';
+        } else if (status === 'preparing') {
+          const elapsed = (asked.at - asked.history.at(-1).at) / 1000 / SPEED;
+          msg = `Last seen in <strong>barista-service</strong> (span <code>barista.prepare</code>), ${elapsed.toFixed(1)}s ago.`;
+          if (o.scenario === 'slow_io')
+            msg +=
+              ' The barista is waiting on I/O: the trace shows a long <code>barista.simulate_io_wait</code> child span.';
+          if (o.scenario === 'slow_cpu')
+            msg +=
+              ' The barista is busy on the CPU: <code>barista.recipe_calculation</code> is taking its time, which is what the profile would show.';
+        } else {
+          msg = `Last seen in <strong>${status === 'received' ? 'order-api' : 'inventory-service'}</strong>: ${STATUS[status]}`;
+        }
+        return `<ul class="steps">${steps}</ul><p>${msg}</p>`;
+      }
+
+      function pickup() {
+        if (!order) {
+          panel.innerHTML = '<p>The pickup counter is empty. Order something first.</p>';
+        } else if (order.status === 'ready') {
+          order.status = 'collected';
+          $('cup').setAttribute('opacity', '0');
+          machine('idle', false);
+          renderTicket();
+          announce(`Order #${order.id} collected.`);
+          const total = order.tl.ready / 1000;
+          panel.innerHTML = `<p><strong>Here’s your ${DRINKS[order.drink].name.toLowerCase()}. ☕</strong></p>
+              <p class="muted">From order to ready took ${total.toFixed(2)}s${order.rec ? ' on the real stack' : ' in this simulation'} (scenario: <code>${order.scenario}</code>). Order again to see a different path.</p>`;
+        } else if (order.status === 'collected') {
+          panel.innerHTML = '<p>You already have your coffee. Fancy another?</p>';
+        } else {
+          panel.innerHTML = `<p>Not yet: order #${order.id} is <code>${order.status}</code>. Ring the bell to find out where it is.</p>`;
+        }
+      }
+
+      function histogram(name, values, help) {
+        let out = `# HELP ${name} ${help}\n# TYPE ${name} histogram\n`;
+        for (const b of BUCKETS)
+          out += `${name}_bucket{le="${b}"} ${values.filter((v) => v <= b).length}\n`;
+        out += `${name}_bucket{le="+Inf"} ${values.length}\n${name}_sum ${values.reduce((a, b) => a + b, 0).toFixed(3)}\n${name}_count ${values.length}\n`;
+        return out;
+      }
+
+      function counter(name, map, help) {
+        let out = `# HELP ${name} ${help}\n# TYPE ${name} counter\n`;
+        const entries = Object.entries(map);
+        if (!entries.length) out += `${name} 0\n`;
+        for (const [labels, v] of entries) out += `${name}{${labels}} ${v}\n`;
+        return out;
+      }
+
+      function renderMetrics() {
+        if ($('metrics').hidden) return;
+        if (!FIX && root.dataset.mode === 'loading') {
+          $('metrics-out').textContent = '# Loading the recorded snapshot…';
+          return;
+        }
+        if (FIX) {
+          const tidy = FIX.metrics.text
+            .replace(/otel_scope_\w+="[^"]*",?/g, '')
+            .replace(/,}/g, '}')
+            .replace(/ \d{13}$/gm, '');
+          $('metrics-out').textContent =
+            `# Recorded snapshot, scraped ${FIX.metrics.scrapedAt} after the recorded orders.\n# Orders placed on this page are not added to it.\n\n` +
+            tidy;
+          return;
+        }
+        $('metrics-out').textContent = [
+          '# Simulated in your browser from the orders placed on this page.\n# Not scraped from an OpenTelemetry Collector. Resets when you reload.\n',
+          counter('coffee_orders_total', metrics.orders, 'Coffee order attempts'),
+          counter(
+            'coffee_order_status_changes_total',
+            metrics.status,
+            'Order lifecycle status transitions'
+          ),
+          counter('coffee_preparations_total', metrics.prep, 'Coffee preparation attempts'),
+          histogram(
+            'coffee_order_duration_seconds',
+            metrics.durations,
+            'End-to-end order duration'
+          ),
+          histogram(
+            'coffee_preparation_duration_seconds',
+            metrics.prepDurations,
+            'Coffee preparation duration'
+          )
+        ].join('\n');
+      }
+
+      const actions = {
+        order: renderOrderForm,
+        where,
+        pickup,
+        repo: () => {
+          panel.innerHTML = `<p><strong>The source is on GitHub.</strong></p>
+              <pre>git clone https://github.com/kakabisht/Coffee-shop-observability\ncd Coffee-shop-observability && docker compose up</pre>
+              <p class="muted">Run it on your own machine only: the Compose stack has local credentials and an unauthenticated OpenSearch.</p>
+              <p><a href="https://github.com/kakabisht/Coffee-shop-observability" target="_blank" rel="noopener noreferrer">Open the repository ↗</a></p>`;
+        },
+        notebook: () => {
+          const posts = [
+            [
+              'Building the Daily Grind observability lab',
+              '/blogs/building-a-coffee-shop-observability-lab-with-opentelemetry/'
+            ],
+            [
+              'Your Telemetry Has Data. Does It Have Context?',
+              '/blogs/your-telemetry-has-data-does-it-have-context/'
+            ],
+            [
+              'Beyond the Collector: How the Open-Source Observability Stack Fits Together',
+              '/blogs/beyond-the-collector-how-the-open-source-observability-stack-fits-together/'
+            ],
+            [
+              'Understanding the OpenTelemetry Collector',
+              '/blogs/your-telemetry-doesnt-go-straight-to-the-backend/'
+            ],
+            [
+              'Understanding Observability with OpenTelemetry and Coffee',
+              '/blogs/understanding-observability-with-opentelemetry-and-coffee/'
+            ]
+          ];
+          panel.innerHTML = `<p><strong>From the notebook</strong></p><ul>${posts.map(([t, u]) => `<li><a href="${esc(u)}">${esc(t)}</a></li>`).join('')}</ul>`;
+        },
+        telescope: openInspect
+      };
+
+      document.querySelectorAll('[data-action]').forEach((el) => {
+        const run = () => {
+          const action = el.dataset.action;
+          actions[action]();
+          // the telescope opens a dialog and leaves the panel as it was
+          if (action === 'telescope') return;
+          document.querySelectorAll('.actions [aria-pressed]').forEach((b) => {
+            b.setAttribute('aria-pressed', String(b.dataset.action === action));
+          });
+        };
+        el.addEventListener('click', run);
+        if (el.tagName.toLowerCase() === 'g') {
+          el.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              run();
+            }
+          });
+        }
+      });
+
+      $('devmode').addEventListener('change', (e) => {
+        const on = e.target.checked;
+        $('metrics').hidden = !on;
+        $('scenario-wrap').hidden = !on;
+        $('dev-off').hidden = on;
+        renderMetrics();
+      });
+
+      // "Look closer": what one trace tells you, and how it links to logs and metrics.
+      const METRIC_FOR = {
+        'barista-service': 'coffee_preparation_duration_seconds',
+        'inventory-service': 'coffee_inventory_reservation_duration_seconds',
+        'order-api': 'coffee_order_duration_seconds'
+      };
+      const EXPECTED_SLOW = {
+        normal: 'barista.prepare',
+        slow_io: 'barista.simulate_io_wait',
+        slow_cpu: 'barista.recipe_calculation'
+      };
+      const chips = (list) =>
+        list.map((x) => `<span class="dg-inspect-chip">${esc(x)}</span>`).join(' ');
+
+      function inspectRecorded(rec, heading) {
+        const spans = rec.trace.filter((x) => !isTransport(x));
+        const byId = Object.fromEntries(rec.trace.map((x) => [x.spanId, x]));
+        const parents = new Set(spans.map((x) => x.parentSpanId));
+        const slow = spans
+          .filter((x) => !parents.has(x.spanId))
+          .sort((a, b) => b.durationMs - a.durationMs)[0];
+        const services = [
+          ...new Set([...spans].sort((a, b) => a.startMs - b.startMs).map((x) => x.service))
+        ];
+        // the slow span, or its nearest ancestor, that wrote log records
+        let logSpan = slow;
+        while (logSpan && !rec.logs.some((l) => l.spanId === logSpan.spanId))
+          logSpan = byId[logSpan.parentSpanId];
+        const logs = logSpan ? rec.logs.filter((l) => l.spanId === logSpan.spanId) : [];
+        const logText = !logs.length
+          ? `None of its spans wrote logs; all ${rec.logs.length} records for this order carry its traceId.`
+          : `${logSpan === slow ? 'This span' : `It writes no logs itself; its parent <code>${esc(logSpan.name)}</code>`} wrote ${logs.map((l) => `“${esc(l.body)}”`).join(' and ')}, stamped with the same traceId and spanId. The order has ${rec.logs.length} log records in all.`;
+        const metric = METRIC_FOR[slow.service] || 'coffee_order_duration_seconds';
+        const profile =
+          slow.name === 'barista.recipe_calculation'
+            ? `<div><dt>Its profile</dt><dd>On the local stack, Pyroscope shows where this CPU time goes. The browser replay has no profiler.</dd></div>`
+            : '';
+        return `<p class="dg-inspect-for">${heading}</p>
+          <dl class="dg-inspect-list">
+            <div><dt>traceId</dt><dd><code>${esc(rec.traceId)}</code><span class="dg-trace-src">Recorded in Jaeger during the local run</span></dd></div>
+            <div><dt>Services</dt><dd>${chips(services)}</dd></div>
+            <div><dt>Slowest span</dt><dd><code>${esc(slow.name)}</code> in ${esc(slow.service)}: ${(slow.durationMs / 1000).toFixed(2)} s</dd></div>
+            <div><dt>Its logs</dt><dd>${logText}</dd></div>
+            <div><dt>Its metric</dt><dd>Metrics add up every order, so they carry no traceId. This order is one count in <code>${metric}</code>; a slow bucket there sends you to the traces from the same minutes.</dd></div>
+            ${profile}
+          </dl>`;
+      }
+
+      function inspectSimulated(o) {
+        const slow = EXPECTED_SLOW[o.scenario] || 'barista.prepare';
+        return `<p class="dg-inspect-for">Your order #${o.id} (<code>${o.scenario}</code>), simulated</p>
+          <dl class="dg-inspect-list">
+            <div><dt>traceId</dt><dd><code>${o.traceId}</code><span class="dg-trace-src">Generated in your browser; not in any Jaeger</span></dd></div>
+            <div><dt>Services</dt><dd>${chips(['order-api', 'inventory-service', 'barista-service'])}</dd></div>
+            <div><dt>Slowest span</dt><dd>There is no real trace here. On the real stack, this scenario’s slowest span is <code>${slow}</code> in barista-service.</dd></div>
+            <div><dt>Its logs</dt><dd>“Where is my coffee?” shows simulated log lines that share this traceId, as the real logs would.</dd></div>
+            <div><dt>Its metric</dt><dd>Metrics add up every order, so they carry no traceId. This order is one count in <code>coffee_preparation_duration_seconds</code>.</dd></div>
+          </dl>`;
+      }
+
+      function openInspect() {
+        let html;
+        if (order && order.rec)
+          html = inspectRecorded(
+            order.rec,
+            `Your order #${order.id} (<code>${order.scenario}</code>), replaying recorded order #${esc(order.rec.orderId)}`
+          );
+        else if (order) html = inspectSimulated(order);
+        else if (FIX) {
+          const rec = FIX.orders.find((r) => r.scenario === 'slow_io') || FIX.orders[0];
+          html = inspectRecorded(
+            rec,
+            `No order yet, so here is recorded order #${esc(rec.orderId)} (<code>${esc(rec.scenario)}</code>). Order a coffee to inspect your own.`
+          );
+        } else {
+          html =
+            '<p class="dg-inspect-for">Order a coffee first, then look closer at its trace.</p>';
+        }
+        $('inspect').innerHTML = html;
+        $('egg').showModal();
+      }
+      $('inspect-signals').addEventListener('click', () => $('egg').close());
+
+      // section navigation: mark the section in view
+      const tocLinks = [...document.querySelectorAll('.dg-toc a')];
+      if ('IntersectionObserver' in window) {
+        const seen = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (!e.isIntersecting) continue;
+              tocLinks.forEach((a) => {
+                if (a.hash === '#' + e.target.id) a.setAttribute('aria-current', 'true');
+                else a.removeAttribute('aria-current');
+              });
+            }
+          },
+          { rootMargin: '-35% 0px -60% 0px' }
+        );
+        tocLinks.forEach((a) => {
+          const section = document.querySelector(a.hash);
+          if (section) seen.observe(section);
+        });
+      }
+
+      // Screenshots open in a viewer; the link still goes to the original image.
+      const viewer = $('viewer');
+      document.querySelectorAll('.dg-shot').forEach((a) => {
+        a.addEventListener('click', (e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          e.preventDefault();
+          $('viewer-title').textContent = a.dataset.title;
+          $('viewer-text').textContent = a.dataset.text;
+          $('viewer-img').src = a.dataset.view;
+          $('viewer-img').alt = a.querySelector('img').alt;
+          $('viewer-open').href = a.href;
+          viewer.showModal();
+        });
+      });
+      viewer.addEventListener('click', (e) => {
+        if (e.target === viewer) viewer.close();
+      });
+
+      let typed = '';
+      document.addEventListener('keydown', (e) => {
+        if (e.target.closest && e.target.closest('input, select, textarea')) return;
+        typed = (typed + e.key.toLowerCase()).slice(-4);
+        if (typed === 'otel' && !$('egg').open) openInspect();
+      });
+    })();
+  </script>
+</Layout>
+
+<style is:global>
+  /* The Daily Grind: page-scoped styles. The site header, footer and theme toggle come from
+     Layout.astro; everything here sits under .dg (or the page's own dialogs). */
+  .dg,
+  .dg-dialog,
+  .dg-viewer {
+    --dg-card: #fff;
+    --dg-cream: #f7f3ed;
+    --dg-ink: #261d18;
+    --dg-muted: #756d65;
+    --dg-line: #e6ddd2;
+    --dg-line-strong: #cbbcac;
+    --dg-copper: #b87345;
+    --dg-copper-text: #8e5329;
+    --dg-sage: #849783;
+    --dg-sage-text: #566955;
+    --dg-espresso: #261d18;
+    --dg-espresso-2: #33271f;
+    --dg-espresso-line: #4a3a2f;
+    --dg-cream-text: #f4ece3;
+    --dg-cream-muted: #c9b9aa;
+    --dg-dash: #171c23;
+    --dg-dash-2: #1f2630;
+    --dg-dash-line: #313b48;
+    --dg-dash-text: #e6e9ef;
+    --dg-dash-muted: #9ba5b3;
+    --dg-svc-order: #e0a77c;
+    --dg-svc-inventory: #a9bba8;
+    --dg-svc-barista: #d9c49f;
+    --dg-serif: 'Fraunces Variable', 'DM Serif Display', Georgia, serif;
+    --dg-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --dg-radius: 14px;
+    --dg-shadow: 0 1px 2px rgb(38 29 24 / 6%), 0 8px 24px -12px rgb(38 29 24 / 18%);
+
+    /* the illustrated counter */
+    --sc-wall: #efe6da;
+    --sc-floor: #e4d7c6;
+    --sc-surface: #fbf7f1;
+    --sc-line: #d6c6b3;
+    --sc-muted: #8a7f75;
+    --sc-ink: #261d18;
+    --sc-accent: #849783;
+    --sc-warm: #b87345;
+    --sc-wood: #b98a5e;
+    --sc-wood-dark: #7c5638;
+    --sc-board: #2f3a2c;
+    --sc-chalk: #f2efe4;
+  }
+
+  :root[data-theme='dark'] .dg,
+  :root[data-theme='dark'] .dg-dialog,
+  :root[data-theme='dark'] .dg-viewer {
+    --dg-card: #1f1c19;
+    --dg-cream: #1b1916;
+    --dg-ink: #f1ebe4;
+    --dg-muted: #b3a99f;
+    --dg-line: #37302a;
+    --dg-line-strong: #5a4e44;
+    --dg-copper: #d39467;
+    --dg-copper-text: #e2a97f;
+    --dg-sage-text: #a9bba8;
+    --dg-espresso: #241b16;
+    --dg-espresso-2: #2f241d;
+    --dg-espresso-line: #4a3a2f;
+    --dg-shadow: 0 1px 2px rgb(0 0 0 / 30%);
+    --sc-wall: #24211d;
+    --sc-floor: #2c2823;
+    --sc-surface: #34302a;
+    --sc-line: #4a443c;
+    --sc-muted: #6b645b;
+    --sc-ink: #efe6da;
+    --sc-wood: #6f5238;
+    --sc-wood-dark: #4f3a27;
+    --sc-board: #11150f;
+    --sc-chalk: #e6e2d4;
+  }
+
+  .dg {
+    color: var(--dg-ink);
+    padding-bottom: 32px;
+  }
+
+  .dg code,
+  .dg pre,
+  .dg-dialog code {
+    font-family: var(--dg-mono);
+  }
+
+  .dg code {
+    font-size: 0.86em;
+  }
+
+  .dg [hidden] {
+    display: none !important;
+  }
+
+  .dg .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .dg .muted {
+    color: var(--dg-muted);
+  }
+
+  /* text for the current data mode: loading, recorded (fixtures.json) or simulated */
+  .dg:not([data-mode='loading']) .dg-if-loading,
+  .dg:not([data-mode='recorded']) .dg-if-recorded,
+  .dg:not([data-mode='simulated']) .dg-if-simulated,
+  .dg[data-mode='recorded'] .dg-if-not-recorded,
+  .dg[data-mode='simulated'] .dg-if-not-simulated {
+    display: none;
+  }
+
+  .dg-crumb {
+    display: inline-block;
+    margin: 28px 0 18px;
+    color: var(--dg-muted);
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+
+  .dg-crumb:hover {
+    color: var(--dg-ink);
+  }
+
+  .dg-eyebrow {
+    margin: 0 0 10px;
+    color: var(--dg-copper-text);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .dg h1,
+  .dg h2,
+  .dg-dialog h2 {
+    font-family: var(--dg-serif);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    font-variation-settings: 'opsz' 96;
+  }
+
+  .dg h2 {
+    font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+    line-height: 1.12;
+    margin: 0 0 12px;
+  }
+
+  .dg h3 {
+    letter-spacing: -0.01em;
+  }
+
+  .dg-lede {
+    margin: 0;
+    max-width: 640px;
+    color: var(--dg-muted);
+    font-size: 1.06rem;
+  }
+
+  .dg-section {
+    margin-top: 88px;
+    scroll-margin-top: 72px;
+  }
+
+  /* section navigation */
+  .dg-toc {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    margin: 20px 0 0;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(8px);
+  }
+
+  .dg-toc ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .dg-toc a {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+
+  .dg-toc a:hover {
+    color: var(--text);
+    background: var(--surface);
+  }
+
+  .dg-toc a[aria-current='true'] {
+    color: var(--text);
+    background: var(--surface);
+    font-weight: 600;
+  }
+
+  .dg-head {
+    margin-bottom: 28px;
+  }
+
+  /* buttons and links styled as buttons */
+  .dg-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 1px solid var(--dg-line-strong);
+    border-radius: 10px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background 150ms ease,
+      border-color 150ms ease,
+      transform 150ms ease;
+  }
+
+  .dg-btn:hover {
+    border-color: var(--dg-copper);
+  }
+
+  .dg-btn-primary {
+    background: var(--dg-copper);
+    border-color: var(--dg-copper);
+    color: #1d140f;
+  }
+
+  .dg-btn-primary:hover {
+    background: #c98457;
+    border-color: #c98457;
+  }
+
+  .dg-btn-quiet {
+    border-color: transparent;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+
+  .dg-btn-quiet:hover {
+    border-color: transparent;
+    text-decoration-thickness: 2px;
+  }
+
+  .dg a:focus-visible,
+  .dg button:focus-visible,
+  .dg select:focus-visible,
+  .dg input:focus-visible + .dg-switch-track,
+  .dg .hit:focus-visible,
+  .dg-dialog button:focus-visible,
+  .dg-viewer :is(a, button):focus-visible {
+    outline: 3px solid var(--dg-copper);
+    outline-offset: 3px;
+  }
+
+  .dg .hit:focus-visible {
+    outline: none;
+  }
+
+  .dg-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  /* 1. hero */
+  .dg-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: center;
+    padding: clamp(28px, 5vw, 56px);
+    border: 1px solid var(--dg-espresso-line);
+    border-radius: 22px;
+    background:
+      radial-gradient(120% 80% at 0% 0%, rgb(184 115 69 / 16%), transparent 60%), var(--dg-espresso);
+    color: var(--dg-cream-text);
+  }
+
+  .dg-hero .dg-eyebrow {
+    color: var(--dg-svc-order);
+  }
+
+  .dg-hero h1 {
+    margin: 0;
+    font-size: clamp(2.8rem, 6.4vw, 4.6rem);
+    line-height: 1;
+    color: #fff8f0;
+  }
+
+  .dg-tagline {
+    margin: 10px 0 0;
+    font-family: var(--dg-serif);
+    font-style: italic;
+    font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+    color: var(--dg-svc-order);
+  }
+
+  .dg-hero-lede {
+    margin: 18px 0 0;
+    color: var(--dg-cream-muted);
+    font-size: 1.04rem;
+    max-width: 470px;
+  }
+
+  .dg-hero .dg-btn {
+    border-color: var(--dg-espresso-line);
+  }
+
+  .dg-hero .dg-btn:hover {
+    border-color: var(--dg-svc-order);
+  }
+
+  .dg-hero .dg-btn-primary {
+    border-color: var(--dg-copper);
+  }
+
+  .dg-hero .dg-btn-quiet {
+    border-color: transparent;
+    padding-inline: 8px;
+  }
+
+  .dg-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .dg-facts li {
+    padding: 6px 12px;
+    border: 1px solid var(--dg-espresso-line);
+    border-radius: 8px;
+    color: var(--dg-cream-muted);
+    font-size: 0.86rem;
+  }
+
+  .dg-facts strong {
+    color: #fff8f0;
+    font-family: var(--dg-mono);
+  }
+
+  .dg-hero-trace {
+    margin: 0;
+    padding: 18px;
+    border: 1px solid var(--dg-dash-line);
+    border-radius: var(--dg-radius);
+    background: var(--dg-dash);
+    color: var(--dg-dash-text);
+    box-shadow: 0 24px 48px -24px rgb(0 0 0 / 60%);
+  }
+
+  .dg-trace-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--dg-dash-line);
+    font-size: 0.78rem;
+    color: var(--dg-dash-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .dg-trace-head code {
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--dg-dash-text);
+  }
+
+  .dg-waterfall {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 7px;
+  }
+
+  .dg-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 4.6em;
+    gap: 10px;
+    align-items: center;
+    font-size: 0.78rem;
+  }
+
+  .dg-row-label {
+    display: grid;
+    padding-left: calc(var(--depth) * 10px);
+    line-height: 1.25;
+    min-width: 0;
+  }
+
+  .dg-row-name {
+    font-family: var(--dg-mono);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .dg-row-svc {
+    color: var(--dg-dash-muted);
+    font-size: 0.7rem;
+  }
+
+  .dg-row-track {
+    position: relative;
+    height: 10px;
+    border-radius: 3px;
+    background: var(--dg-dash-2);
+  }
+
+  .dg-row-bar {
+    position: absolute;
+    inset: 0 auto 0 var(--left);
+    width: var(--width);
+    border-radius: 3px;
+    background: var(--svc);
+    transform-origin: left;
+    animation: dg-grow 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i) * 90ms + 200ms);
+  }
+
+  .dg-row-ms {
+    white-space: nowrap;
+    font-family: var(--dg-mono);
+    color: var(--dg-dash-muted);
+    text-align: right;
+  }
+
+  .dg-svc-order-api {
+    --svc: var(--dg-svc-order);
+  }
+
+  .dg-svc-inventory-service {
+    --svc: var(--dg-svc-inventory);
+  }
+
+  .dg-svc-barista-service {
+    --svc: var(--dg-svc-barista);
+  }
+
+  .dg-hero-trace figcaption {
+    margin-top: 14px;
+    color: var(--dg-dash-muted);
+    font-size: 0.78rem;
+  }
+
+  @keyframes dg-grow {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  /* 2. coffee counter */
+  .dg-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0 0;
+    padding: 5px 12px;
+    border: 1px solid var(--dg-line);
+    border-radius: 8px;
+    background: var(--dg-card);
+    color: var(--dg-muted);
+    font-size: 0.82rem;
+  }
+
+  .dg-badge::before {
+    content: '';
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--dg-line-strong);
+  }
+
+  .dg[data-mode='recorded'] .dg-badge::before {
+    background: var(--dg-sage);
+  }
+
+  .dg[data-mode='simulated'] .dg-badge {
+    border-color: var(--dg-copper);
+    color: var(--dg-ink);
+  }
+
+  .dg[data-mode='simulated'] .dg-badge::before {
+    background: var(--dg-copper);
+  }
+
+  .dg-trace-src {
+    display: block;
+    margin-top: 2px;
+    color: var(--dg-muted);
+    font-size: 0.76rem;
+  }
+
+  .dg-counter {
+    padding: clamp(14px, 2.4vw, 22px);
+    border: 1px solid var(--dg-line);
+    border-radius: 20px;
+    background: var(--dg-cream);
+    box-shadow: var(--dg-shadow);
+  }
+
+  .dg .scene {
+    border: 1px solid var(--dg-line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--sc-wall);
+  }
+
+  .dg .scene svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .dg .hit {
+    cursor: pointer;
+  }
+
+  .dg .hit .glow {
+    fill: none;
+    stroke: var(--dg-copper);
+    stroke-width: 3;
+    stroke-dasharray: 6 5;
+    opacity: 0;
+    transition: opacity 150ms;
+  }
+
+  .dg .hit:hover .glow,
+  .dg .hit:focus-visible .glow {
+    opacity: 1;
+  }
+
+  .dg .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0 0;
+  }
+
+  .dg .actions button,
+  .dg .panel button,
+  .dg select {
+    min-height: 44px;
+    padding: 9px 16px;
+    border: 1px solid var(--dg-line-strong);
+    border-radius: 10px;
+    background: var(--dg-card);
+    color: var(--dg-ink);
+    font: inherit;
+    font-size: 0.93rem;
+    cursor: pointer;
+    transition:
+      background 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .dg .actions button:hover,
+  .dg .panel button:hover {
+    border-color: var(--dg-copper);
+  }
+
+  .dg .actions .dg-act-main {
+    font-weight: 650;
+    border-color: var(--dg-copper);
+  }
+
+  .dg .actions .dg-act-main::before {
+    content: '☕ ';
+  }
+
+  .dg .actions .dg-act-minor {
+    min-height: 40px;
+    padding: 7px 12px;
+    border-color: transparent;
+    background: transparent;
+    color: var(--dg-muted);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .dg .actions button[aria-pressed='true'] {
+    background: var(--dg-espresso);
+    border-color: var(--dg-espresso);
+    color: var(--dg-cream-text);
+    text-decoration: none;
+  }
+
+  :root[data-theme='dark'] .dg .actions button[aria-pressed='true'] {
+    background: var(--dg-copper);
+    border-color: var(--dg-copper);
+    color: #1d140f;
+  }
+
+  .dg-tool-sep {
+    width: 1px;
+    height: 24px;
+    margin: 0 4px;
+    background: var(--dg-line-strong);
+  }
+
+  .dg-counter-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 16px;
+    margin-top: 16px;
+    align-items: start;
+  }
+
+  .dg .panel {
+    min-width: 0;
+    min-height: 180px;
+    padding: 20px;
+    border: 1px solid var(--dg-line);
+    border-radius: 12px;
+    background: var(--dg-card);
+  }
+
+  .dg .panel p {
+    margin: 0 0 10px;
+  }
+
+  .dg .panel ul {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+
+  .dg .panel .primary {
+    margin-top: 6px;
+    background: var(--dg-copper);
+    border-color: var(--dg-copper);
+    color: #1d140f;
+    font-weight: 650;
+  }
+
+  .dg .panel .primary:hover {
+    background: #c98457;
+  }
+
+  .dg .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 10px 0;
+  }
+
+  .dg .grid button {
+    text-align: left;
+    text-transform: capitalize;
+  }
+
+  .dg .grid button[aria-pressed='true'] {
+    border-color: var(--dg-copper);
+    box-shadow: inset 0 0 0 1px var(--dg-copper);
+    background: color-mix(in srgb, var(--dg-copper) 8%, var(--dg-card));
+  }
+
+  .dg .grid button[aria-pressed='true']::after {
+    content: ' ✓';
+    color: var(--dg-copper-text);
+  }
+
+  .dg .panel pre,
+  .dg .dg-terminal pre {
+    margin: 10px 0;
+    padding: 14px;
+    overflow-x: auto;
+    border: 1px solid var(--dg-dash-line);
+    border-radius: 10px;
+    background: var(--dg-dash);
+    color: var(--dg-dash-text);
+    font-size: 0.76rem;
+    line-height: 1.6;
+    white-space: pre;
+  }
+
+  .dg .steps {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0;
+  }
+
+  .dg .steps li {
+    padding: 2px 0;
+    color: var(--dg-muted);
+    font-family: var(--dg-mono);
+    font-size: 0.85rem;
+  }
+
+  .dg .steps li.done {
+    color: var(--dg-ink);
+  }
+
+  .dg .steps li.done::before {
+    content: '✓ ';
+    color: var(--dg-sage-text);
+  }
+
+  .dg .steps li.now::before {
+    content: '… ';
+    color: var(--dg-copper-text);
+  }
+
+  .dg .steps li:not(.done, .now)::before {
+    content: '○ ';
+  }
+
+  /* order ticket */
+  .dg-ticket {
+    position: relative;
+    padding: 20px;
+    border: 1px dashed var(--dg-line-strong);
+    border-radius: 12px;
+    background: var(--dg-card);
+  }
+
+  .dg-ticket h3 {
+    margin: 0 0 12px;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dg-muted);
+  }
+
+  .dg-ticket-empty {
+    margin: 0;
+    color: var(--dg-muted);
+    font-size: 0.92rem;
+  }
+
+  .dg-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 14px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-weight: 650;
+    font-size: 0.9rem;
+    border: 1px solid var(--dg-line);
+  }
+
+  .dg-state-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--dg-copper);
+  }
+
+  .dg-state-working .dg-state-dot {
+    animation: dg-pulse 1.2s ease-in-out infinite;
+  }
+
+  .dg-state-ready .dg-state-dot,
+  .dg-state-collected .dg-state-dot {
+    background: var(--dg-sage);
+  }
+
+  @keyframes dg-pulse {
+    50% {
+      opacity: 0.35;
+    }
+  }
+
+  .dg-ticket-meta {
+    display: grid;
+    gap: 8px;
+    margin: 0 0 16px;
+  }
+
+  .dg-ticket-meta div {
+    display: grid;
+    grid-template-columns: 6.5em minmax(0, 1fr);
+    gap: 8px;
+    font-size: 0.88rem;
+  }
+
+  .dg-ticket-meta dt {
+    color: var(--dg-muted);
+  }
+
+  .dg-ticket-meta dd {
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .dg-trace-id {
+    font-size: 0.78rem !important;
+  }
+
+  .dg-stages {
+    margin: 0;
+    padding: 14px 0 0;
+    border-top: 1px dashed var(--dg-line-strong);
+    list-style: none;
+    display: grid;
+    gap: 6px;
+  }
+
+  .dg-stages li {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr) auto;
+    gap: 8px;
+    align-items: center;
+    color: var(--dg-muted);
+    font-size: 0.86rem;
+  }
+
+  .dg-step-mark {
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--dg-line-strong);
+    border-radius: 50%;
+  }
+
+  .dg-stages .done {
+    color: var(--dg-ink);
+  }
+
+  .dg-stages .done .dg-step-mark {
+    border-color: var(--dg-sage);
+    background: var(--dg-sage);
+    box-shadow: inset 0 0 0 2px var(--dg-card);
+  }
+
+  .dg-stages .now {
+    color: var(--dg-ink);
+    font-weight: 650;
+  }
+
+  .dg-stages .now .dg-step-mark {
+    border-color: var(--dg-copper);
+    background: var(--dg-copper);
+    animation: dg-pulse 1.2s ease-in-out infinite;
+  }
+
+  .dg-step-svc {
+    font-family: var(--dg-mono);
+    font-size: 0.72rem;
+    color: var(--dg-muted);
+    font-weight: 400;
+  }
+
+  /* 3. developer mode */
+  .dg-dev {
+    padding: clamp(22px, 4vw, 40px);
+    border: 1px solid var(--dg-dash-line);
+    border-radius: 20px;
+    background: var(--dg-dash);
+    color: var(--dg-dash-text);
+  }
+
+  .dg-dev .dg-eyebrow {
+    color: var(--dg-svc-inventory);
+  }
+
+  .dg-dev .dg-lede {
+    color: var(--dg-dash-muted);
+  }
+
+  .dg-dev-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+  }
+
+  .dg-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 6px 16px 6px 8px;
+    border: 1px solid var(--dg-dash-line);
+    border-radius: 12px;
+    background: var(--dg-dash-2);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .dg-switch input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+
+  .dg-switch-track {
+    position: relative;
+    width: 42px;
+    height: 24px;
+    border-radius: 12px;
+    background: var(--dg-dash-line);
+    transition: background 180ms ease;
+  }
+
+  .dg-switch-track::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--dg-dash-text);
+    transition: transform 180ms ease;
+  }
+
+  .dg-switch input:checked + .dg-switch-track {
+    background: var(--dg-sage);
+  }
+
+  .dg-switch input:checked + .dg-switch-track::after {
+    transform: translateX(18px);
+  }
+
+  .dg-dev-note {
+    margin: 22px 0 0;
+    color: var(--dg-dash-muted);
+    font-size: 0.9rem;
+  }
+
+  .dg-chip {
+    display: inline-block;
+    margin-right: 6px;
+    padding: 2px 8px;
+    border: 1px solid var(--dg-dash-line);
+    border-radius: 6px;
+    color: var(--dg-dash-text);
+    font-family: var(--dg-mono);
+    font-size: 0.74rem;
+  }
+
+  .dg-dev-panel {
+    margin-top: 20px;
+  }
+
+  .dg-dev-panel > * {
+    animation: dg-reveal 260ms ease both;
+  }
+
+  @keyframes dg-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+
+  .dg-dev-off {
+    margin: 0;
+    padding: 16px;
+    border: 1px dashed var(--dg-dash-line);
+    border-radius: 12px;
+    color: var(--dg-dash-muted);
+    font-size: 0.92rem;
+  }
+
+  .dg-dev-grid {
+    display: grid;
+    grid-template-columns: minmax(180px, 220px) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  .dg-select {
+    display: grid;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: var(--dg-dash-muted);
+  }
+
+  .dg-dev select {
+    width: 100%;
+    background: var(--dg-dash-2);
+    border-color: var(--dg-dash-line);
+    color: var(--dg-dash-text);
+    font-family: var(--dg-mono);
+  }
+
+  .dg-scenarios {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+  }
+
+  .dg-scenarios div {
+    padding: 10px 12px;
+    border: 1px solid var(--dg-dash-line);
+    border-radius: 10px;
+    background: var(--dg-dash-2);
+    font-size: 0.84rem;
+  }
+
+  .dg-scenarios dt {
+    font-family: var(--dg-mono);
+    color: var(--dg-svc-order);
+  }
+
+  .dg-scenarios dd {
+    margin: 2px 0 0;
+    color: var(--dg-dash-muted);
+  }
+
+  .dg-terminal {
+    margin-top: 20px;
+    border: 1px solid var(--dg-dash-line);
+    border-radius: 12px;
+    background: #12161c;
+    overflow: hidden;
+  }
+
+  .dg-terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--dg-dash-line);
+    font-family: var(--dg-mono);
+    font-size: 0.8rem;
+  }
+
+  .dg-dots {
+    display: inline-flex;
+    gap: 5px;
+  }
+
+  .dg-dots i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--dg-dash-line);
+  }
+
+  .dg-terminal-note {
+    margin: 10px 14px 0;
+    color: var(--dg-dash-muted);
+    font-size: 0.8rem;
+  }
+
+  .dg .dg-terminal pre {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    max-height: 420px;
+  }
+
+  /* 4. architecture */
+  .dg-lane {
+    padding: clamp(18px, 3vw, 28px);
+    border: 1px solid var(--dg-line);
+    border-radius: 18px;
+    background: var(--dg-card);
+  }
+
+  .dg-lane + .dg-lane {
+    margin-top: 16px;
+  }
+
+  .dg-lane-title {
+    margin: 0 0 20px;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dg-muted);
+  }
+
+  .dg-req {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) 110px minmax(0, 1fr) minmax(0, 2fr);
+    align-items: center;
+  }
+
+  .dg-node {
+    position: relative;
+    display: grid;
+    gap: 2px;
+    padding: 12px 14px;
+    border: 1px solid var(--dg-line-strong);
+    border-radius: 12px;
+    background: var(--dg-cream);
+    transition:
+      border-color 200ms ease,
+      box-shadow 200ms ease;
+  }
+
+  .dg-node-name {
+    font-family: var(--dg-mono);
+    font-weight: 600;
+    font-size: 0.86rem;
+  }
+
+  .dg-node-client .dg-node-name {
+    font-family: inherit;
+  }
+
+  .dg-node-note {
+    color: var(--dg-muted);
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
+
+  .dg-here {
+    display: none;
+    justify-self: start;
+    margin-top: 6px;
+    padding: 1px 8px;
+    border-radius: 6px;
+    background: var(--dg-copper);
+    color: #1d140f;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .dg-node.is-active {
+    border-color: var(--dg-copper);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--dg-copper) 25%, transparent);
+  }
+
+  .dg-node.is-active .dg-here {
+    display: inline-block;
+  }
+
+  .dg-link {
+    position: relative;
+    height: 2px;
+    margin: 0 8px;
+    background: var(--dg-line-strong);
+  }
+
+  .dg-link::before {
+    content: '';
+    position: absolute;
+    right: -2px;
+    top: -5px;
+    border-left: 8px solid var(--dg-line-strong);
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+  }
+
+  .dg-link span {
+    position: absolute;
+    left: 50%;
+    bottom: 8px;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-family: var(--dg-mono);
+    font-size: 0.7rem;
+    color: var(--dg-muted);
+  }
+
+  .dg-link::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--dg-copper);
+    opacity: 0;
+    animation: dg-travel-x 3.6s linear infinite;
+  }
+
+  .dg-link[data-edge='reserve']::after {
+    animation-delay: 1.2s;
+  }
+
+  .dg-link[data-edge='prepare']::after {
+    animation-delay: 2.4s;
+  }
+
+  @keyframes dg-travel-x {
+    0% {
+      left: 0;
+      opacity: 0;
+    }
+
+    8%,
+    25% {
+      opacity: 1;
+    }
+
+    33% {
+      left: calc(100% - 8px);
+      opacity: 0;
+    }
+
+    100% {
+      left: calc(100% - 8px);
+      opacity: 0;
+    }
+  }
+
+  /* while an order is in flight, only the hop it is on moves */
+  .dg-req[data-active] .dg-link::after {
+    animation-name: none;
+  }
+
+  .dg-req[data-active='order-api'] [data-edge='orders']::after,
+  .dg-req[data-active='inventory-service'] [data-edge='reserve']::after,
+  .dg-req[data-active='barista-service'] [data-edge='prepare']::after {
+    animation-name: dg-travel-x-fast;
+    animation-duration: 1.2s;
+    animation-delay: 0s;
+  }
+
+  @keyframes dg-travel-x-fast {
+    0% {
+      left: 0;
+      opacity: 0;
+    }
+
+    15%,
+    80% {
+      opacity: 1;
+    }
+
+    100% {
+      left: calc(100% - 8px);
+      opacity: 0;
+    }
+  }
+
+  .dg-branch {
+    position: relative;
+    padding-left: 18px;
+  }
+
+  .dg-branch::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 18px;
+    height: 2px;
+    background: var(--dg-line-strong);
+  }
+
+  .dg-branch::after {
+    content: '';
+    position: absolute;
+    left: 18px;
+    top: 25%;
+    bottom: 25%;
+    width: 2px;
+    background: var(--dg-line-strong);
+  }
+
+  .dg-branch-row {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    align-items: center;
+    padding: 9px 0;
+  }
+
+  .dg-branch-row .dg-link {
+    margin-left: 0;
+  }
+
+  .dg-from {
+    display: none;
+  }
+
+  .dg-db {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-top: 20px;
+    padding: 14px 16px;
+    border: 1px dashed var(--dg-line-strong);
+    border-radius: 12px;
+    color: var(--dg-muted);
+    font-size: 0.9rem;
+  }
+
+  .dg-db strong {
+    color: var(--dg-ink);
+    font-family: var(--dg-mono);
+    font-weight: 600;
+  }
+
+  .dg-db-icon svg {
+    fill: none;
+    stroke: var(--dg-sage-text);
+    stroke-width: 1.6;
+  }
+
+  .dg-lane-dark {
+    border-color: var(--dg-dash-line);
+    background: var(--dg-dash);
+    color: var(--dg-dash-text);
+  }
+
+  .dg-lane-dark .dg-lane-title {
+    color: var(--dg-dash-muted);
+  }
+
+  .dg-tel {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 14px;
+  }
+
+  .dg-tbox {
+    display: grid;
+    gap: 2px;
+    padding: 10px 12px;
+    border: 1px solid var(--dg-dash-line);
+    border-radius: 10px;
+    background: var(--dg-dash-2);
+  }
+
+  .dg-tbox-name {
+    font-family: var(--dg-mono);
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .dg-tbox-note {
+    color: var(--dg-dash-muted);
+    font-size: 0.76rem;
+    line-height: 1.4;
+  }
+
+  .dg-tel-src,
+  .dg-tel-perses {
+    grid-column: 1 / -1;
+  }
+
+  .dg-tel-otlp,
+  .dg-tel-collector {
+    grid-column: 1 / 4;
+  }
+
+  .dg-tel-sdk,
+  .dg-tel-skip,
+  .dg-tel-profiles {
+    grid-column: 4;
+  }
+
+  .dg-tel-otlp,
+  .dg-tel-sdk {
+    grid-row: 2;
+  }
+
+  .dg-tel-collector,
+  .dg-tel-skip {
+    grid-row: 3;
+  }
+
+  .dg-tel-traces,
+  .dg-tel-metrics,
+  .dg-tel-logs,
+  .dg-tel-profiles {
+    grid-row: 4;
+  }
+
+  .dg-tel-perses {
+    grid-row: 5;
+    margin-top: 18px;
+    border-color: var(--dg-svc-inventory);
+  }
+
+  .dg-tel-skip {
+    position: relative;
+    min-height: 40px;
+  }
+
+  .dg-tel-skip::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    border-left: 2px dashed var(--dg-dash-line);
+  }
+
+  .dg-tel-skip span {
+    position: absolute;
+    left: calc(50% + 10px);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--dg-dash-muted);
+    font-size: 0.72rem;
+  }
+
+  .dg-down {
+    position: relative;
+    height: 42px;
+  }
+
+  .dg-down::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 4px;
+    bottom: 4px;
+    width: 2px;
+    background: var(--dg-dash-line);
+  }
+
+  .dg-down::after {
+    content: '';
+    position: absolute;
+    left: calc(50% - 4px);
+    bottom: 2px;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 7px solid var(--dg-dash-line);
+  }
+
+  .dg-down-dashed::before {
+    background: none;
+    border-left: 2px dashed var(--dg-dash-line);
+  }
+
+  .dg-down span {
+    position: absolute;
+    left: calc(50% + 12px);
+    top: 50%;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    color: var(--dg-dash-muted);
+    font-family: var(--dg-mono);
+    font-size: 0.7rem;
+  }
+
+  .dg-down-short {
+    height: 34px;
+  }
+
+  /* the profiles column is narrow: let its labels wrap inside it */
+  .dg-tel-sdk span,
+  .dg-tel-skip span {
+    max-width: calc(50% - 14px);
+    white-space: normal;
+    line-height: 1.35;
+  }
+
+  .dg-up::after {
+    top: 2px;
+    bottom: auto;
+    border-top: 0;
+    border-bottom: 7px solid var(--dg-dash-line);
+  }
+
+  @keyframes dg-travel-y {
+    0% {
+      top: 4px;
+      opacity: 0;
+    }
+
+    15%,
+    80% {
+      opacity: 1;
+    }
+
+    100% {
+      top: calc(100% - 12px);
+      opacity: 0;
+    }
+  }
+
+  .dg-pipe {
+    display: flex;
+    flex-direction: column;
+    margin-top: 18px;
+  }
+
+  .dg-sig {
+    align-self: flex-start;
+    margin-bottom: 8px;
+    padding: 1px 8px;
+    border-radius: 6px;
+    background: var(--dg-dash-2);
+    color: var(--dg-svc-order);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* 5. four signals */
+  .dg-signals {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .dg-signal {
+    --tone: var(--dg-copper);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px;
+    border: 1px solid var(--dg-line);
+    border-top: 3px solid var(--tone);
+    border-radius: var(--dg-radius);
+    background: var(--dg-card);
+    box-shadow: var(--dg-shadow);
+    transition:
+      transform 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .dg-signal-metrics {
+    --tone: var(--dg-sage);
+  }
+
+  .dg-signal-logs {
+    --tone: #8c7a6b;
+  }
+
+  .dg-signal-profiles {
+    --tone: #c9a24a;
+  }
+
+  .dg-signal-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .dg-signal h3 {
+    margin: 0;
+    font-family: var(--dg-serif);
+    font-size: 1.45rem;
+    font-weight: 600;
+  }
+
+  .dg-signal-icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--tone) 16%, transparent);
+  }
+
+  .dg-signal-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: var(--dg-ink);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+
+  .dg-signal p {
+    margin: 0;
+  }
+
+  .dg-signal-q,
+  .dg-signal-tool {
+    font-size: 0.9rem;
+    color: var(--dg-muted);
+  }
+
+  .dg-signal-q span,
+  .dg-signal-tool span {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--dg-ink);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .dg-signal-tool {
+    margin-top: auto !important;
+    padding-top: 12px;
+    border-top: 1px solid var(--dg-line);
+    color: var(--dg-ink);
+    font-family: var(--dg-mono);
+    font-size: 0.86rem;
+  }
+
+  .dg-signal-tool span {
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    color: var(--dg-muted);
+  }
+
+  .dg-local {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 2px 8px;
+    border: 1px solid var(--dg-line-strong);
+    border-radius: 6px;
+    color: var(--dg-muted);
+    font-size: 0.76rem;
+  }
+
+  .dg-local::before {
+    content: '⌂ ';
+  }
+
+  .dg-signals-note {
+    max-width: 720px;
+    margin: 24px 0 0;
+    color: var(--dg-muted);
+  }
+
+  /* 6. the real stack */
+  .dg-envs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .dg-env {
+    padding: 22px;
+    border: 1px solid var(--dg-line);
+    border-radius: var(--dg-radius);
+    background: var(--dg-card);
+  }
+
+  .dg-env h3 {
+    margin: 0 0 10px;
+    font-size: 1.1rem;
+  }
+
+  .dg-env ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    color: var(--dg-muted);
+    font-size: 0.92rem;
+  }
+
+  .dg-env-where {
+    margin: 0 0 4px;
+    color: var(--dg-copper-text);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .dg-env-dark {
+    border-color: var(--dg-dash-line);
+    background: var(--dg-dash);
+    color: var(--dg-dash-text);
+  }
+
+  .dg-env-dark ul {
+    color: var(--dg-dash-muted);
+  }
+
+  .dg-env-dark .dg-env-where {
+    color: var(--dg-svc-inventory);
+  }
+
+  .dg-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .dg-gallery li:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .dg-shot {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--dg-line);
+    border-radius: var(--dg-radius);
+    background: var(--dg-card);
+    color: inherit;
+    text-decoration: none;
+    transition:
+      border-color 180ms ease,
+      transform 180ms ease;
+  }
+
+  .dg-shot:hover {
+    border-color: var(--dg-copper);
+    transform: translateY(-2px);
+  }
+
+  .dg-shot-frame {
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-bottom: 1px solid var(--dg-line);
+    background: var(--dg-dash);
+  }
+
+  .dg-gallery li:first-child .dg-shot-frame {
+    aspect-ratio: 2 / 1;
+    background: #fff;
+  }
+
+  .dg-shot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+    transition: transform 300ms ease;
+  }
+
+  .dg-gallery li:first-child img {
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .dg-shot:hover img {
+    transform: scale(1.02);
+  }
+
+  .dg-shot-text {
+    display: grid;
+    gap: 6px;
+    padding: 14px 16px 16px;
+  }
+
+  .dg-shot-title {
+    font-weight: 650;
+  }
+
+  .dg-shot-desc {
+    color: var(--dg-muted);
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  .dg-shot-text .dg-local {
+    justify-self: start;
+  }
+
+  /* 7. explore further */
+  .dg-explore {
+    margin-top: 88px;
+    padding: clamp(26px, 5vw, 48px);
+    border: 1px solid var(--dg-espresso-line);
+    border-radius: 22px;
+    background: var(--dg-espresso);
+    color: var(--dg-cream-text);
+  }
+
+  .dg-explore .dg-eyebrow {
+    color: var(--dg-svc-order);
+  }
+
+  .dg-explore h2 {
+    color: #fff8f0;
+  }
+
+  .dg-explore-main > p {
+    margin: 0;
+    color: var(--dg-cream-muted);
+  }
+
+  .dg-explore .dg-btn {
+    border-color: var(--dg-espresso-line);
+  }
+
+  .dg-explore .dg-btn-quiet {
+    border-color: transparent;
+    padding-inline: 8px;
+  }
+
+  .dg-explore-warn {
+    margin-top: 22px !important;
+    font-size: 0.84rem;
+  }
+
+  .dg-explore-main > p,
+  .dg-explore-main h2 {
+    max-width: 680px;
+  }
+
+  /* related posts sit below the project actions and stay quieter than them */
+  .dg-explore-posts {
+    margin-top: 32px;
+    padding-top: 22px;
+    border-top: 1px solid var(--dg-espresso-line);
+  }
+
+  .dg-explore-posts h3 {
+    margin: 0 0 10px;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dg-cream-muted);
+  }
+
+  .dg-explore-posts ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 6px 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .dg-explore-posts a {
+    color: var(--dg-cream-muted);
+    text-underline-offset: 4px;
+    font-size: 0.88rem;
+  }
+
+  .dg-explore-posts a:hover {
+    color: var(--dg-svc-order);
+  }
+
+  /* dialogs */
+  .dg-dialog,
+  .dg-viewer {
+    border: 1px solid var(--dg-line);
+    border-radius: 16px;
+    background: var(--dg-card);
+    color: var(--dg-ink);
+    box-shadow: 0 30px 60px -20px rgb(0 0 0 / 45%);
+  }
+
+  .dg-dialog {
+    max-width: 560px;
+    padding: 28px;
+  }
+
+  .dg-inspect {
+    width: min(640px, calc(100vw - 32px));
+    max-width: none;
+    padding: 20px 24px 24px;
+  }
+
+  .dg-inspect .dg-viewer-bar h2 {
+    margin: 0;
+    font-size: 1.4rem;
+  }
+
+  .dg-inspect-for {
+    margin: 0 0 16px;
+    color: var(--dg-muted);
+    font-size: 0.92rem;
+  }
+
+  .dg-inspect-list {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+  }
+
+  .dg-inspect-list div {
+    display: grid;
+    grid-template-columns: 7.5em minmax(0, 1fr);
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--dg-line);
+    font-size: 0.92rem;
+  }
+
+  .dg-inspect-list dt {
+    color: var(--dg-muted);
+    font-weight: 600;
+  }
+
+  .dg-inspect-list dd {
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .dg-inspect-chip {
+    display: inline-block;
+    margin: 0 4px 4px 0;
+    padding: 1px 8px;
+    border: 1px solid var(--dg-line-strong);
+    border-radius: 6px;
+    font-family: var(--dg-mono);
+    font-size: 0.8rem;
+  }
+
+  .dg-inspect-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .dg-inspect-actions form {
+    margin: 0;
+  }
+
+  .dg-dialog h2 {
+    margin: 0 0 12px;
+    font-size: 1.6rem;
+  }
+
+  .dg-dialog ul {
+    padding-left: 1.2rem;
+  }
+
+  .dg-dialog .muted {
+    color: var(--dg-muted);
+  }
+
+  .dg-dialog::backdrop,
+  .dg-viewer::backdrop {
+    background: rgb(23 18 14 / 60%);
+  }
+
+  .dg-viewer {
+    width: min(1200px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
+    padding: 16px 20px 20px;
+  }
+
+  .dg-viewer-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+
+  .dg-viewer h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    letter-spacing: 0;
+  }
+
+  .dg-viewer form {
+    margin: 0;
+  }
+
+  .dg-close {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--dg-line);
+    border-radius: 10px;
+    background: transparent;
+    color: inherit;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .dg-viewer img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: calc(100vh - 220px);
+    object-fit: contain;
+    border-radius: 8px;
+    background: #fff;
+  }
+
+  .dg-viewer p {
+    margin: 12px 0 6px;
+    color: var(--dg-muted);
+    font-size: 0.9rem;
+  }
+
+  .dg-viewer a {
+    color: var(--dg-copper-text);
+    font-size: 0.9rem;
+  }
+
+  /* responsive */
+  @media (max-width: 880px) {
+    .dg-hero {
+      grid-template-columns: 1fr;
+    }
+
+    .dg-counter-body,
+    .dg-dev-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .dg-req {
+      grid-template-columns: 1fr;
+      justify-items: stretch;
+    }
+
+    .dg-link {
+      width: 2px;
+      height: 46px;
+      margin: 4px 0 4px 28px;
+    }
+
+    .dg-link::before {
+      right: auto;
+      top: auto;
+      left: -5px;
+      bottom: -2px;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 8px solid var(--dg-line-strong);
+      border-bottom: 0;
+    }
+
+    .dg-link span {
+      left: 16px;
+      bottom: auto;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .dg-link::after {
+      left: -3px;
+      animation-name: dg-travel-y;
+    }
+
+    .dg-req[data-active='order-api'] [data-edge='orders']::after,
+    .dg-req[data-active='inventory-service'] [data-edge='reserve']::after,
+    .dg-req[data-active='barista-service'] [data-edge='prepare']::after {
+      animation-name: dg-travel-y;
+    }
+
+    .dg-branch {
+      padding-left: 0;
+    }
+
+    .dg-branch::before,
+    .dg-branch::after {
+      display: none;
+    }
+
+    .dg-branch-row {
+      grid-template-columns: 1fr;
+      padding: 0;
+    }
+
+    .dg-branch-row .dg-link {
+      margin-left: 28px;
+    }
+
+    /* stacked, the two hops would read as a chain: say who calls them */
+    .dg-link .dg-from {
+      display: inline;
+    }
+
+    .dg-tel {
+      grid-template-columns: 1fr;
+    }
+
+    .dg-tel > * {
+      grid-column: 1 !important;
+      grid-row: auto !important;
+    }
+
+    .dg-tel-src {
+      order: 0;
+    }
+
+    .dg-tel-otlp {
+      order: 1;
+    }
+
+    .dg-tel-collector {
+      order: 2;
+    }
+
+    .dg-tel-traces,
+    .dg-tel-metrics,
+    .dg-tel-logs {
+      order: 3;
+    }
+
+    .dg-tel-sdk {
+      order: 4;
+      margin-top: 10px;
+    }
+
+    .dg-tel-profiles {
+      order: 5;
+      margin-top: 0;
+    }
+
+    .dg-tel-perses {
+      order: 6;
+    }
+
+    .dg-tel-skip {
+      display: none;
+    }
+
+    .dg-down::before,
+    .dg-down::after {
+      left: 28px;
+    }
+
+    .dg-down::after {
+      left: 25px;
+    }
+
+    .dg-down span {
+      left: 44px;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .dg-section {
+      margin-top: 72px;
+      scroll-margin-top: 16px;
+    }
+
+    .dg-toc {
+      position: static;
+      backdrop-filter: none;
+    }
+
+    .dg-toc a {
+      padding: 6px 10px;
+      font-size: 0.86rem;
+    }
+
+    .dg-inspect-list div {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+
+    .dg-signals,
+    .dg-envs,
+    .dg-scenarios {
+      grid-template-columns: 1fr;
+    }
+
+    .dg .grid {
+      grid-template-columns: 1fr;
+    }
+
+    .dg-row {
+      grid-template-columns: minmax(0, 1fr) 56px 4.4em;
+      gap: 8px;
+    }
+
+    .dg-hero-trace {
+      padding: 14px;
+    }
+
+    .dg .actions button {
+      flex: 1 1 calc(50% - 8px);
+    }
+
+    .dg-tool-sep {
+      display: none;
+    }
+
+    .dg .actions .dg-act-minor {
+      flex: 0 1 auto;
+    }
+
+    .dg-tel-skip span,
+    .dg-down span {
+      white-space: normal;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dg *,
+    .dg *::before,
+    .dg *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    .dg-link::after {
+      display: none;
+    }
+  }
+</style>

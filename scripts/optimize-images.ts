@@ -43,7 +43,26 @@ export const SITE_VARIANTS: [string, string, number, 'webp' | 'jpeg'][] = [
       [`images/talks/${file}`, `${base}-760.webp`, 760, 'webp'],
       [`images/talks/${file}`, `${base}-1520.webp`, 1520, 'webp']
     ];
-  })
+  }),
+  // The Daily Grind gallery: 640px cards; the architecture diagram also gets a copy for the viewer
+  ...[
+    'app.jpg',
+    'architecture.png',
+    'jaeger.jpg',
+    'opensearch.jpg',
+    'perses.jpg',
+    'prometheus.jpg',
+    'pyroscope.jpg'
+  ].map((file): [string, string, number, 'webp'] => {
+    const path = `projects/daily-grind/images/${file}`;
+    return [path, path.replace(/\.(jpe?g|png)$/, '-640.webp'), 640, 'webp'];
+  }),
+  [
+    'projects/daily-grind/images/architecture.png',
+    'projects/daily-grind/images/architecture-1600.webp',
+    1600,
+    'webp'
+  ]
 ];
 
 async function walk(dir: string): Promise<string[]> {
