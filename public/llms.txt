@@ -18,6 +18,7 @@ discover, understand, and use.
 - [docsbot command-line reference](https://hridyesh.dev/docsbot/reference/cli/): Every docsbot command and flag.
 - [docsbot configuration reference](https://hridyesh.dev/docsbot/reference/configuration/): Every key in docsbot.yml.
 - [Resume](https://hridyesh.dev/Hridyesh_Resume_2026.pdf): Current resume.
+- [Cover letter](https://hridyesh.dev/Hridyesh_Cover_Letter_2026.pdf): Cover letter for technical writer and documentation engineer roles.
 
 ## Writing
 
