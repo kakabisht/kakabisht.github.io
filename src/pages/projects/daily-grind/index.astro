@@ -187,12 +187,6 @@ const schema = {
           <a class="dg-btn" href="#architecture">
             View architecture
           </a>
-          <a class="dg-btn dg-btn-quiet" href={REPO} target="_blank" rel="noopener noreferrer">
-            GitHub repository ↗
-          </a>
-          <a class="dg-btn dg-btn-quiet" href={POST}>
-            Read the blog
-          </a>
         </div>
         <ul class="dg-facts" aria-label="At a glance">
           <li>
@@ -556,13 +550,6 @@ const schema = {
           </button>
           <button type="button" data-action="telescope">
             Look closer
-          </button>
-          <span class="dg-tool-sep" aria-hidden="true"></span>
-          <button type="button" data-action="repo" aria-pressed="false" class="dg-act-minor">
-            GitHub repo
-          </button>
-          <button type="button" data-action="notebook" aria-pressed="false" class="dg-act-minor">
-            Blog posts
           </button>
         </div>
 
@@ -947,7 +934,8 @@ const schema = {
             <li>The interactive coffee counter</li>
             <li>
               <span class="dg-if-not-simulated">
-                Replays orders, logs and traces recorded from a local run on {fixtures.recordedAt}
+                Replays orders, logs and traces recorded from a local run{' '}
+                <span class="dg-nowrap">on {fixtures.recordedAt}</span>
               </span>
               <span class="dg-if-simulated">
                 The recorded run isn’t available, so orders are simulated
@@ -1023,22 +1011,6 @@ const schema = {
           </a>
           <a class="dg-btn" href={POST}>
             Read the walkthrough
-          </a>
-          <a
-            class="dg-btn dg-btn-quiet"
-            href={`${REPO}#architecture`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Architecture docs ↗
-          </a>
-          <a
-            class="dg-btn dg-btn-quiet"
-            href={`${REPO}#run-locally`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Run it locally ↗
           </a>
         </div>
         <p class="dg-explore-warn">
@@ -1966,9 +1938,27 @@ const schema = {
     letter-spacing: -0.01em;
   }
 
+  /* even out line breaks: headings and ledes get balanced lines, body text avoids
+     a lone word or date on its last line */
+  .dg h1,
+  .dg h2,
+  .dg h3,
+  .dg-lede {
+    text-wrap: balance;
+  }
+
+  .dg p,
+  .dg li {
+    text-wrap: pretty;
+  }
+
+  .dg-nowrap {
+    white-space: nowrap;
+  }
+
   .dg-lede {
     margin: 0;
-    max-width: 640px;
+    max-width: 780px;
     color: var(--dg-muted);
     font-size: 1.06rem;
   }
@@ -2233,8 +2223,12 @@ const schema = {
   }
 
   .dg-row-svc {
+    min-width: 0;
     color: var(--dg-dash-muted);
     font-size: 0.7rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .dg-row-track {
@@ -2479,13 +2473,19 @@ const schema = {
   .dg .grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
     gap: 8px;
     margin: 10px 0;
   }
 
   .dg .grid button {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 64px;
     text-align: left;
     text-transform: capitalize;
+    line-height: 1.35;
   }
 
   .dg .grid button[aria-pressed='true'] {
@@ -3441,7 +3441,7 @@ const schema = {
   }
 
   .dg-signals-note {
-    max-width: 720px;
+    max-width: 820px;
     margin: 24px 0 0;
     color: var(--dg-muted);
   }
